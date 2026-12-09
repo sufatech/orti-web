@@ -101,6 +101,16 @@ export function localeForPath(pathname: string): Locale | undefined {
   return undefined;
 }
 
+/** Same page in the other language (for the language switch), or undefined when it has no pair. */
+export function alternatePath(pathname: string, target: Locale): string | undefined {
+  const clean = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
+  for (const page of publicPages) {
+    if (!page.meta.en) continue;
+    if (page.meta.tr.path === clean || page.meta.en.path === clean) return page.meta[target]?.path;
+  }
+  return undefined;
+}
+
 export function pageById(id: string): PublicPage {
   const page = publicPages.find((p) => p.id === id);
   if (!page) throw new Error(`Unknown page ${id}`);

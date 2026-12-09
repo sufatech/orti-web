@@ -15,7 +15,7 @@ export default function TermsPage() {
           <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-2">
             {t.termsPage.badge}
           </p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-text-main tracking-tight mb-4">
+          <h1 className="text-4xl sm:text-5xl font-bold text-text-main tracking-tight mb-4">
             {t.termsPage.title}
           </h1>
           <p className="text-text-muted text-sm">

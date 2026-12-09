@@ -25,7 +25,7 @@ export function GuidePage({ guide, locale }: { guide: Guide; locale: Locale }) {
       />
       <article className="mx-auto max-w-3xl px-5 sm:px-6">
         <p className="text-sm font-semibold text-primary">{guidesName}</p>
-        <h1 className="mt-3 text-balance text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] text-text-main sm:text-5xl">{guide.title}</h1>
+        <h1 className="mt-3 text-balance text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-text-main sm:text-5xl">{guide.title}</h1>
         <p className="mt-3 text-sm text-text-muted">
           <time dateTime={guide.datePublished}>{guide.datePublished}</time>
         </p>
@@ -33,7 +33,7 @@ export function GuidePage({ guide, locale }: { guide: Guide; locale: Locale }) {
           <guide.Body />
         </div>
         <div className="mt-12 rounded-3xl border border-black/[0.08] bg-background p-6">
-          <p className="text-lg font-extrabold text-text-main">{useCase.ctaTitle}</p>
+          <p className="text-lg font-bold text-text-main">{useCase.ctaTitle}</p>
           <p className="mt-1 text-text-muted">{useCase.ctaBody}</p>
           <StoreLinks appStoreLabel={hero.appStore} googlePlayLabel={hero.googlePlay} tone="light" className="mt-5" />
           <Link href={useCase.path} className="mt-4 inline-block font-semibold text-primary hover:underline">

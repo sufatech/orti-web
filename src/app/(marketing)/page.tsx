@@ -1,35 +1,36 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { organizationJsonLd, pageMetadata, softwareApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
-import { Hero } from "@/components/sections/Hero";
-import { ThreeSteps } from "@/components/sections/ThreeSteps";
-import { DebtSimplify } from "@/components/sections/DebtSimplify";
-import { SplitCalculator } from "@/components/sections/SplitCalculator";
-import { Showcase } from "@/components/sections/Showcase";
-import { FeatureGrid } from "@/components/sections/FeatureGrid";
-import { Plans } from "@/components/sections/Plans";
-import { FAQ } from "@/components/sections/FAQ";
-import { CtaSection } from "@/components/sections/CtaSection";
+import { faqJsonLd, organizationJsonLd, pageMetadata, softwareApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { homeCopy } from "@/content/home";
+import { cx } from "@/components/site/cx";
+import { Hero } from "@/components/home/Hero";
+import { Story } from "@/components/home/Story";
+import { UseCases } from "@/components/home/UseCases";
+import { Invite } from "@/components/home/Invite";
+import { Bento } from "@/components/home/Bento";
+import { Plans } from "@/components/home/Plans";
+import { Faq } from "@/components/home/Faq";
+import { Close } from "@/components/home/Close";
 
 export const metadata: Metadata = pageMetadata("home", "tr");
 
 export default async function Home() {
-  // Read request headers so Next.js applies the per-request CSP nonce from proxy.ts
-  await headers();
+  // Reading request headers lets Next.js apply the per-request CSP nonce from proxy.ts
+  const h = await headers();
+  const locale = h.get("x-locale") === "en" ? "en" : "tr";
 
   return (
-    <main className="flex-grow">
-      <JsonLd data={[organizationJsonLd(), websiteJsonLd(), softwareApplicationJsonLd()]} />
+    <main className={cx("page")}>
+      <JsonLd data={[organizationJsonLd(), websiteJsonLd(), softwareApplicationJsonLd(), faqJsonLd(homeCopy[locale].faq.items)]} />
       <Hero />
-      <ThreeSteps />
-      <DebtSimplify />
-      <SplitCalculator />
-      <Showcase />
-      <FeatureGrid />
+      <Story />
+      <UseCases />
+      <Invite />
+      <Bento />
       <Plans />
-      <FAQ />
-      <CtaSection />
+      <Faq />
+      <Close />
     </main>
   );
 }

@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
           <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-2">
             {t.privacyPage.badge}
           </p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-text-main tracking-tight mb-4">
+          <h1 className="text-4xl sm:text-5xl font-bold text-text-main tracking-tight mb-4">
             {t.privacyPage.title}
           </h1>
           <p className="text-text-muted text-sm">

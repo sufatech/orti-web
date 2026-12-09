@@ -46,7 +46,7 @@ function StateCard({
 }) {
   return (
     <div className="space-y-3">
-      <h1 className="text-2xl font-extrabold tracking-tight text-text-main text-balance">{title}</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-text-main text-balance">{title}</h1>
       <p className="text-text-muted leading-relaxed">{body}</p>
       {action}
     </div>
@@ -67,13 +67,13 @@ function renderBody(
         <div className="flex flex-col items-center text-center gap-4">
           <div
             aria-hidden="true"
-            className="size-20 rounded-3xl bg-primary text-white text-3xl font-extrabold flex items-center justify-center"
+            className="size-20 rounded-3xl bg-primary text-white text-3xl font-bold flex items-center justify-center"
           >
             {initial}
           </div>
           <div className="space-y-2 min-w-0 w-full">
             <p className="text-sm font-semibold text-primary">{s.invitedTo}</p>
-            <h1 className="text-3xl font-extrabold tracking-tight text-text-main break-words text-balance">
+            <h1 className="text-3xl font-bold tracking-tight text-text-main break-words text-balance">
               {groupName}
             </h1>
             <p className="text-sm text-text-muted">

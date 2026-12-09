@@ -2,7 +2,7 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-background: #F8F6FC;
+  --color-background: #F3F2F8;
   --color-surface: #FFFFFF;
   --color-surface-tinted: #F3EEFF;
   --color-primary: #630ED4;
@@ -56,12 +56,15 @@
   }
 }
 
-@keyframes scan-sweep {
-  0%, 12% { transform: translateY(0); opacity: 0; }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  92%, 100% { transform: translateY(210px); opacity: 0; }
+/* Logo "o" draws itself once (Logo draw prop). */
+@keyframes orti-logo-draw {
+  to { stroke-dashoffset: 0; }
 }
-.scan-line {
-  animation: scan-sweep 3.6s var(--ease-out-strong, ease-out) infinite;
+.orti-logo-draw {
+  stroke-dasharray: 114;
+  stroke-dashoffset: 114;
+  animation: orti-logo-draw 1.1s 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orti-logo-draw { animation: none; stroke-dashoffset: 0; }
 }

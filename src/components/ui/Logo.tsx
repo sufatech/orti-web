@@ -2,9 +2,15 @@ import React from "react";
 
 interface LogoProps extends React.SVGProps<SVGSVGElement> {
   className?: string;
+  /** Draw the "o" once on load (nav only). */
+  draw?: boolean;
 }
 
-export function Logo({ className = "h-6 w-auto", ...props }: LogoProps) {
+/**
+ * The Orti wordmark: the ONE source for the logo on the site (nav, footer,
+ * invite page). To change the logo, change only this file.
+ */
+export function Logo({ className = "h-6 w-auto", draw = false, ...props }: LogoProps) {
   return (
     <svg
       viewBox="25 64 162 70"
@@ -23,7 +29,7 @@ export function Logo({ className = "h-6 w-auto", ...props }: LogoProps) {
         strokeLinejoin="round"
       >
         {/* o */}
-        <circle cx="56" cy="106.5" r="18" />
+        <circle cx="56" cy="106.5" r="18" transform="rotate(-90 56 106.5)" className={draw ? "orti-logo-draw" : undefined} />
         {/* r: stem + arm */}
         <path d="M95,124.5 L95,100 C95,91 103,88 114,88.5" />
         {/* t: stem + bottom curl */}

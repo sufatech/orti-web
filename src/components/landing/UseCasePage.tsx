@@ -33,7 +33,7 @@ export function UseCasePage({ id, locale }: { id: LandingId; locale: Locale }) {
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="text-sm font-semibold text-primary">{c.eyebrow}</p>
-            <h1 className="mt-3 text-balance text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] text-text-main sm:text-6xl">{c.h1}</h1>
+            <h1 className="mt-3 text-balance text-4xl font-bold leading-[1.02] tracking-[-0.04em] text-text-main sm:text-6xl">{c.h1}</h1>
             <p className="mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-text-muted lg:text-xl">{c.lead}</p>
             <StoreLinks appStoreLabel={hero.appStore} googlePlayLabel={hero.googlePlay} tone="light" className="mt-7" />
           </div>
@@ -47,7 +47,7 @@ export function UseCasePage({ id, locale }: { id: LandingId; locale: Locale }) {
 
       <section className="border-t border-black/[0.06] bg-surface py-14 lg:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <h2 className="text-balance text-2xl font-extrabold tracking-[-0.03em] text-text-main sm:text-4xl">{c.stepsTitle}</h2>
+          <h2 className="text-balance text-2xl font-bold tracking-[-0.03em] text-text-main sm:text-4xl">{c.stepsTitle}</h2>
           <ol className="mt-10 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
             {c.steps.map((step, i) => (
               <li key={step.title} className="flex flex-col items-center text-center md:items-start md:text-left">
@@ -57,7 +57,7 @@ export function UseCasePage({ id, locale }: { id: LandingId; locale: Locale }) {
                   </IPhone>
                 </div>
                 <p className="mt-6 text-sm font-bold tabular-nums text-primary">0{i + 1}</p>
-                <h3 className="mt-1 text-xl font-extrabold tracking-[-0.02em] text-text-main">{step.title}</h3>
+                <h3 className="mt-1 text-xl font-bold tracking-[-0.02em] text-text-main">{step.title}</h3>
                 <p className="mt-2 max-w-sm text-pretty text-base leading-relaxed text-text-muted">{step.body}</p>
               </li>
             ))}
@@ -67,7 +67,7 @@ export function UseCasePage({ id, locale }: { id: LandingId; locale: Locale }) {
 
       <section className="border-t border-black/[0.06] py-14 lg:py-20">
         <div className="mx-auto max-w-3xl px-5 sm:px-6">
-          <h2 className="text-balance text-2xl font-extrabold tracking-[-0.03em] text-text-main sm:text-3xl">{c.goodTitle}</h2>
+          <h2 className="text-balance text-2xl font-bold tracking-[-0.03em] text-text-main sm:text-3xl">{c.goodTitle}</h2>
           <ul className="mt-6 space-y-3">
             {c.good.map((g) => (
               <li key={g} className="rounded-2xl border border-black/[0.08] bg-surface px-5 py-4 text-base leading-relaxed text-text-main">
@@ -80,7 +80,7 @@ export function UseCasePage({ id, locale }: { id: LandingId; locale: Locale }) {
 
       <section className="border-t border-black/[0.06] bg-surface py-14 lg:py-20">
         <div className="mx-auto max-w-3xl px-5 sm:px-6">
-          <h2 className="text-balance text-2xl font-extrabold tracking-[-0.03em] text-text-main sm:text-3xl">{c.faqTitle}</h2>
+          <h2 className="text-balance text-2xl font-bold tracking-[-0.03em] text-text-main sm:text-3xl">{c.faqTitle}</h2>
           <div className="mt-6 divide-y divide-black/[0.08] rounded-2xl border border-black/[0.08] bg-background">
             {c.faq.map((f) => (
               <details key={f.q} className="group px-5 py-4">
@@ -109,7 +109,7 @@ export function UseCasePage({ id, locale }: { id: LandingId; locale: Locale }) {
 
       <section className="border-t border-black/[0.06] py-12 lg:py-16">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-5 text-center sm:px-6">
-          <h2 className="text-balance text-2xl font-extrabold tracking-[-0.03em] text-text-main sm:text-3xl">{c.ctaTitle}</h2>
+          <h2 className="text-balance text-2xl font-bold tracking-[-0.03em] text-text-main sm:text-3xl">{c.ctaTitle}</h2>
           <p className="text-pretty text-base text-text-muted">{c.ctaBody}</p>
           <StoreLinks appStoreLabel={hero.appStore} googlePlayLabel={hero.googlePlay} tone="light" className="justify-center" />
         </div>

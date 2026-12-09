@@ -3,50 +3,6 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-export type ScreenKey =
-  | "onboarding"
-  | "groups"
-  | "add-expense"
-  | "group-debts"
-  | "group-expenses"
-  | "friends"
-  | "subscriptions"
-  | "activity"
-  | "pro";
-
-const DARK_SCREENS = new Set<ScreenKey>(["pro"]);
-
-export function getScreenSrc(
-  key: ScreenKey,
-  locale: string = "tr",
-  _theme: "light" | "dark" = "light"
-) {
-  const safeLocale = locale === "en" ? "en" : "tr";
-  if (DARK_SCREENS.has(key)) {
-    return `/images/screens/${key}-${safeLocale}.webp`;
-  }
-  return `/images/screens/${key}-${safeLocale}.webp`;
-}
-
-export const storyChipClass = cn(
-  "pointer-events-none select-none inline-flex items-center gap-1.5",
-  "rounded-full px-3 py-1 text-[11px] font-semibold tracking-tight",
-  "bg-white/95 dark:bg-zinc-900/95 text-zinc-900 dark:text-zinc-100",
-  "border border-zinc-900/10 dark:border-white/15",
-  "shadow-[0_10px_28px_-6px_rgba(12,10,29,0.28),0_2px_6px_rgba(12,10,29,0.08)]",
-  "backdrop-blur-md whitespace-nowrap"
-);
-
-export function StoryChip({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return <span className={cn(storyChipClass, className)}>{children}</span>;
-}
-
 export interface IPhoneProps {
   children: React.ReactNode;
   className?: string;
@@ -262,4 +218,3 @@ export function IPhone({
   );
 }
 
-export const PhoneFrame = IPhone;

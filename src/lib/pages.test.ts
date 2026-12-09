@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
-import { publicPages } from "@/lib/pages";
+import { alternatePath, publicPages } from "@/lib/pages";
 import { appleAppSiteAssociation, assetLinks } from "@/lib/wellknown";
 
 describe("sitemap", () => {
@@ -65,5 +65,19 @@ describe("well-known files", () => {
     expect(JSON.stringify(appleAppSiteAssociation(ids))).toContain("ABCDE12345.app.orti");
     expect(JSON.stringify(appleAppSiteAssociation(ids))).toContain("/invite/*");
     expect(assetLinks(ids)?.[0].target.sha256_cert_fingerprints).toEqual(["AA:BB"]);
+  });
+});
+
+describe("language switch paths", () => {
+  it("maps paired pages both ways", () => {
+    expect(alternatePath("/", "en")).toBe("/en");
+    expect(alternatePath("/en", "tr")).toBe("/");
+    expect(alternatePath("/gizlilik-politikasi", "en")).toBe("/privacy-policy");
+    expect(alternatePath("/en/guides/before-a-group-trip/", "tr")).toBe("/rehber/tatile-cikmadan-once");
+    expect(alternatePath("/tatil-masrafi-bolme", "tr")).toBe("/tatil-masrafi-bolme");
+  });
+  it("has no pair for single-language pages", () => {
+    expect(alternatePath("/delete-account", "en")).toBeUndefined();
+    expect(alternatePath("/invite/abc", "en")).toBeUndefined();
   });
 });

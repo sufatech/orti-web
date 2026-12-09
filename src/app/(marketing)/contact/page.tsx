@@ -32,7 +32,7 @@ export default function ContactPage() {
           {/* Left Column: Direct Channels & Help */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-text-main tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-bold text-text-main tracking-tight">
                 {t.contactPage.title}
               </h1>
               <p className="text-text-muted text-base leading-relaxed">
