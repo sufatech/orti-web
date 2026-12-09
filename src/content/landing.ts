@@ -66,7 +66,7 @@ export const landing: Record<LandingId, Record<Locale, LandingCopy>> = {
         "Akşam yemeğine katılmayan biri varsa harcamayı sadece katılanlar arasında böl.",
         "Eşit, yüzdeyle ya da tam tutarla böl. Herkes kendi payını görür.",
         "Yurt dışındaysan grubun para birimini seç, herkes aynı yerden baksın.",
-        "Arkadaşın uygulamayı kullanmıyorsa onu misafir olarak ekle, sonra davet linki gönderirsin.",
+        "Arkadaşın uygulamayı kullanmıyorsa onu adıyla ekle, sonra davet linki gönderirsin.",
       ],
       faqTitle: "Sık sorulanlar",
       faq: [
@@ -76,7 +76,7 @@ export const landing: Record<LandingId, Record<Locale, LandingCopy>> = {
         },
         {
           q: "Arkadaşlarım Orti'yi indirmek zorunda mı?",
-          a: "Hayır. Onları gruba misafir üye olarak ekleyip harcamaları senin yönetmen mümkün. İstersen sonra davet linki gönderirsin.",
+          a: "Hayır. Onları gruba adlarıyla ekleyip harcamaları senin yönetmen mümkün. İstersen sonra davet linki gönderirsin.",
         },
         {
           q: "Orti parayı karşı tarafa gönderiyor mu?",
@@ -84,7 +84,7 @@ export const landing: Record<LandingId, Record<Locale, LandingCopy>> = {
         },
         {
           q: "Orti ücretsiz mi?",
-          a: "Temel özellikler ücretsiz; sahibi olduğun 3 gruba kadar kullanabilirsin. Sınırsız grup, PDF rapor ve veri dışa aktarma Orti Pro ile gelir.",
+          a: "Temel özellikler ücretsiz; sahibi olduğun 3 gruba kadar kullanabilirsin. Sınırsız grup, grubu dışa aktarma ve yedekten geri yükleme Orti Pro ile gelir.",
         },
       ],
       ctaTitle: "Sıradaki tatil grubunu şimdiden aç",
@@ -126,7 +126,7 @@ export const landing: Record<LandingId, Record<Locale, LandingCopy>> = {
         "If someone skipped a dinner, split that expense only between the people who were there.",
         "Split equally, by percentage or by exact amount. Everyone sees their own share.",
         "Abroad? Pick the group's currency so everyone looks at the same numbers.",
-        "A friend without the app can be added as a guest, and you can send an invite link later.",
+        "A friend without the app can be added by name, and you can send an invite link later.",
       ],
       faqTitle: "Common questions",
       faq: [
@@ -136,7 +136,7 @@ export const landing: Record<LandingId, Record<Locale, LandingCopy>> = {
         },
         {
           q: "Do my friends have to install Orti?",
-          a: "No. You can add them to the group as guests and manage the expenses yourself. You can send an invite link later if you want.",
+          a: "No. You can add them to the group by name and manage the expenses yourself. You can send an invite link later if you want.",
         },
         {
           q: "Does Orti send money to the other person?",
@@ -144,7 +144,7 @@ export const landing: Record<LandingId, Record<Locale, LandingCopy>> = {
         },
         {
           q: "Is Orti free?",
-          a: "The core features are free, for up to 3 groups you own. Unlimited groups, PDF reports and data export come with Orti Pro.",
+          a: "The core features are free, for up to 3 groups you own. Unlimited groups, exporting a group and restoring from a backup come with Orti Pro.",
         },
       ],
       ctaTitle: "Open the group for your next trip now",
@@ -206,7 +206,7 @@ export const landing: Record<LandingId, Record<Locale, LandingCopy>> = {
         },
         {
           q: "Orti ücretsiz mi?",
-          a: "Temel özellikler ücretsiz; sahibi olduğun 3 gruba kadar kullanabilirsin. Sınırsız grup, PDF rapor ve veri dışa aktarma Orti Pro ile gelir.",
+          a: "Temel özellikler ücretsiz; sahibi olduğun 3 gruba kadar kullanabilirsin. Sınırsız grup, grubu dışa aktarma ve yedekten geri yükleme Orti Pro ile gelir.",
         },
       ],
       ctaTitle: "Ev grubunu bugün aç",
@@ -266,7 +266,7 @@ export const landing: Record<LandingId, Record<Locale, LandingCopy>> = {
         },
         {
           q: "Is Orti free?",
-          a: "The core features are free, for up to 3 groups you own. Unlimited groups, PDF reports and data export come with Orti Pro.",
+          a: "The core features are free, for up to 3 groups you own. Unlimited groups, exporting a group and restoring from a backup come with Orti Pro.",
         },
       ],
       ctaTitle: "Open your home group today",
@@ -308,7 +308,7 @@ export const landing: Record<LandingId, Record<Locale, LandingCopy>> = {
       goodTitle: "Arkadaş grubuna uyan ayrıntılar",
       good: [
         "Grubu kur, davet linkini gruba at, katılan herkes aynı hesabı görür.",
-        "Uygulaması olmayan arkadaşını misafir olarak ekle.",
+        "Uygulaması olmayan arkadaşını adıyla ekle.",
         "Ortak hediye ya da yaz tatili gibi hedefleri gruba tanımla.",
         "Hatırlatmayı sen yazma, hazır mesajlar nazik bir dille hatırlatır.",
       ],
@@ -320,7 +320,7 @@ export const landing: Record<LandingId, Record<Locale, LandingCopy>> = {
         },
         {
           q: "Gruba nasıl katılırlar?",
-          a: "Davet linkiyle. Linke dokunan kişi uygulamayı açıp gruba katılır. Uygulaması olmayanı misafir olarak da ekleyebilirsin.",
+          a: "Davet linkiyle. Linke dokunan kişi uygulamayı açıp gruba katılır. Uygulaması olmayanı adıyla da ekleyebilirsin.",
         },
         {
           q: "Orti para transferi yapıyor mu?",
@@ -328,7 +328,7 @@ export const landing: Record<LandingId, Record<Locale, LandingCopy>> = {
         },
         {
           q: "Orti ücretsiz mi?",
-          a: "Temel özellikler ücretsiz; sahibi olduğun 3 gruba kadar kullanabilirsin. Sınırsız grup, PDF rapor ve veri dışa aktarma Orti Pro ile gelir.",
+          a: "Temel özellikler ücretsiz; sahibi olduğun 3 gruba kadar kullanabilirsin. Sınırsız grup, grubu dışa aktarma ve yedekten geri yükleme Orti Pro ile gelir.",
         },
       ],
       ctaTitle: "Bu akşamki hesapla dene",
@@ -368,7 +368,7 @@ export const landing: Record<LandingId, Record<Locale, LandingCopy>> = {
       goodTitle: "Details that suit a friend group",
       good: [
         "Create the group, drop the invite link in the chat and everyone who joins sees the same tab.",
-        "Add a friend without the app as a guest.",
+        "Add a friend without the app by name.",
         "Set shared goals for a group gift or a summer trip.",
         "You do not have to write the reminder; ready-made messages nudge politely.",
       ],
@@ -380,7 +380,7 @@ export const landing: Record<LandingId, Record<Locale, LandingCopy>> = {
         },
         {
           q: "How do friends join the group?",
-          a: "With an invite link. They tap it, open the app and join. A friend without the app can be added as a guest.",
+          a: "With an invite link. They tap it, open the app and join. A friend without the app can be added by name.",
         },
         {
           q: "Does Orti transfer money?",
@@ -388,7 +388,7 @@ export const landing: Record<LandingId, Record<Locale, LandingCopy>> = {
         },
         {
           q: "Is Orti free?",
-          a: "The core features are free, for up to 3 groups you own. Unlimited groups, PDF reports and data export come with Orti Pro.",
+          a: "The core features are free, for up to 3 groups you own. Unlimited groups, exporting a group and restoring from a backup come with Orti Pro.",
         },
       ],
       ctaTitle: "Try it with tonight's bill",
