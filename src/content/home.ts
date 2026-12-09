@@ -158,7 +158,7 @@ export const homeCopy = {
       title: "Sıradaki hesabı Orti tutsun.",
       body: "Grubunu kur, ilk harcamayı ekle. Gerisi kayıtta.",
       settled: "Hesap kapandı",
-      screenAlt: "Orti gruplar ekranı: Ege Tatili, Ev Arkadaşları, Cuma Yemeği",
+      screenAlt: "Orti karşılama ekranı: Grup kur, Örneği dene, Davetle katıl",
     },
     footer: {
       tagline: "Ev, tatil ve arkadaş gruplarında ortak harcamayı böl; kim kime borçlu, isimle gör.",
@@ -326,7 +326,7 @@ export const homeCopy = {
       title: "Let Orti keep the next tab.",
       body: "Start your group, add the first expense. The rest is on record.",
       settled: "All settled",
-      screenAlt: "Orti groups screen with three groups",
+      screenAlt: "Orti welcome screen: start a group, try an example, join by invite",
     },
     footer: {
       tagline: "Split shared costs in flats, trips and friend groups; see who owes whom, by name.",

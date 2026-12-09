@@ -47,7 +47,7 @@ export function Close() {
             <StoreBadges labels={c.store} />
           </div>
           <div className={cx("close-vis")}>
-            <Phone src={screenSrc("groups", locale)} alt={t.screenAlt} />
+            <Phone src={screenSrc("welcome", locale)} alt={t.screenAlt} />
             <div className={cx("big-ring", closed && "closed")} ref={ringRef} aria-hidden="true">
               <svg viewBox="0 0 100 100">
                 {SLICES.map((sl) => (

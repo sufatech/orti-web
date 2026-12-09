@@ -2,10 +2,6 @@ export type Locale = "tr" | "en";
 
 export const translations = {
   tr: {
-    hero: {
-      appStore: "App Store'dan İndir",
-      googlePlay: "Google Play'den İndir",
-    },
     contactPage: {
       badge: "İletişim & Destek",
       title: "Bizimle İletişime Geçin",
@@ -49,10 +45,6 @@ export const translations = {
     },
   },
   en: {
-    hero: {
-      appStore: "Download on App Store",
-      googlePlay: "Download on Google Play",
-    },
     contactPage: {
       badge: "Contact & Support",
       title: "Get in Touch with Us",
