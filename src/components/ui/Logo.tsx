@@ -6,14 +6,39 @@ interface LogoProps extends React.SVGProps<SVGSVGElement> {
   draw?: boolean;
 }
 
+/** Brand mark colors (A2): the same on every background. */
+const BRAND_PURPLE = "#630ED4";
+const BRAND_CREAM = "#FFF3DF";
+
+/** The A2 mark tile: open ring + dot on purple, 1024 canvas scaled to 88. */
+function MarkTile() {
+  return (
+    <>
+      <rect x="6" y="6" width="88" height="88" rx="20" fill={BRAND_PURPLE} />
+      <g transform="translate(6 6) scale(0.0859375)">
+        <path
+          d="M711.9,519.0 A200,200 0 1 1 505.0,312.1"
+          fill="none"
+          stroke={BRAND_CREAM}
+          strokeWidth="100"
+          strokeLinecap="round"
+        />
+        <circle cx="653.4" cy="370.6" r="58" fill={BRAND_CREAM} />
+      </g>
+    </>
+  );
+}
+
 /**
- * The Orti wordmark: the ONE source for the logo on the site (nav, footer,
- * invite page). To change the logo, change only this file.
+ * The Orti logo: the ONE source for the logo on the site (nav, footer,
+ * invite page). A2 lockup: purple mark tile + "orti" wordmark in
+ * currentColor. To change the logo, change only this file (and re-run
+ * scripts/brand-assets.mjs for the icons and the OG image).
  */
 export function Logo({ className = "h-6 w-auto", draw = false, ...props }: LogoProps) {
   return (
     <svg
-      viewBox="25 64 162 70"
+      viewBox="6 6 270 88"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
@@ -21,10 +46,12 @@ export function Logo({ className = "h-6 w-auto", draw = false, ...props }: LogoP
       role="img"
       {...props}
     >
+      <MarkTile />
       <g
+        transform="translate(92,-50)"
         fill="none"
         stroke="currentColor"
-        strokeWidth="10"
+        strokeWidth="11"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
@@ -39,7 +66,7 @@ export function Logo({ className = "h-6 w-auto", draw = false, ...props }: LogoP
         {/* i: stem */}
         <line x1="175.5" y1="89" x2="175.5" y2="124.5" />
         {/* i: dot */}
-        <circle cx="176" cy="73.5" r="6.8" fill="currentColor" stroke="none" />
+        <circle cx="176" cy="73.5" r="7.3" fill="currentColor" stroke="none" />
       </g>
     </svg>
   );

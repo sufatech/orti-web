@@ -145,7 +145,7 @@ export default async function InvitePage({ params, searchParams }: Props) {
       className="flex-grow flex flex-col items-center px-4 py-8 bg-[radial-gradient(ellipse_at_top_right,_#7D2AE8_0%,_#630ED4_50%,_#4905A3_100%)]"
     >
       <Link href="/" aria-label={s.home} className="text-white mb-8 mt-2">
-        <Logo className="h-7 w-auto" />
+        <Logo className="h-9 w-auto" />
       </Link>
       <div className="w-full max-w-md rounded-3xl bg-surface p-6 sm:p-8 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)]">
         {renderBody(result, token, s, locale)}

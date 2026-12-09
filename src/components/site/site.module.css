@@ -78,7 +78,7 @@
 .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: var(--nav); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
 .nav.scrolled { border-bottom-color: var(--line); }
 .nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.wordmark { width: 78px; height: auto; color: var(--purple); }
+.wordmark { width: 112px; height: auto; color: var(--purple); }
 .nav-links { display: flex; gap: 6px; }
 .nav-links a { padding: 8px 14px; border-radius: 999px; font-size: .95rem; font-weight: 500; color: var(--ink-2); transition: background-color .2s; }
 .nav-links a:hover { background: rgba(99,14,212,.07); color: var(--purple); }
@@ -396,7 +396,7 @@
 /* ---------- footer ---------- */
 .site-foot { margin-top: clamp(72px, 9vw, 120px); padding: 0 0 40px; }
 .foot-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding-top: 48px; border-top: 1px solid var(--line); }
-.foot-brand .wordmark { width: 84px; }
+.foot-brand .wordmark { width: 124px; }
 .foot-brand p { color: var(--muted); font-size: .98rem; max-width: 24em; margin: 16px 0 24px; }
 .stores-sm { gap: 8px; }
 .stores-sm .store { height: 46px; padding: 0 18px 0 14px; gap: 10px; box-shadow: none; }
