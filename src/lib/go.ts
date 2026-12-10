@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { anchors } from "@/content/chrome";
 
 export type GoTarget = "ios" | "android" | "desktop";
 
@@ -27,6 +28,6 @@ export function goDestination(userAgent: string | null | undefined, params: { c?
       return `${siteConfig.links.googlePlay}&referrer=${referrer}`;
     }
     default:
-      return `${siteConfig.url}/#download`;
+      return `${siteConfig.url}/#${anchors.tr.download}`;
   }
 }

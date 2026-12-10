@@ -1,12 +1,13 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
-import { Locale, translations } from "./translations";
+import { usePathname } from "next/navigation";
+import { localeForPath } from "@/lib/routes";
+import type { Locale } from "./translations";
 
 interface I18nContextType {
   locale: Locale;
   setLocale: (locale: Locale) => void;
-  t: (typeof translations)[Locale];
 }
 
 const I18nContext = createContext<I18nContextType | null>(null);
@@ -27,9 +28,11 @@ function getInitialLocale(): Locale {
   }
 }
 
-/** `forcedLocale`: the URL decides the language (e.g. /en/...), on server and client alike. */
+/** The URL decides the language where it can (`forcedLocale` on the server, the path on the client); elsewhere the saved choice applies. */
 export function I18nProvider({ children, forcedLocale }: { children: ReactNode; forcedLocale?: Locale }) {
-  const [locale, setLocaleState] = useState<Locale>(forcedLocale ?? getInitialLocale);
+  const [saved, setLocaleState] = useState<Locale>(forcedLocale ?? getInitialLocale);
+  const pathname = usePathname();
+  const locale = (pathname === "/en" || pathname.startsWith("/en/") ? "en" : localeForPath(pathname)) ?? saved;
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -44,10 +47,8 @@ export function I18nProvider({ children, forcedLocale }: { children: ReactNode; 
     }
   };
 
-  const t = translations[locale];
-
   return (
-    <I18nContext.Provider value={{ locale, setLocale, t }}>
+    <I18nContext.Provider value={{ locale, setLocale }}>
       {children}
     </I18nContext.Provider>
   );

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { localeForPath } from "@/lib/pages";
+import { localeForPath } from "@/lib/routes";
 
 export function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");

@@ -24,7 +24,7 @@ describe("goDestination", () => {
     );
   });
   it("sends desktop to the home page download section", () => {
-    expect(goDestination(DESKTOP, { c: "x" })).toBe("https://orti.app/#download");
+    expect(goDestination(DESKTOP, { c: "x" })).toBe("https://orti.app/#indir");
   });
   it("falls back to bio and rejects unsafe tags", () => {
     expect(goDestination(IPHONE, {})).toContain("ct=bio");
