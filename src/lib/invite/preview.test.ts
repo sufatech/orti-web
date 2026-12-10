@@ -92,10 +92,11 @@ describe("app scheme", () => {
 });
 
 describe("resolveInviteLocale", () => {
-  it("uses tr for Turkish browsers, en otherwise, and honours ?lang", () => {
+  it("uses tr for Turkish browsers and link-preview bots that send no language, en otherwise, and honours ?lang", () => {
     expect(resolveInviteLocale("tr-TR,tr;q=0.9")).toBe("tr");
     expect(resolveInviteLocale("de-DE,de")).toBe("en");
-    expect(resolveInviteLocale(null)).toBe("en");
+    expect(resolveInviteLocale(null)).toBe("tr");
+    expect(resolveInviteLocale("")).toBe("tr");
     expect(resolveInviteLocale("de", "tr")).toBe("tr");
   });
 });

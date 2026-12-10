@@ -91,7 +91,8 @@ export function resolveInviteLocale(
 ): Locale {
   if (override === "tr" || override === "en") return override;
   const first = (acceptLanguage ?? "").split(",")[0]?.trim().toLowerCase() ?? "";
-  return first.startsWith("tr") ? "tr" : "en";
+  // Link-preview fetchers often send no Accept-Language; the shared message is Turkish by default.
+  return first === "" || first.startsWith("tr") ? "tr" : "en";
 }
 
 export function formatInvite(template: string, values: Record<string, string | number>): string {
