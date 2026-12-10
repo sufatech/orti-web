@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { DeleteAccountPage } from "@/components/site/SmallPages";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("delete-account", "tr");
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+export default function Page() {
+  return <DeleteAccountPage locale="tr" />;
 }

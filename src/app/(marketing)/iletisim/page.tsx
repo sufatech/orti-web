@@ -1,1 +1,9 @@
-export { default } from "../contact/page";
+import type { Metadata } from "next";
+import { ContactPage } from "@/components/site/SmallPages";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata("contact", "tr");
+
+export default function Page() {
+  return <ContactPage locale="tr" />;
+}

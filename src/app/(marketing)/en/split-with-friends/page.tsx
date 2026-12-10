@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { UseCasePage } from "@/components/landing/UseCasePage";
+import { SituationPage } from "@/components/guides/SituationPage";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata("landing-friends", "en");
+export const metadata: Metadata = pageMetadata("situation-arkadas", "en");
 
 export default function Page() {
-  return <UseCasePage id="friends" locale="en" />;
+  return <SituationPage situation="arkadas" locale="en" />;
 }

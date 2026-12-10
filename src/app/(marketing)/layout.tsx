@@ -1,6 +1,13 @@
+import type { Viewport } from "next";
+import "./site.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { cx } from "@/components/site/cx";
+import { Sprite } from "@/components/site/Icon";
+import { Reveals } from "@/components/site/Reveals";
+
+export const viewport: Viewport = {
+  themeColor: "#FFFAF2",
+};
 
 export default function MarketingLayout({
   children,
@@ -8,12 +15,12 @@ export default function MarketingLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className={cx("site")}>
+    <div className="site">
+      <Sprite />
       <Navbar />
-      <div className="flex-grow">
-        {children}
-      </div>
+      {children}
       <Footer />
+      <Reveals />
     </div>
   );
 }

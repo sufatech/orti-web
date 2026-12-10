@@ -2,8 +2,6 @@ import React from "react";
 
 interface LogoProps extends React.SVGProps<SVGSVGElement> {
   className?: string;
-  /** Draw the "o" once on load (nav only). */
-  draw?: boolean;
 }
 
 /** Brand mark colors (A2): the same on every background. */
@@ -35,7 +33,7 @@ function MarkTile() {
  * currentColor. To change the logo, change only this file (and re-run
  * scripts/brand-assets.mjs for the icons and the OG image).
  */
-export function Logo({ className = "h-6 w-auto", draw = false, ...props }: LogoProps) {
+export function Logo({ className = "h-6 w-auto", ...props }: LogoProps) {
   return (
     <svg
       viewBox="6 6 270 88"
@@ -56,7 +54,7 @@ export function Logo({ className = "h-6 w-auto", draw = false, ...props }: LogoP
         strokeLinejoin="round"
       >
         {/* o */}
-        <circle cx="56" cy="106.5" r="18" transform="rotate(-90 56 106.5)" className={draw ? "orti-logo-draw" : undefined} />
+        <circle cx="56" cy="106.5" r="18" transform="rotate(-90 56 106.5)" />
         {/* r: stem + arm */}
         <path d="M95,124.5 L95,100 C95,91 103,88 114,88.5" />
         {/* t: stem + bottom curl */}

@@ -4,8 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/i18n/translations";
 import { useI18n } from "@/i18n/I18nContext";
-import { alternatePath } from "@/lib/pages";
-import { cx } from "./cx";
+import { alternatePath } from "@/lib/routes";
 
 const LABELS: Record<Locale, { short: string; name: string }> = {
   tr: { short: "TR", name: "Türkçe" },
@@ -18,7 +17,7 @@ export function LangSwitch({ label }: { label: string }) {
   const pathname = usePathname();
 
   return (
-    <div className={cx("lang")} role="group" aria-label={label}>
+    <div className="lang" role="group" aria-label={label}>
       {(Object.keys(LABELS) as Locale[]).map((loc) => {
         const href = alternatePath(pathname, loc) ?? pathname;
         return (
@@ -27,7 +26,7 @@ export function LangSwitch({ label }: { label: string }) {
             href={href}
             lang={loc}
             hrefLang={loc}
-            title={LABELS[loc].name}
+            aria-label={LABELS[loc].name}
             aria-current={loc === locale ? "true" : undefined}
             onClick={() => setLocale(loc)}
           >

@@ -5,83 +5,85 @@ import { useI18n } from "@/i18n/I18nContext";
 import { siteConfig } from "@/config/site";
 import { Logo } from "@/components/ui/Logo";
 import { LangSwitch } from "@/components/site/LangSwitch";
-import { StoreBadges } from "@/components/site/StoreBadges";
-import { cx } from "@/components/site/cx";
-import { homeCopy } from "@/content/home";
-import { landing, landingIds } from "@/content/landing";
-import { guideIds, guidesMeta } from "@/content/guides-meta";
-import { pageById } from "@/lib/pages";
+import { Stores } from "@/components/site/Stores";
+import { anchors, chrome, homePath, situationNames } from "@/content/chrome";
+import { situations } from "@/content/guide-slugs";
+import { routes } from "@/lib/routes";
+
+type FooterLink = { href: string; label: string };
 
 export function Footer() {
   const { locale } = useI18n();
-  const c = homeCopy[locale];
-  const t = c.footer;
-  const home = locale === "en" ? "/en" : "/";
-  const path = (id: string) => pageById(id).meta[locale]?.path ?? pageById(id).meta.tr.path;
+  const t = chrome[locale];
+  const f = t.footer;
+  const home = homePath[locale];
+  const a = anchors[locale];
 
-  const columns = [
+  const columns: { id: string; title: string; links: FooterLink[] }[] = [
     {
-      title: t.product,
+      id: "foot-product",
+      title: f.product,
       links: [
-        { href: `${home}#how-it-works`, label: c.nav.how },
-        { href: `${home}#invite`, label: t.inviteLink },
-        { href: `${home}#plans`, label: c.nav.plans },
-        { href: `${home}#faq`, label: c.nav.faq },
+        { href: `${home}#${a.split}`, label: t.nav.split },
+        { href: `${home}#${a.untangle}`, label: t.nav.untangle },
+        { href: `${home}#${a.start}`, label: t.nav.start },
+        { href: `${home}#${a.plans}`, label: t.nav.plans },
+        { href: `${home}#${a.faq}`, label: f.questions },
       ],
     },
     {
-      title: t.groups,
+      id: "foot-guides",
+      title: f.guides,
       links: [
-        ...landingIds.map((id) => ({ href: landing[id][locale].path, label: landing[id][locale].breadcrumb })),
-        ...guideIds.map((id) => ({ href: guidesMeta[id][locale].path, label: guidesMeta[id][locale].title })),
+        { href: routes.guides[locale], label: f.allGuides },
+        ...situations.map((s) => ({ href: routes[`situation-${s}`][locale], label: situationNames[locale][s] })),
+        ...f.featured.map((g) => ({ href: routes[`guide-${g.id}`][locale], label: g.label })),
       ],
     },
     {
-      title: t.support,
+      id: "foot-support",
+      title: f.support,
       links: [
-        { href: path("contact"), label: t.contact },
+        { href: routes.contact[locale], label: f.contact },
         { href: `mailto:${siteConfig.supportEmail}`, label: siteConfig.supportEmail },
-        { href: path("privacy"), label: t.privacy },
-        { href: path("terms"), label: t.terms },
-        { href: path("delete-account"), label: t.deleteAccount },
+        { href: routes.privacy[locale], label: f.privacy },
+        { href: routes.terms[locale], label: f.terms },
+        { href: routes["delete-account"][locale], label: f.deleteAccount },
       ],
     },
   ];
 
   return (
-    <footer className={cx("site-foot")}>
-      <div className={cx("wrap")}>
-        <div className={cx("foot-top")}>
-          <div className={cx("foot-brand")}>
-            <Link href={home} aria-label={c.nav.home} style={{ display: "inline-block", color: "var(--purple)" }}>
-              <Logo className={cx("wordmark")} aria-hidden="true" role={undefined} aria-label={undefined} />
+    <footer className="foot">
+      <div className="wrap">
+        <div className="foot__top">
+          <div className="foot__brand">
+            <Link className="foot__logo" href={home} aria-label={t.homeLabel}>
+              <Logo width={92} height={30} />
             </Link>
-            <p>{t.tagline}</p>
-            <StoreBadges labels={c.store} small />
+            <p>{f.tagline}</p>
+            <Stores locale={locale} />
           </div>
-          <nav className={cx("foot-cols")} aria-label={t.footLinks}>
-            {columns.map((col) => (
-              <div key={col.title}>
-                <h3>{col.title}</h3>
-                <ul>
-                  {col.links.map((l) => (
-                    <li key={l.href}>
-                      {l.href.startsWith("mailto:") ? <a href={l.href}>{l.label}</a> : <Link href={l.href}>{l.label}</Link>}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
+          {columns.map((col) => (
+            <nav className="foot__col" aria-labelledby={col.id} key={col.id}>
+              <h2 id={col.id}>{col.title}</h2>
+              <ul>
+                {col.links.map((l) => (
+                  <li key={l.href}>{l.href.startsWith("mailto:") ? <a href={l.href}>{l.label}</a> : <Link href={l.href}>{l.label}</Link>}</li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
-        <div className={cx("foot-bottom")}>
-          <span>
-            © {new Date().getFullYear()} {siteConfig.name} · {t.copyright}
-          </span>
-          <div className={cx("lang-row")}>
-            <span>{t.appLanguages}</span>
-            <LangSwitch label={t.langLabel} />
-          </div>
+        <div className="foot__bottom">
+          <p>
+            {f.languages} Türkçe, English, Deutsch, Español, Français, Italiano, Português, <span lang="ru">Русский</span>,{" "}
+            <span lang="ar" dir="rtl">
+              العربية
+            </span>
+          </p>
+          <LangSwitch label={f.langLabel} />
+          <p>© 2026 Orti</p>
         </div>
       </div>
     </footer>
