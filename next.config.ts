@@ -4,6 +4,15 @@ import createMDX from "@next/mdx";
 const nextConfig: NextConfig = {
   output: "standalone",
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
+  // The guides (Markdown) and the legal texts' headings are read from disk when a page renders.
+  outputFileTracingIncludes: { "/*": ["./src/content/**/*.md", "./src/content/**/*.mdx"] },
+  async redirects() {
+    // English guide slugs of the previous site
+    return [
+      { source: "/en/guides/before-a-group-trip", destination: "/en/guides/talk-about-money-before-a-trip", permanent: true },
+      { source: "/en/guides/flatmate-bills-rules", destination: "/en/guides/split-utility-bills-with-flatmates", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
