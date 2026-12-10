@@ -5,6 +5,8 @@
  * Only whitelisted fields are kept; nothing else is rendered or logged.
  */
 
+import { cache } from "react";
+
 export const INVITE_TOKEN_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
 
 export type InvitePreview = {
@@ -92,3 +94,6 @@ export async function fetchInvitePreview(
     return { status: "error" };
   }
 }
+
+/** One backend call per request: the page and its metadata share the result. */
+export const getInvitePreview = cache((token: string) => fetchInvitePreview(token));

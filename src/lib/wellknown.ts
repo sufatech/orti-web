@@ -4,12 +4,12 @@ type Ids = { appleTeamId: string; iosBundleId: string; androidPackage: string; a
 
 const defaults: Ids = siteConfig;
 
-/** Apple app-site-association for /invite/*. null while the team id is unknown. */
+/** Apple app-site-association for invite, short invite and group links. null while the team id is unknown. */
 export function appleAppSiteAssociation(ids: Ids = defaults) {
   if (!ids.appleTeamId) return null;
   return {
     applinks: {
-      details: [{ appIDs: [`${ids.appleTeamId}.${ids.iosBundleId}`], components: [{ "/": "/invite/*" }] }],
+      details: [{ appIDs: [`${ids.appleTeamId}.${ids.iosBundleId}`], components: [{ "/": "/invite/*" }, { "/": "/k/*" }, { "/": "/groups/*" }] }],
     },
   };
 }

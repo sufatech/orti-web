@@ -5,8 +5,11 @@ interface LogoProps extends React.SVGProps<SVGSVGElement> {
 }
 
 /** Brand mark colors (A2): the same on every background. */
-const BRAND_PURPLE = "#630ED4";
-const BRAND_CREAM = "#FFF3DF";
+export const BRAND_PURPLE = "#630ED4";
+export const BRAND_CREAM = "#FFF3DF";
+/** The A2 mark on a 1024 canvas: open ring + dot. */
+export const MARK_RING = "M711.9,519.0 A200,200 0 1 1 505.0,312.1";
+export const MARK_DOT = { cx: 653.4, cy: 370.6, r: 58 };
 
 /** The A2 mark tile: open ring + dot on purple, 1024 canvas scaled to 88. */
 function MarkTile() {
@@ -15,13 +18,13 @@ function MarkTile() {
       <rect x="6" y="6" width="88" height="88" rx="20" fill={BRAND_PURPLE} />
       <g transform="translate(6 6) scale(0.0859375)">
         <path
-          d="M711.9,519.0 A200,200 0 1 1 505.0,312.1"
+          d={MARK_RING}
           fill="none"
           stroke={BRAND_CREAM}
           strokeWidth="100"
           strokeLinecap="round"
         />
-        <circle cx="653.4" cy="370.6" r="58" fill={BRAND_CREAM} />
+        <circle {...MARK_DOT} fill={BRAND_CREAM} />
       </g>
     </>
   );

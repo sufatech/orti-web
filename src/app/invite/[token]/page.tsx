@@ -3,8 +3,9 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { formatInvite, inviteStrings, resolveInviteLocale } from "@/i18n/invite";
-import { fetchInvitePreview, type InvitePreviewResult } from "@/lib/invite/preview";
+import { getInvitePreview, type InvitePreviewResult } from "@/lib/invite/preview";
 import { inviteSchemeLink, inviteUniversalLink } from "@/lib/invite/links";
+import { requestSiteUrl } from "@/lib/site-url";
 import { OpenInApp } from "./OpenInApp";
 import { StoreButtons } from "./StoreButtons";
 
@@ -19,19 +20,22 @@ async function loadLocale(searchParams: Props["searchParams"]) {
 }
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
-  const [{ token }, locale] = await Promise.all([params, loadLocale(searchParams)]);
+  const [{ token }, locale, siteUrl] = await Promise.all([params, loadLocale(searchParams), requestSiteUrl()]);
   const s = inviteStrings[locale];
-  const result = await fetchInvitePreview(token);
+  const result = await getInvitePreview(token);
   const title =
-    result.status === "ok" ? `${result.preview.groupName} | ${s.title}` : s.genericTitle;
-  const description = s.whatIsOrti;
+    result.status === "ok" ? formatInvite(s.metaTitle, { group: result.preview.groupName }) : s.genericTitle;
+  const description = s.metaDescription;
+  const url = inviteUniversalLink(token, siteUrl);
   return {
+    // Decided per request so the card image comes from this deployment, not from production.
+    metadataBase: new URL(siteUrl),
     title,
     description,
     robots: { index: false, follow: false, nocache: true },
-    openGraph: { title, description, type: "website", url: inviteUniversalLink(token) },
+    openGraph: { title, description, type: "website", url },
     twitter: { card: "summary_large_image", title, description },
-    alternates: { canonical: inviteUniversalLink(token) },
+    alternates: { canonical: url },
   };
 }
 
@@ -58,6 +62,7 @@ function renderBody(
   token: string,
   s: (typeof inviteStrings)["tr" | "en"],
   locale: string,
+  siteUrl: string,
 ) {
   if (result.status === "ok") {
     const { groupName, memberCount, inviterName } = result.preview;
@@ -92,7 +97,7 @@ function renderBody(
         </div>
         <p className="text-sm text-text-muted leading-relaxed text-center">{s.whatIsOrti}</p>
         <OpenInApp
-          href={inviteUniversalLink(token)}
+          href={inviteUniversalLink(token, siteUrl)}
           schemeHref={inviteSchemeLink(token)}
           className="flex items-center justify-center h-14 w-full rounded-xl bg-primary text-white text-lg font-semibold shadow-[0_4px_14px_rgba(99,14,212,0.39)] transition-transform active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
@@ -135,9 +140,9 @@ function renderBody(
 }
 
 export default async function InvitePage({ params, searchParams }: Props) {
-  const [{ token }, locale] = await Promise.all([params, loadLocale(searchParams)]);
+  const [{ token }, locale, siteUrl] = await Promise.all([params, loadLocale(searchParams), requestSiteUrl()]);
   const s = inviteStrings[locale];
-  const result = await fetchInvitePreview(token);
+  const result = await getInvitePreview(token);
 
   return (
     <main
@@ -148,7 +153,7 @@ export default async function InvitePage({ params, searchParams }: Props) {
         <Logo className="h-9 w-auto" />
       </Link>
       <div className="w-full max-w-md rounded-3xl bg-surface p-6 sm:p-8 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)]">
-        {renderBody(result, token, s, locale)}
+        {renderBody(result, token, s, locale, siteUrl)}
       </div>
     </main>
   );

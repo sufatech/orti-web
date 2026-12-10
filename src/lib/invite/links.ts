@@ -1,7 +1,8 @@
 import { siteConfig } from "@/config/site";
 
-export function inviteUniversalLink(token: string): string {
-  return `${siteConfig.url}/invite/${encodeURIComponent(token)}`;
+/** `/invite/<token>` also for short `/k/<token>` links: app versions before the short link only claim `/invite/*`. */
+export function inviteUniversalLink(token: string, base: string = siteConfig.url): string {
+  return `${base}/invite/${encodeURIComponent(token)}`;
 }
 
 const SCHEME_PATTERN = /^[a-z][a-z0-9-]*$/;
@@ -14,6 +15,17 @@ export function getAppScheme(): string {
 
 export function inviteSchemeLink(token: string): string {
   return `${getAppScheme()}://invite/${encodeURIComponent(token)}`;
+}
+
+/** Group ids are int64 numbers; anything else is not a group link. */
+export const GROUP_ID_PATTERN = /^\d{1,18}$/;
+
+export function groupUniversalLink(id: string, base: string = siteConfig.url): string {
+  return `${base}/groups/${id}`;
+}
+
+export function groupSchemeLink(id: string): string {
+  return `${getAppScheme()}://groups/${id}`;
 }
 
 /** Play Store link carrying the invite token as Install Referrer. */
