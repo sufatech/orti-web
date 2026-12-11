@@ -4,13 +4,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Logo } from "@/components/ui/Logo";
 import { inviteStrings, resolveInviteLocale } from "@/i18n/invite";
-import { GROUP_ID_PATTERN, groupSchemeLink, groupUniversalLink } from "@/lib/invite/links";
+import { GROUP_CODE_PATTERN, groupCodeSchemeLink, groupCodeUniversalLink } from "@/lib/invite/links";
 import { requestSiteUrl } from "@/lib/site-url";
 import { OpenInApp } from "@/app/invite/[token]/OpenInApp";
 import { StoreButtons } from "@/app/invite/[token]/StoreButtons";
 
 type Props = {
-  params: Promise<{ id: string }>;
+  params: Promise<{ code: string }>;
   searchParams: Promise<{ lang?: string }>;
 };
 
@@ -34,12 +34,12 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 /**
- * Landing page of a group link (`/groups/<id>`), for people whose phone did not open the app.
- * It knows nothing about the group: no backend call, and the id is used only in the button's link.
+ * Landing page of a group link (`/g/<code>`), for people whose phone did not open the app.
+ * It knows nothing about the group: no backend call, and the code is used only in the button's link.
  */
 export default async function GroupLinkPage({ params, searchParams }: Props) {
-  const [{ id }, locale, siteUrl] = await Promise.all([params, loadLocale(searchParams), requestSiteUrl()]);
-  if (!GROUP_ID_PATTERN.test(id)) notFound();
+  const [{ code }, locale, siteUrl] = await Promise.all([params, loadLocale(searchParams), requestSiteUrl()]);
+  if (!GROUP_CODE_PATTERN.test(code)) notFound();
   const s = inviteStrings[locale];
 
   return (
@@ -57,8 +57,8 @@ export default async function GroupLinkPage({ params, searchParams }: Props) {
             <p className="text-text-muted leading-relaxed">{s.groupBody}</p>
           </div>
           <OpenInApp
-            href={groupUniversalLink(id, siteUrl)}
-            schemeHref={groupSchemeLink(id)}
+            href={groupCodeUniversalLink(code, siteUrl)}
+            schemeHref={groupCodeSchemeLink(code)}
             className="flex items-center justify-center h-14 w-full rounded-xl bg-primary text-white text-lg font-semibold shadow-[0_4px_14px_rgba(99,14,212,0.39)] transition-transform active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             {s.openCta}

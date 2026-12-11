@@ -9,7 +9,7 @@ export function appleAppSiteAssociation(ids: Ids = defaults) {
   if (!ids.appleTeamId) return null;
   return {
     applinks: {
-      details: [{ appIDs: [`${ids.appleTeamId}.${ids.iosBundleId}`], components: [{ "/": "/invite/*" }, { "/": "/k/*" }, { "/": "/groups/*" }] }],
+      details: [{ appIDs: [`${ids.appleTeamId}.${ids.iosBundleId}`], components: [{ "/": "/invite/*" }, { "/": "/k/*" }, { "/": "/g/*" }] }],
     },
   };
 }

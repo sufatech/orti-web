@@ -17,15 +17,15 @@ export function inviteSchemeLink(token: string): string {
   return `${getAppScheme()}://invite/${encodeURIComponent(token)}`;
 }
 
-/** Group ids are int64 numbers; anything else is not a group link. */
-export const GROUP_ID_PATTERN = /^\d{1,18}$/;
+/** Group share-link code: 10 base62 characters, opaque. */
+export const GROUP_CODE_PATTERN = /^[0-9A-Za-z]{10}$/;
 
-export function groupUniversalLink(id: string, base: string = siteConfig.url): string {
-  return `${base}/groups/${id}`;
+export function groupCodeUniversalLink(code: string, base: string = siteConfig.url): string {
+  return `${base}/g/${code}`;
 }
 
-export function groupSchemeLink(id: string): string {
-  return `${getAppScheme()}://groups/${id}`;
+export function groupCodeSchemeLink(code: string): string {
+  return `${getAppScheme()}://g/${code}`;
 }
 
 /** Play Store link carrying the invite token as Install Referrer. */

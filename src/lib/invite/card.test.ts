@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cardName } from "./card";
-import { GROUP_ID_PATTERN, groupSchemeLink, groupUniversalLink, inviteUniversalLink } from "./links";
+import { GROUP_CODE_PATTERN, groupCodeSchemeLink, groupCodeUniversalLink, inviteUniversalLink } from "./links";
 import { fetchInvitePreview } from "./preview";
 import { appleAppSiteAssociation } from "../wellknown";
 
@@ -31,13 +31,13 @@ describe("links with a base", () => {
   });
 
   it("builds group links", () => {
-    expect(groupUniversalLink("123", "https://dev.orti.app")).toBe("https://dev.orti.app/groups/123");
-    expect(groupSchemeLink("123")).toBe("orti://groups/123");
+    expect(groupCodeUniversalLink("Ab3dE5gH9k", "https://dev.orti.app")).toBe("https://dev.orti.app/g/Ab3dE5gH9k");
+    expect(groupCodeSchemeLink("Ab3dE5gH9k")).toBe("orti://g/Ab3dE5gH9k");
   });
 
-  it("accepts only numeric group ids", () => {
-    for (const id of ["1", "123", "9".repeat(18)]) expect(GROUP_ID_PATTERN.test(id)).toBe(true);
-    for (const id of ["", "abc", "12a", "-1", "1.5", "9".repeat(19), "12/3"]) expect(GROUP_ID_PATTERN.test(id)).toBe(false);
+  it("accepts only 10-character base62 group codes", () => {
+    for (const code of ["Ab3dE5gH9k", "0123456789"]) expect(GROUP_CODE_PATTERN.test(code)).toBe(true);
+    for (const code of ["", "kisa", "12345", "Ab3dE5gH9", "Ab3dE5gH9kX", "Ab3dE5gH9-", "Ab3dE/gH9k"]) expect(GROUP_CODE_PATTERN.test(code)).toBe(false);
   });
 });
 
@@ -51,6 +51,6 @@ describe("rate limited preview", () => {
 describe("app links", () => {
   it("cover the invite, short invite and group paths", () => {
     const aasa = appleAppSiteAssociation({ appleTeamId: "ABCDE12345", iosBundleId: "app.orti", androidPackage: "app.orti", androidSha256: [] });
-    expect(aasa?.applinks.details[0].components).toEqual([{ "/": "/invite/*" }, { "/": "/k/*" }, { "/": "/groups/*" }]);
+    expect(aasa?.applinks.details[0].components).toEqual([{ "/": "/invite/*" }, { "/": "/k/*" }, { "/": "/g/*" }]);
   });
 });
