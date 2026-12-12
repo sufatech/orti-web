@@ -112,9 +112,9 @@ export const legalCopy = {
     privacy: {
       title: "Gizlilik Politikası",
       sub: "ve Kişisel Verilerin İşlenmesine İlişkin Aydınlatma Metni",
-      meta: "Sürüm 2.0 · Son güncelleme: Ekim 2026",
+      meta: "Sürüm 2.0 · Son güncelleme: Aralık 2026",
     },
-    terms: { title: "Kullanım Koşulları", sub: undefined, meta: "Sürüm 2.0 · Yürürlük tarihi: Ekim 2026" },
+    terms: { title: "Kullanım Koşulları", sub: undefined, meta: "Sürüm 2.0 · Yürürlük tarihi: Aralık 2026" },
     /** Restates facts that are literally in the policy below; it does not replace it. The last item ends with the support address. */
     brief: {
       title: "Kısaca",
@@ -130,8 +130,8 @@ export const legalCopy = {
   en: {
     contents: "Contents",
     section: "section",
-    privacy: { title: "Privacy Policy", sub: "and Personal Data Processing Notice", meta: "Version 2.0 · Last updated: October 2026" },
-    terms: { title: "Terms of Service", sub: undefined, meta: "Version 2.1 · Effective date: October 2026" },
+    privacy: { title: "Privacy Policy", sub: "and Personal Data Processing Notice", meta: "Version 2.0 · Last updated: December 2026" },
+    terms: { title: "Terms of Service", sub: undefined, meta: "Version 2.1 · Effective date: December 2026" },
     brief: {
       title: "In short",
       items: [
