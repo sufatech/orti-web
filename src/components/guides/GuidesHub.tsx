@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Locale } from "@/i18n/translations";
+import type { GuideLocale } from "@/i18n/translations";
 import { chrome, situationNames, situationTone } from "@/content/chrome";
 import { featuredGuideId, situations } from "@/content/guide-slugs";
 import { guidesUi } from "@/content/guides-ui";
@@ -13,7 +13,7 @@ import { GuideCard, guideKind, Scene, Spot } from "./GuideCard";
 import { HubFilter } from "./HubFilter";
 
 /** The guides hub: one featured guide, then every guide grouped by situation. */
-export function GuidesHub({ locale }: { locale: Locale }) {
+export function GuidesHub({ locale }: { locale: GuideLocale }) {
   const ui = guidesUi[locale].hub;
   const names = situationNames[locale];
   const featured = guideById(locale, featuredGuideId);
@@ -70,7 +70,7 @@ export function GuidesHub({ locale }: { locale: Locale }) {
           </div>
         </section>
       ))}
-      <Cta locale={locale} />
+      <Cta locale={locale} campaign="rehber" />
       <div className="page__end" />
     </main>
   );

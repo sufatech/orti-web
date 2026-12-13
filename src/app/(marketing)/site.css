@@ -54,7 +54,7 @@ html:has(.site) body { background: #FFFAF2; }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .wrap { width: min(100%, 1200px); margin-inline: auto; padding-inline: var(--pad); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; text-decoration: none; }
+.skip { position: absolute; inset-inline-start: 16px; top: -60px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; text-decoration: none; }
 .skip:focus { top: 12px; }
 :where(.site) section { padding-block: clamp(64px, 8vw, 112px); }
 
@@ -106,7 +106,7 @@ html:has(.site) body { background: #FFFAF2; }
 .nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--paper) 86%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color 200ms ease; }
 .nav.is-stuck { border-bottom-color: var(--line); }
 .nav__bar { display: flex; align-items: center; gap: 24px; height: 68px; }
-.nav__logo { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; }
+.nav__logo { display: inline-flex; align-items: center; min-height: 44px; margin-inline-end: auto; }
 .nav__logo svg { height: 30px; width: auto; }
 .nav__links { display: flex; align-items: center; gap: 4px; }
 .nav__links a[aria-current] { background: var(--lilac); color: var(--purple-deep); }
@@ -588,6 +588,16 @@ html:has(.site) body { background: #FFFAF2; }
 .lang { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--lilac); color: var(--ink); font-weight: 700; }
 .lang a { display: inline-grid; place-items: center; min-width: 44px; min-height: 38px; border-radius: 999px; text-decoration: none; }
 .lang a[aria-current="true"] { background: #fff; box-shadow: 0 1px 2px rgba(40, 16, 90, .12); }
+/* The guides are in nine languages: there the switch is a menu that opens upwards */
+.lang--menu { position: relative; }
+.lang--menu button { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding-inline: 16px 12px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(40, 16, 90, .12); font-weight: 700; }
+.lang--menu button svg { width: 16px; height: 16px; transition: transform 200ms var(--ease-out); }
+.lang--menu button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.lang--menu ul { position: absolute; z-index: 5; inset-inline-start: 0; bottom: calc(100% + 8px); display: grid; gap: 2px; min-width: 180px; padding: 8px; border-radius: 20px; background: #fff; box-shadow: var(--shadow), 0 0 0 1px var(--line); }
+.lang--menu ul[hidden] { display: none; }
+.lang--menu ul a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; font-weight: 600; }
+.lang--menu ul a[aria-current="true"] { background: var(--lilac); color: var(--purple-deep); box-shadow: none; }
+@media (hover: hover) and (pointer: fine) { .lang--menu ul a:hover { background: var(--lilac); text-decoration: none; } }
 @media (max-width: 1024px) { .foot__top { grid-template-columns: repeat(3, minmax(0, 1fr)); } .foot__brand { grid-column: 1 / -1; } }
 @media (max-width: 700px) { .foot__top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; } .foot__col:last-child { grid-column: 1 / -1; } }
 /* ---------- Inner pages: shared pieces, guide cards, situation pages ---------- */
@@ -774,7 +784,7 @@ html:has(.site) body { background: #FFFAF2; }
 .exc__rows .is-out .av { color: var(--muted); }
 .exc__net { display: grid; gap: 10px; margin-top: 16px; }
 .exc__net li { display: grid; grid-template-columns: 34px minmax(0, 96px) minmax(40px, 1fr) minmax(128px, auto); }
-.exc__net b { text-align: right; font-weight: 700; white-space: nowrap; }
+.exc__net b { text-align: end; font-weight: 700; white-space: nowrap; }
 .exc__net small { font-size: .8125rem; font-weight: 600; }
 .exc__net .is-pos b { color: var(--green); }
 .exc__net .is-neg b { color: #8F4300; }
@@ -821,13 +831,13 @@ html:has(.site) body { background: #FFFAF2; }
 .rule > figure + figure { margin-top: 12px; }
 .msg figcaption, .chk figcaption, .dec figcaption { font-size: .8125rem; font-weight: 700; color: var(--purple-deep); }
 /* Message script: a sent chat bubble with a copy button */
-.msg { display: grid; justify-items: end; gap: 8px; padding-left: clamp(0px, 8vw, 96px); }
+.msg { display: grid; justify-items: end; gap: 8px; padding-inline-start: clamp(0px, 8vw, 96px); }
 .msg figcaption { justify-self: end; color: var(--muted); font-weight: 600; }
 .msg blockquote { margin: 0; padding: 14px 18px; border-radius: 22px 22px 6px 22px; background: var(--purple); color: #fff; font-size: 1rem; line-height: 1.5; transform-origin: 100% 100%; }
 .rule .msg p { margin: 0; }
 @media (scripting: enabled) { .site .rv:not(.is-in) .msg blockquote { opacity: 0; transform: scale(.94) translateY(6px); } }
 @media (scripting: enabled) { .site .rv .msg blockquote { transition: opacity 500ms 250ms var(--ease-out), transform 500ms 250ms var(--ease-out); } }
-.msg__copy { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px 0 10px; border-radius: 999px; background: var(--lilac); color: var(--purple-deep); font-size: .8125rem; font-weight: 700; transition: background-color 200ms ease, transform 160ms var(--ease-out); }
+.msg__copy { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding-inline: 10px 14px; border-radius: 999px; background: var(--lilac); color: var(--purple-deep); font-size: .8125rem; font-weight: 700; transition: background-color 200ms ease, transform 160ms var(--ease-out); }
 .msg__copy svg { width: 16px; height: 16px; }
 .msg__copy:active { transform: scale(.96); }
 .msg__copy.is-done { background: var(--mint); color: #0B5C3A; }
@@ -855,7 +865,7 @@ html:has(.site) body { background: #FFFAF2; }
 .follow h2 { font-size: clamp(1.125rem, 2vw, 1.3125rem); }
 .follow p { margin-top: 8px; }
 .careful + .follow, .rule + .follow { margin-top: clamp(36px, 5vw, 52px); }
-@media (max-width: 520px) { .dec dl > div { grid-template-columns: minmax(0, 1fr); } .msg { padding-left: 24px; } }
+@media (max-width: 520px) { .dec dl > div { grid-template-columns: minmax(0, 1fr); } .msg { padding-inline-start: 24px; } }
 /* ---------- Legal pages ---------- */
 .legal { display: grid; grid-template-columns: 250px minmax(0, calc(68ch + 112px)); gap: clamp(32px, 6vw, 88px); align-items: start; margin-top: clamp(32px, 5vw, 56px); }
 .toc { position: sticky; top: 92px; max-height: calc(100vh - 116px); overflow-y: auto; font-size: .9375rem; }
@@ -944,6 +954,27 @@ html:has(.site) body { background: #FFFAF2; }
 :lang(en) .sheet[data-mode="1"] .who__field input { text-align: left; }
 :lang(en) .sheet[data-mode="2"] .who__field { flex-direction: row; }
 :lang(en) .sheet[data-mode="2"] .who__field input { text-align: right; }
+
+/* ---------- The guides in other scripts ----------
+   Plus Jakarta Sans has no Russian or Arabic letters. Manrope and Noto Sans Arabic supply them: each is
+   listed first but holds only its own script, so Latin letters and digits still come from Jakarta. They are named
+   outright because the variables (--font-cyrillic, --font-arabic) also carry a metric fallback that claims every character. */
+.site:lang(ru) { font-family: "Manrope", var(--font-plus-jakarta-sans), system-ui, sans-serif; }
+.site:lang(ar) { font-family: "Noto Sans Arabic", var(--font-plus-jakarta-sans), system-ui, sans-serif; }
+/* Arabic letters join: no tightened tracking, and taller lines for the marks above and below */
+.site:lang(ar), .site:lang(ar) * { letter-spacing: 0 !important; }
+.site:lang(ar) :is(h1, h2) { line-height: 1.3; }
+.site:lang(ar) :is(.gc b, .exc__t, .feat h2, .pull p) { line-height: 1.5; }
+
+/* ---------- Right to left (Arabic) ----------
+   Layout follows the text direction through flex, grid and logical properties; these are the pieces that name a side. */
+[dir="rtl"] .site :is(.gc__meta, .sit__go, .feat__go, .dec dd, .guides) svg { transform: scaleX(-1); } /* arrows point the way the text runs */
+@media (hover: hover) and (pointer: fine) {
+  [dir="rtl"] .site :is(.gc a:hover .gc__meta, .feat:hover .feat__go, .sit__txt .sit__go:hover, .guides a:hover) svg { transform: scaleX(-1) translateX(4px); }
+}
+[dir="rtl"] .site .exc__bar i { transform-origin: right; }
+[dir="rtl"] .site .msg blockquote { border-radius: 22px 22px 22px 6px; transform-origin: 0 100%; }
+@media (max-width: 860px) { [dir="rtl"] .site .nav__links { transform-origin: top left; } }
 
 /* ---------- Reduced motion: everything visible, nothing moves ---------- */
 @media (prefers-reduced-motion: reduce) {

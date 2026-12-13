@@ -17,8 +17,10 @@ type Ui = (typeof guidesUi)["tr"]["guide"];
 /** The first two guides went live with the previous site; the rest with this one. */
 const PUBLISHED: Record<string, string> = { "tatile-cikmadan-once": "2026-11-03", "ev-arkadasi-fatura-duzeni": "2026-11-03" };
 const SEGMENTS = ["var(--seg-1)", "var(--seg-2)", "var(--seg-3)", "var(--seg-4)", "#4FAE7B", "#4A0AA3", "#8DB6EE"];
-const initials = (name: string) => (name === "Sen" ? "Sn" : name.slice(0, 2));
+const initials = (name: string) => (name === "Sen" ? "Sn" : Array.from(name).slice(0, 2).join(""));
 const css = (vars: Record<string, string | number>) => vars as React.CSSProperties;
+/** An amount keeps its own order ("$70", "-20 €") inside right-to-left text. */
+const money = (text: string) => <bdi>{text}</bdi>;
 
 function Avatar({ name, index }: { name: string; index?: number }) {
   return (
@@ -45,7 +47,7 @@ function Example({ ex, ui }: { ex: ExampleBlock; ui: Ui }) {
         <b className="exc__t">{ex.baslik}</b>
         <span className="exc__by">{mode}</span>
       </span>
-      {total && <b className="exc__sum num">{total}</b>}
+      {total && <b className="exc__sum num">{money(total)}</b>}
     </figcaption>
   );
 
@@ -64,7 +66,7 @@ function Example({ ex, ui }: { ex: ExampleBlock; ui: Ui }) {
                 <i style={css({ "--f": (Math.abs(r.cents) / max).toFixed(3) })} />
               </span>
               <b className="num">
-                {r.text.replace(/^[+-]/, "")}
+                {money(r.text.replace(/^[+\-−]/, ""))}
                 <small>{r.cents > 0 ? ` ${ui.owed}` : r.cents < 0 ? ` ${ui.owes}` : ""}</small>
               </b>
             </li>
@@ -91,7 +93,7 @@ function Example({ ex, ui }: { ex: ExampleBlock; ui: Ui }) {
           <li key={r.name}>
             <Avatar name={r.name} index={i} />
             <span className="exc__n">{r.name}</span>
-            <b className="num">{r.text}</b>
+            <b className="num">{money(r.text)}</b>
           </li>
         ))}
         {(equal ? (ex.haric ?? []) : []).map((name) => (
@@ -253,7 +255,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
                 <div className="ortibox__txt">
                   <h2 id="in-orti">{ui.orti}</h2>
                   <p>{guide.orti}</p>
-                  <Stores locale={locale} />
+                  <Stores locale={locale} campaign={guide.id} />
                 </div>
                 <div className="ortibox__shot">
                   <Phone>

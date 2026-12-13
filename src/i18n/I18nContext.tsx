@@ -3,9 +3,12 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { localeForPath } from "@/lib/routes";
-import type { Locale } from "./translations";
+import { languages, siteLocale, type GuideLocale, type Locale } from "./translations";
 
 interface I18nContextType {
+  /** Language of the page: one of the nine on a guide, Turkish or English elsewhere. */
+  lang: GuideLocale;
+  /** Language of the links to the rest of the site, which exists in Turkish and English. */
   locale: Locale;
   setLocale: (locale: Locale) => void;
 }
@@ -29,14 +32,15 @@ function getInitialLocale(): Locale {
 }
 
 /** The URL decides the language where it can (`forcedLocale` on the server, the path on the client); elsewhere the saved choice applies. */
-export function I18nProvider({ children, forcedLocale }: { children: ReactNode; forcedLocale?: Locale }) {
-  const [saved, setLocaleState] = useState<Locale>(forcedLocale ?? getInitialLocale);
+export function I18nProvider({ children, forcedLocale }: { children: ReactNode; forcedLocale?: GuideLocale }) {
+  const [saved, setLocaleState] = useState<Locale>(forcedLocale ? siteLocale(forcedLocale) : getInitialLocale);
   const pathname = usePathname();
-  const locale = (pathname === "/en" || pathname.startsWith("/en/") ? "en" : localeForPath(pathname)) ?? saved;
+  const lang: GuideLocale = localeForPath(pathname) ?? (pathname === "/en" || pathname.startsWith("/en/") ? "en" : saved);
 
   useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
+    document.documentElement.lang = languages[lang].tag;
+    document.documentElement.dir = languages[lang].dir;
+  }, [lang]);
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);
@@ -48,7 +52,7 @@ export function I18nProvider({ children, forcedLocale }: { children: ReactNode; 
   };
 
   return (
-    <I18nContext.Provider value={{ locale, setLocale }}>
+    <I18nContext.Provider value={{ lang, locale: siteLocale(lang), setLocale }}>
       {children}
     </I18nContext.Provider>
   );

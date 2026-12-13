@@ -1,32 +1,38 @@
 import type { Metadata } from "next";
-import type { Locale } from "@/i18n/translations";
+import { languages, type GuideLocale } from "@/i18n/translations";
 import { siteConfig } from "@/config/site";
-import { pageById } from "@/lib/pages";
+import { pageById, type PublicPage } from "@/lib/pages";
 
 export function absoluteUrl(path: string): string {
   return path === "/" ? siteConfig.url : `${siteConfig.url}${path}`;
 }
 
 /** Title, description, canonical, hreflang and social tags for a registered page. */
-export function pageMetadata(id: string, locale: Locale): Metadata {
+/**
+ * hreflang links of a page: one per language it exists in, plus x-default. A page in Turkish and English
+ * defaults to Turkish; the guides, which exist in every language, default to English. None for a page that exists once.
+ */
+export function alternateLanguages(page: PublicPage): Record<string, string> | undefined {
+  const entries = Object.entries(page.meta).map(([lang, meta]) => [languages[lang as GuideLocale].tag, absoluteUrl(meta.path)]);
+  if (entries.length < 2) return undefined;
+  const all = Object.fromEntries(entries) as Record<string, string>;
+  return { ...all, "x-default": entries.length > 2 ? all.en : all.tr };
+}
+
+export function pageMetadata(id: string, locale: GuideLocale): Metadata {
   const page = pageById(id);
   const own = page.meta[locale] ?? page.meta.tr;
-  const languages: Record<string, string> = {};
-  if (page.meta.en) {
-    languages.tr = absoluteUrl(page.meta.tr.path);
-    languages.en = absoluteUrl(page.meta.en.path);
-    languages["x-default"] = languages.tr;
-  }
+  const alternates = alternateLanguages(page);
   return {
     title: { absolute: own.title },
     description: own.description,
-    alternates: { canonical: absoluteUrl(own.path), ...(page.meta.en ? { languages } : {}) },
+    alternates: { canonical: absoluteUrl(own.path), ...(alternates ? { languages: alternates } : {}) },
     openGraph: {
       title: own.title,
       description: own.description,
       url: absoluteUrl(own.path),
       siteName: siteConfig.name,
-      locale: locale === "en" ? "en_US" : "tr_TR",
+      locale: languages[locale].og,
       type: "website",
       images: [absoluteUrl("/opengraph-image.png")],
     },
@@ -83,13 +89,13 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
-export function articleJsonLd(a: { title: string; description: string; path: string; datePublished: string; locale: Locale }) {
+export function articleJsonLd(a: { title: string; description: string; path: string; datePublished: string; locale: GuideLocale }) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: a.title,
     description: a.description,
-    inLanguage: a.locale,
+    inLanguage: languages[a.locale].tag,
     datePublished: a.datePublished,
     dateModified: a.datePublished,
     mainEntityOfPage: absoluteUrl(a.path),

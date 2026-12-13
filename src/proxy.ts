@@ -36,7 +36,7 @@ export function proxy(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
   const pathname = request.nextUrl.pathname;
-  const urlLocale = pathname === "/en" || pathname.startsWith("/en/") ? "en" : localeForPath(pathname);
+  const urlLocale = localeForPath(pathname) ?? (pathname === "/en" || pathname.startsWith("/en/") ? "en" : undefined);
   if (urlLocale) requestHeaders.set("x-locale", urlLocale);
   else requestHeaders.delete("x-locale");
   requestHeaders.set(

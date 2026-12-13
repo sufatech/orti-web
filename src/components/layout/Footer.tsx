@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useI18n } from "@/i18n/I18nContext";
 import { siteConfig } from "@/config/site";
 import { Logo } from "@/components/ui/Logo";
@@ -8,13 +9,14 @@ import { LangSwitch } from "@/components/site/LangSwitch";
 import { Stores } from "@/components/site/Stores";
 import { anchors, chrome, homePath, situationNames } from "@/content/chrome";
 import { situations } from "@/content/guide-slugs";
-import { routes } from "@/lib/routes";
+import { campaignForPath, pathFor, routes } from "@/lib/routes";
 
 type FooterLink = { href: string; label: string };
 
 export function Footer() {
-  const { locale } = useI18n();
-  const t = chrome[locale];
+  const { lang, locale } = useI18n();
+  const t = chrome[lang];
+  const campaign = campaignForPath(usePathname());
   const f = t.footer;
   const home = homePath[locale];
   const a = anchors[locale];
@@ -35,9 +37,9 @@ export function Footer() {
       id: "foot-guides",
       title: f.guides,
       links: [
-        { href: routes.guides[locale], label: f.allGuides },
-        ...situations.map((s) => ({ href: routes[`situation-${s}`][locale], label: situationNames[locale][s] })),
-        ...f.featured.map((g) => ({ href: routes[`guide-${g.id}`][locale], label: g.label })),
+        { href: pathFor("guides", lang), label: f.allGuides },
+        ...situations.map((s) => ({ href: pathFor(`situation-${s}`, lang), label: situationNames[lang][s] })),
+        ...f.featured.map((g) => ({ href: pathFor(`guide-${g.id}`, lang), label: g.label })),
       ],
     },
     {
@@ -62,7 +64,7 @@ export function Footer() {
               <Logo width={92} height={30} />
             </Link>
             <p>{f.tagline}</p>
-            <Stores locale={locale} />
+            <Stores locale={lang} campaign={campaign} />
           </div>
           {columns.map((col) => (
             <nav className="foot__col" aria-labelledby={col.id} key={col.id}>
