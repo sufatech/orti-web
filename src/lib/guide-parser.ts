@@ -1,8 +1,8 @@
-import type { Locale } from "@/i18n/translations";
+import type { GuideLocale } from "@/i18n/translations";
 
 /**
  * Guide files: front matter + Markdown with four fenced block types (ornek, mesaj, liste, karar).
- * Field keys and enum values are Turkish in both locales; only the fixed headings differ.
+ * Field keys and enum values are Turkish in every language; only the fixed headings differ.
  */
 
 export type { Situation } from "@/content/guide-slugs";
@@ -40,7 +40,7 @@ export type GuideMeta = {
   summary: string;
   shortAnswer: string;
   related: string[];
-  /** English files name the Turkish guide they pair with. */
+  /** Every language but Turkish names the Turkish guide it pairs with. */
   trSlug?: string;
 };
 
@@ -52,27 +52,41 @@ export type GuideDoc = {
   follow?: { heading: string; text: string };
 };
 
-const FIXED: Record<Locale, { orti: string; follow: RegExp; warn: string }> = {
-  tr: { orti: "Orti'de böyle", follow: /^Peki ya\b/, warn: "**Dikkat:**" },
-  en: { orti: "In Orti", follow: /^What if\b/, warn: "**Heads up:**" },
+/** The three fixed pieces of a guide: the "In Orti" heading, how the closing question begins, the warning label. */
+const FIXED: Record<GuideLocale, { orti: string; follow: string; warn: string }> = {
+  tr: { orti: "Orti'de böyle", follow: "Peki ya", warn: "**Dikkat:**" },
+  en: { orti: "In Orti", follow: "What if", warn: "**Heads up:**" },
+  de: { orti: "In Orti", follow: "Und was, wenn", warn: "**Achtung:**" },
+  es: { orti: "En Orti", follow: "¿Y si", warn: "**Ojo:**" },
+  fr: { orti: "Dans Orti", follow: "Et si", warn: "**Attention :**" },
+  it: { orti: "Su Orti", follow: "E se", warn: "**Attenzione:**" },
+  pt: { orti: "No Orti", follow: "E se", warn: "**Atenção:**" },
+  ru: { orti: "В Orti", follow: "А если", warn: "**Важно:**" },
+  ar: { orti: "في Orti", follow: "ماذا لو", warn: "**تنبيه:**" },
 };
 
-const SYMBOLS = "₺€$£";
-const AMOUNT = new RegExp(`^(.+?) ([+-]?(?:[\\d.,]+ [${SYMBOLS}]|[${SYMBOLS}][\\d.,]+))$`);
+const SYMBOL = "(?:R\\$|[₺€$£₽])";
+const NUMBER = "\\d[\\d.,\\s]*";
+const AMOUNT = new RegExp(`^(.+?)\\s([+\\-−]?(?:${NUMBER}${SYMBOL}|${SYMBOL}\\s?${NUMBER}))$`);
 
-/** "12.000 ₺", "416,67 ₺", "$1,350", "+$70", "-1.600 ₺" in whole cents. */
-export function parseMoney(text: string, locale: Locale): number {
-  const sign = text.trim().startsWith("-") ? -1 : 1;
+/**
+ * An amount in whole cents, however the language writes it: "12.000 ₺", "416,67 ₺", "$1,350", "+$70",
+ * "1 350 €", "R$ 54,50", "5 450 ₽", "−70 €". A comma or point followed by exactly two last digits is the
+ * decimal mark; every other one groups thousands.
+ */
+export function parseMoney(text: string): number {
+  const sign = /^\s*[-−]/.test(text) ? -1 : 1;
   const digits = text.replace(/[^\d.,]/g, "");
-  const normal = locale === "tr" ? digits.replace(/\./g, "").replace(",", ".") : digits.replace(/,/g, "");
-  return sign * Math.round(Number(normal) * 100);
+  const cents = /[.,](\d{2})$/.exec(digits);
+  const whole = (cents ? digits.slice(0, -3) : digits).replace(/[.,]/g, "");
+  return sign * (Number(whole) * 100 + (cents ? Number(cents[1]) : 0));
 }
 
-function pairs(text: string, locale: Locale): Amount[] {
+function pairs(text: string): Amount[] {
   return text.split(", ").map((item) => {
     const m = AMOUNT.exec(item);
     if (!m) throw new Error(`Not a "name amount" pair: ${item}`);
-    return { name: m[1], text: m[2], cents: parseMoney(m[2], locale) };
+    return { name: m[1], text: m[2], cents: parseMoney(m[2]) };
   });
 }
 
@@ -95,7 +109,7 @@ function parseFrontMatter(fm: string): GuideMeta {
   };
 }
 
-function buildBlock(lang: string, lines: string[], locale: Locale): Block[] {
+function buildBlock(lang: string, lines: string[]): Block[] {
   const fields: Record<string, string> = {};
   const rows: string[] = [];
   for (const line of lines) {
@@ -118,8 +132,8 @@ function buildBlock(lang: string, lines: string[], locale: Locale): Block[] {
           pay: fields.pay,
           haric: list(fields.haric),
           odeyen: fields.odeyen,
-          paylar: fields.paylar ? pairs(fields.paylar, locale) : undefined,
-          satirlar: fields.satirlar ? pairs(fields.satirlar, locale) : undefined,
+          paylar: fields.paylar ? pairs(fields.paylar) : undefined,
+          satirlar: fields.satirlar ? pairs(fields.satirlar) : undefined,
           metin: fields.metin,
         },
       ];
@@ -144,29 +158,32 @@ function buildBlock(lang: string, lines: string[], locale: Locale): Block[] {
   }
 }
 
-export function parseGuide(source: string, locale: Locale): GuideDoc {
+export function parseGuide(source: string, locale: GuideLocale): GuideDoc {
   const [, fm, body] = source.split(/^---\n/m);
   const fixed = FIXED[locale];
   const sections: { heading: string; blocks: Block[] }[] = [];
   let warn: string | undefined;
   let fence: { lang: string; lines: string[] } | null = null;
 
+  // The fixed strings are matched with plain spaces; French sets a no-break space before its colon.
+  const plain = (text: string) => text.replace(/[  ]/g, " ");
+
   for (const line of body.trim().split("\n")) {
     if (fence) {
       if (line === "```") {
-        sections.at(-1)?.blocks.push(...buildBlock(fence.lang, fence.lines, locale));
+        sections.at(-1)?.blocks.push(...buildBlock(fence.lang, fence.lines));
         fence = null;
       } else fence.lines.push(line);
     } else if (!line.trim()) continue;
     else if (line.startsWith("```")) fence = { lang: line.slice(3).trim(), lines: [] };
     else if (line.startsWith("## ")) sections.push({ heading: line.slice(3), blocks: [] });
-    else if (line.startsWith(fixed.warn)) warn = line.slice(fixed.warn.length).trim();
+    else if (plain(line).startsWith(fixed.warn)) warn = line.slice(fixed.warn.length).trim();
     else sections.at(-1)?.blocks.push({ kind: "p", text: line });
   }
 
   const text = (s: { blocks: Block[] }) => s.blocks.flatMap((b) => (b.kind === "p" ? [b.text] : [])).join(" ");
-  const orti = sections.find((s) => s.heading === fixed.orti);
-  const follow = sections.find((s) => fixed.follow.test(s.heading));
+  const orti = sections.find((s) => plain(s.heading) === fixed.orti);
+  const follow = sections.find((s) => plain(s.heading).startsWith(fixed.follow));
   return {
     meta: parseFrontMatter(fm),
     parts: sections.filter((s) => s !== orti && s !== follow),
@@ -177,7 +194,7 @@ export function parseGuide(source: string, locale: Locale): GuideDoc {
 }
 
 /** Null when the card adds up (or has no numbers), otherwise what is wrong. */
-export function exampleError(ex: ExampleBlock, locale: Locale): string | null {
+export function exampleError(ex: ExampleBlock): string | null {
   const sum = (rows: Amount[]) => rows.reduce((a, r) => a + r.cents, 0);
   if (!ex.metin) return "no text";
   switch (ex.tur) {
@@ -186,13 +203,13 @@ export function exampleError(ex: ExampleBlock, locale: Locale): string | null {
     case "esit": {
       const people = ex.kisiler ?? [];
       if (!ex.pay || !ex.toplam || !people.length) return "esit needs kisiler, pay and toplam";
-      if (parseMoney(ex.pay, locale) * people.length !== parseMoney(ex.toplam, locale)) return "pay x people != toplam";
+      if (parseMoney(ex.pay) * people.length !== parseMoney(ex.toplam)) return "pay x people != toplam";
       if (ex.odeyen && !people.includes(ex.odeyen)) return "odeyen is not in kisiler";
       return null;
     }
     case "tutar":
       if (!ex.paylar || !ex.toplam) return "tutar needs paylar and toplam";
-      return sum(ex.paylar) === parseMoney(ex.toplam, locale) ? null : "paylar do not add up to toplam";
+      return sum(ex.paylar) === parseMoney(ex.toplam) ? null : "paylar do not add up to toplam";
     case "denge":
       if (!ex.satirlar) return "denge needs satirlar";
       return sum(ex.satirlar) === 0 ? null : "satirlar do not net to zero";
@@ -220,6 +237,17 @@ export function guideText(doc: GuideDoc): string {
 }
 
 export function readingMinutes(doc: GuideDoc): number {
-  const words = guideText(doc).match(/[0-9A-Za-zÇĞİÖŞÜçğıöşü'’.,%€₺$/÷×=]+/g) ?? [];
+  const words = guideText(doc).match(/[\p{L}\p{N}'’.,%€₺$/÷×=]+/gu) ?? [];
   return Math.max(1, Math.round(words.length / 200));
+}
+
+/**
+ * The letters inside a person's avatar: the first two of the name. Arabic gets one, since its letters
+ * join, and the article is skipped so that "الغرفة" and "الشرفة" do not both come out as "ال".
+ */
+export function initials(name: string): string {
+  if (name === "Sen") return "Sn";
+  if (!/^\p{Script=Arabic}/u.test(name)) return Array.from(name).slice(0, 2).join("");
+  const word = name.replace(/^ال(?=\p{Script=Arabic}{2})/u, "");
+  return [...new Intl.Segmenter("ar", { granularity: "grapheme" }).segment(word)][0].segment;
 }

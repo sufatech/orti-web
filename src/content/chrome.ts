@@ -1,4 +1,4 @@
-import type { Locale } from "@/i18n/translations";
+import type { GuideLocale, Locale } from "@/i18n/translations";
 
 /** Section ids on the home page. They are part of the URL, so each language has its own. */
 export const anchors = {
@@ -8,7 +8,10 @@ export const anchors = {
 
 export const homePath: Record<Locale, string> = { tr: "/", en: "/en" };
 
-/** Navigation, footer and the pieces every page shares. */
+/**
+ * Navigation, footer and the pieces every page shares. Every language has them, because the guides do;
+ * on a guide in a language other than Turkish and English, links to the rest of the site lead to the English pages.
+ */
 export const chrome = {
   tr: {
     skip: "İçeriğe geç",
@@ -69,12 +72,222 @@ export const chrome = {
     },
     cta: { title: "Get it before the next bill arrives.", text: "Start without an account. The first 3 groups you create are free." },
   },
-} as const satisfies Record<Locale, unknown>;
+  de: {
+    skip: "Zum Inhalt springen",
+    homeLabel: "Orti Startseite",
+    menuLabel: "Hauptmenü",
+    menuOpen: "Menü öffnen",
+    menuClose: "Menü schließen",
+    nav: { split: "So wird geteilt", untangle: "Schulden vereinfachen", start: "Loslegen", plans: "Kostenlos und Pro", guides: "Ratgeber" },
+    download: "App laden",
+    store: { appStore: "Laden im", googlePlay: "Jetzt bei" },
+    footer: {
+      tagline: "Orti bewegt kein Geld; es zeigt nur, wer wem wie viel zahlen sollte.",
+      product: "Produkt",
+      questions: "Fragen",
+      guides: "Ratgeber",
+      allGuides: "Alle Ratgeber",
+      featured: [
+        { id: "herkes-ayni-seyi-yapmadiysa", label: "Wie teilt man Urlaubskosten, wenn nicht alle mitmachen?" },
+        { id: "odalar-esit-degilse-kira", label: "Wie teilt man die Miete bei ungleichen Zimmern?" },
+      ],
+      support: "Hilfe und Rechtliches",
+      contact: "Kontakt",
+      privacy: "Datenschutz",
+      terms: "Nutzungsbedingungen",
+      deleteAccount: "Konto löschen",
+      languages: "Die App gibt es in 9 Sprachen:",
+      langLabel: "Sprache der Seite",
+    },
+    cta: { title: "Hol dir Orti, bevor die nächste Rechnung kommt.", text: "Du startest ohne Konto. Die ersten 3 Gruppen, die du erstellst, sind kostenlos." },
+  },
+  es: {
+    skip: "Saltar al contenido",
+    homeLabel: "Inicio de Orti",
+    menuLabel: "Menú principal",
+    menuOpen: "Abrir menú",
+    menuClose: "Cerrar menú",
+    nav: { split: "Cómo divide", untangle: "Simplificar deudas", start: "Primeros pasos", plans: "Gratis y Pro", guides: "Guías" },
+    download: "Descargar",
+    store: { appStore: "Consíguelo en el", googlePlay: "Disponible en" },
+    footer: {
+      tagline: "Orti no mueve dinero; solo muestra quién debe pagar a quién y cuánto.",
+      product: "Producto",
+      questions: "Preguntas",
+      guides: "Guías",
+      allGuides: "Todas las guías",
+      featured: [
+        { id: "herkes-ayni-seyi-yapmadiysa", label: "¿Cómo dividir los gastos del viaje si no todos participan?" },
+        { id: "odalar-esit-degilse-kira", label: "¿Cómo dividir el alquiler si las habitaciones no son iguales?" },
+      ],
+      support: "Ayuda y legal",
+      contact: "Contacto",
+      privacy: "Política de privacidad",
+      terms: "Términos de uso",
+      deleteAccount: "Eliminar cuenta",
+      languages: "La app está en 9 idiomas:",
+      langLabel: "Idioma del sitio",
+    },
+    cta: { title: "Descárgala antes de que llegue la próxima cuenta.", text: "Empiezas sin crear una cuenta. Los 3 primeros grupos que crees son gratis." },
+  },
+  fr: {
+    skip: "Aller au contenu",
+    homeLabel: "Accueil Orti",
+    menuLabel: "Menu principal",
+    menuOpen: "Ouvrir le menu",
+    menuClose: "Fermer le menu",
+    nav: { split: "Comment ça partage", untangle: "Simplifier les dettes", start: "Pour commencer", plans: "Gratuit et Pro", guides: "Guides" },
+    download: "Télécharger",
+    store: { appStore: "Télécharger dans l'", googlePlay: "Disponible sur" },
+    footer: {
+      tagline: "Orti ne déplace pas d'argent ; il montre seulement qui doit payer qui, et combien.",
+      product: "Produit",
+      questions: "Questions",
+      guides: "Guides",
+      allGuides: "Tous les guides",
+      featured: [
+        { id: "herkes-ayni-seyi-yapmadiysa", label: "Comment partager les frais du voyage si tout le monde ne participe pas ?" },
+        { id: "odalar-esit-degilse-kira", label: "Comment partager le loyer quand les chambres sont inégales ?" },
+      ],
+      support: "Aide et mentions légales",
+      contact: "Contact",
+      privacy: "Politique de confidentialité",
+      terms: "Conditions d'utilisation",
+      deleteAccount: "Supprimer le compte",
+      languages: "L'appli existe en 9 langues :",
+      langLabel: "Langue du site",
+    },
+    cta: { title: "Installe-la avant la prochaine addition.", text: "Tu commences sans créer de compte. Les 3 premiers groupes que tu crées sont gratuits." },
+  },
+  it: {
+    skip: "Vai al contenuto",
+    homeLabel: "Home di Orti",
+    menuLabel: "Menu principale",
+    menuOpen: "Apri il menu",
+    menuClose: "Chiudi il menu",
+    nav: { split: "Come divide", untangle: "Semplifica i debiti", start: "Per iniziare", plans: "Gratis e Pro", guides: "Guide" },
+    download: "Scarica",
+    store: { appStore: "Scarica su", googlePlay: "Disponibile su" },
+    footer: {
+      tagline: "Orti non sposta denaro; mostra solo chi deve pagare chi, e quanto.",
+      product: "Prodotto",
+      questions: "Domande",
+      guides: "Guide",
+      allGuides: "Tutte le guide",
+      featured: [
+        { id: "herkes-ayni-seyi-yapmadiysa", label: "Come dividere le spese del viaggio se non tutti partecipano?" },
+        { id: "odalar-esit-degilse-kira", label: "Come dividere l'affitto se le stanze non sono uguali?" },
+      ],
+      support: "Assistenza e note legali",
+      contact: "Contatti",
+      privacy: "Informativa sulla privacy",
+      terms: "Termini di servizio",
+      deleteAccount: "Elimina account",
+      languages: "L'app è in 9 lingue:",
+      langLabel: "Lingua del sito",
+    },
+    cta: { title: "Scaricala prima che arrivi il prossimo conto.", text: "Inizi senza creare un account. I primi 3 gruppi che crei sono gratis." },
+  },
+  pt: {
+    skip: "Pular para o conteúdo",
+    homeLabel: "Página inicial do Orti",
+    menuLabel: "Menu principal",
+    menuOpen: "Abrir menu",
+    menuClose: "Fechar menu",
+    nav: { split: "Como divide", untangle: "Simplificar dívidas", start: "Primeiros passos", plans: "Grátis e Pro", guides: "Guias" },
+    download: "Baixar",
+    store: { appStore: "Baixar na", googlePlay: "Disponível no" },
+    footer: {
+      tagline: "O Orti não movimenta dinheiro; só mostra quem deve pagar a quem, e quanto.",
+      product: "Produto",
+      questions: "Perguntas",
+      guides: "Guias",
+      allGuides: "Todos os guias",
+      featured: [
+        { id: "herkes-ayni-seyi-yapmadiysa", label: "Como dividir os gastos da viagem se nem todos participam?" },
+        { id: "odalar-esit-degilse-kira", label: "Como dividir o aluguel se os quartos não são iguais?" },
+      ],
+      support: "Suporte e legal",
+      contact: "Contato",
+      privacy: "Política de Privacidade",
+      terms: "Termos de Uso",
+      deleteAccount: "Excluir conta",
+      languages: "O app está em 9 idiomas:",
+      langLabel: "Idioma do site",
+    },
+    cta: { title: "Baixe antes da próxima conta chegar.", text: "Você começa sem criar conta. Os 3 primeiros grupos que você criar são grátis." },
+  },
+  ru: {
+    skip: "Перейти к содержимому",
+    homeLabel: "Главная Orti",
+    menuLabel: "Главное меню",
+    menuOpen: "Открыть меню",
+    menuClose: "Закрыть меню",
+    nav: { split: "Как делит", untangle: "Упростить долги", start: "С чего начать", plans: "Бесплатно и Pro", guides: "Гайды" },
+    download: "Скачать",
+    store: { appStore: "Загрузите в", googlePlay: "Доступно в" },
+    footer: {
+      tagline: "Orti не переводит деньги: он только показывает, кто кому и сколько должен заплатить.",
+      product: "Продукт",
+      questions: "Вопросы",
+      guides: "Гайды",
+      allGuides: "Все гайды",
+      featured: [
+        { id: "herkes-ayni-seyi-yapmadiysa", label: "Как делить расходы в поездке, если участвуют не все?" },
+        { id: "odalar-esit-degilse-kira", label: "Как делить аренду, если комнаты разные?" },
+      ],
+      support: "Поддержка и документы",
+      contact: "Контакты",
+      privacy: "Политика конфиденциальности",
+      terms: "Условия использования",
+      deleteAccount: "Удалить аккаунт",
+      languages: "Приложение на 9 языках:",
+      langLabel: "Язык сайта",
+    },
+    cta: { title: "Скачайте до следующего общего счёта.", text: "Начать можно без аккаунта. Первые 3 группы, которые вы создадите, бесплатны." },
+  },
+  ar: {
+    skip: "انتقل إلى المحتوى",
+    homeLabel: "الصفحة الرئيسية لـ Orti",
+    menuLabel: "القائمة الرئيسية",
+    menuOpen: "افتح القائمة",
+    menuClose: "أغلق القائمة",
+    nav: { split: "كيف يقسّم", untangle: "تبسيط الديون", start: "البداية", plans: "مجاني و Pro", guides: "الأدلة" },
+    download: "تنزيل",
+    store: { appStore: "حمّله من", googlePlay: "احصل عليه من" },
+    footer: {
+      tagline: "Orti لا ينقل الأموال؛ يوضّح فقط من يدفع لمن، وكم.",
+      product: "المنتج",
+      questions: "الأسئلة",
+      guides: "الأدلة",
+      allGuides: "كل الأدلة",
+      featured: [
+        { id: "herkes-ayni-seyi-yapmadiysa", label: "كيف نقسّم مصاريف الرحلة إذا لم يشارك الجميع؟" },
+        { id: "odalar-esit-degilse-kira", label: "كيف نقسّم الإيجار إذا كانت الغرف غير متساوية؟" },
+      ],
+      support: "الدعم والشؤون القانونية",
+      contact: "اتصل بنا",
+      privacy: "سياسة الخصوصية",
+      terms: "شروط الاستخدام",
+      deleteAccount: "حذف الحساب",
+      languages: "التطبيق متوفر بـ 9 لغات:",
+      langLabel: "لغة الموقع",
+    },
+    cta: { title: "حمّله قبل أن تصل الفاتورة القادمة.", text: "ابدأ دون إنشاء حساب. أول 3 مجموعات تنشئها مجانية." },
+  },
+} as const satisfies Record<GuideLocale, unknown>;
 
 /** Names used across the guides, the hub and the situation pages. */
 export const situationNames = {
   tr: { tatil: "Tatil", ev: "Ev arkadaşları", arkadas: "Arkadaş grupları" },
   en: { tatil: "Trips", ev: "Flatmates", arkadas: "Friend groups" },
-} as const;
+  de: { tatil: "Urlaub", ev: "WG", arkadas: "Freundeskreis" },
+  es: { tatil: "Viajes", ev: "Compañeros de piso", arkadas: "Grupos de amigos" },
+  fr: { tatil: "Voyages", ev: "Colocation", arkadas: "Groupes d'amis" },
+  it: { tatil: "Viaggi", ev: "Coinquilini", arkadas: "Gruppi di amici" },
+  pt: { tatil: "Viagens", ev: "Quem divide a casa", arkadas: "Grupos de amigos" },
+  ru: { tatil: "Поездки", ev: "Соседи по квартире", arkadas: "Компании друзей" },
+  ar: { tatil: "الرحلات", ev: "شركاء السكن", arkadas: "مجموعات الأصدقاء" },
+} as const satisfies Record<GuideLocale, unknown>;
 
 export const situationTone = { tatil: "blue", ev: "mint", arkadas: "peach" } as const;

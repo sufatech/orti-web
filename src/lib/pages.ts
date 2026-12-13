@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
-import type { Locale } from "@/i18n/translations";
-import { guideIds } from "@/content/guide-slugs";
+import type { GuideLocale } from "@/i18n/translations";
+import { guideIds, guideLocales } from "@/content/guide-slugs";
+import { guideMetaTitles, hubMeta } from "@/content/guides-meta";
 import { guideById } from "@/lib/guides";
 import { routes } from "@/lib/routes";
 
@@ -10,8 +11,8 @@ export type LocalizedMeta = { path: string; title: string; description: string }
 
 export type PublicPage = {
   id: string;
-  /** Both locales, or only `tr` for a page that exists once. */
-  meta: { tr: LocalizedMeta } & Partial<Record<"en", LocalizedMeta>>;
+  /** Turkish and English, plus every other published language for the guides; only `tr` for a page that exists once. */
+  meta: { tr: LocalizedMeta } & Partial<Record<GuideLocale, LocalizedMeta>>;
   priority: number;
   changeFrequency: NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 };
@@ -55,13 +56,6 @@ const staticPages: PublicPage[] = [
     { title: "Split the bill with friends · Orti", description: "Dinners, gifts and coffees with friends: whoever pays adds it, Orti splits it, and small debts are settled before they pile up." },
   ),
   page(
-    "guides",
-    0.7,
-    "monthly",
-    { title: "Rehber · Orti", description: "Tatilde, evde, arkadaş grubunda ortak harcama: 15 soru ve kısa cevapları." },
-    { title: "Guides · Orti", description: "Shared costs on a trip, at home and among friends: 15 questions and their short answers." },
-  ),
-  page(
     "contact",
     0.3,
     "yearly",
@@ -91,40 +85,29 @@ const staticPages: PublicPage[] = [
   ),
 ];
 
-/** A guide's page title is its question; the few that run past 60 characters get a shorter one here. */
-const shortTitles: Record<Locale, Record<string, string>> = {
-  tr: {
-    "arabayla-yolculuk-masraflari": "Arabayla tatilde benzin ve otoyol masrafı nasıl bölünür?",
-    "herkes-ayni-seyi-yapmadiysa": "Herkes aynı şeyi yapmadıysa tatil masrafı nasıl bölünür?",
-    "yurt-disinda-farkli-para-birimi": "Yurt dışı tatilinde euro ve lira masrafı nasıl hesaplanır?",
-    "ev-arkadasi-fatura-duzeni": "Evde elektrik, su ve internet faturası nasıl bölünür?",
-    "ortak-market-duzeni": "Ev arkadaşlarıyla ortak market alışverişi nasıl izlenir?",
-    "eve-biri-tasininca-ayrilinca": "Ev arkadaşı taşınırken, ayrılırken hesap nasıl kapatılır?",
-  },
-  en: {
-    "ortak-tatil-butcesi": "A shared trip kitty, or record who paid for what?",
-    "herkes-ayni-seyi-yapmadiysa": "How do you split trip costs when not everyone joins in?",
-    "ev-arkadasi-fatura-duzeni": "How do flatmates split electricity, water and internet?",
-    "depozito-ve-ortak-esya": "How do flatmates split the deposit and shared furniture?",
-    "borcu-nazikce-istemek": "How do you ask a friend to pay their share of an expense?",
-    "restoranda-esit-mi-yedigini-mi": "Split a restaurant bill evenly, or pay for what you ordered?",
-    "kucuk-borclar-birikince": "When and how should you settle small debts with friends?",
-  },
+const inEvery = (meta: (locale: GuideLocale) => LocalizedMeta) => Object.fromEntries(guideLocales.map((locale) => [locale, meta(locale)])) as PublicPage["meta"];
+
+const hubPage: PublicPage = {
+  id: "guides",
+  meta: inEvery((locale) => ({ path: routes.guides[locale]!, ...hubMeta[locale] })),
+  priority: 0.7,
+  changeFrequency: "monthly",
 };
 
-const guideMeta = (id: string, locale: Locale): LocalizedMeta => {
+/** A guide's page title is its question; the ones that run past 60 characters have a shorter one in content/guides-meta. */
+const guideMeta = (id: string, locale: GuideLocale): LocalizedMeta => {
   const guide = guideById(locale, id);
-  return { path: guide.path, title: shortTitles[locale][id] ?? guide.meta.title, description: guide.meta.summary };
+  return { path: guide.path, title: guideMetaTitles[locale][id] ?? guide.meta.title, description: guide.meta.summary };
 };
 
 const guidePages: PublicPage[] = guideIds.map((id) => ({
   id: `guide-${id}`,
-  meta: { tr: guideMeta(id, "tr"), en: guideMeta(id, "en") },
+  meta: inEvery((locale) => guideMeta(id, locale)),
   priority: 0.6,
   changeFrequency: "monthly",
 }));
 
-export const publicPages: PublicPage[] = [...staticPages.slice(0, 5), ...guidePages, ...staticPages.slice(5)];
+export const publicPages: PublicPage[] = [...staticPages.slice(0, 4), hubPage, ...guidePages, ...staticPages.slice(4)];
 
 export function pageById(id: string): PublicPage {
   const found = publicPages.find((p) => p.id === id);

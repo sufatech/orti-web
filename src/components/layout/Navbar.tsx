@@ -6,19 +6,19 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/Logo";
 import { useI18n } from "@/i18n/I18nContext";
 import { anchors, chrome, homePath } from "@/content/chrome";
-import { routes } from "@/lib/routes";
+import { pathFor, routes } from "@/lib/routes";
 
 export function Navbar() {
-  const { locale } = useI18n();
+  const { lang, locale } = useI18n();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [stuck, setStuck] = useState(false);
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  const t = chrome[locale];
+  const t = chrome[lang];
   const home = homePath[locale];
   const anchor = (id: keyof (typeof anchors)["tr"]) => `${home}#${anchors[locale][id]}`;
-  const inGuides = Object.entries(routes).some(([id, r]) => /^(guide|situation)/.test(id) && r[locale] === pathname);
+  const inGuides = Object.entries(routes).some(([id, r]) => /^(guide|situation)/.test(id) && r[lang] === pathname);
 
   useEffect(() => {
     const onScroll = () => setStuck(window.scrollY > 8);
@@ -60,7 +60,7 @@ export function Navbar() {
             <Link href={anchor("untangle")}>{t.nav.untangle}</Link>
             <Link href={anchor("start")}>{t.nav.start}</Link>
             <Link href={anchor("plans")}>{t.nav.plans}</Link>
-            <Link href={routes.guides[locale]} aria-current={inGuides ? "true" : undefined}>
+            <Link href={pathFor("guides", lang)} aria-current={inGuides ? "true" : undefined}>
               {t.nav.guides}
             </Link>
           </nav>

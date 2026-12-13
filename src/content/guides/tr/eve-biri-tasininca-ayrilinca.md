@@ -50,7 +50,7 @@ metin: Hoş geldin! Ayın 12'sinde taşındığın için bu ay kira payın 18 g�
 
 ## Orti'de böyle
 
-Yeni gelen kişiyi gruba adıyla eklersiniz; isterse sonra bağlantıyla, QR'la ya da 6 haneli kodla katılır. Ayrılan kişiyle hesap kapanınca ödemeyi kaydedersiniz.
+Yeni gelen kişiyi gruba adıyla eklersiniz; isterse sonra davet bağlantısıyla, QR koduyla ya da 6 haneli kodla katılır. Ayrılan kişiyle hesap kapanınca ödemeyi kaydedersiniz.
 
 ## Peki ya ayrılanın yerine hemen biri gelmezse?
 

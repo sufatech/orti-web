@@ -4,6 +4,9 @@ import { guidesUi } from "@/content/guides-ui";
 import { homeCopy } from "@/content/home";
 import { contactCopy, deleteCopy, legalCopy } from "@/content/pages-copy";
 import { situationCopy } from "@/content/situations";
+import { guideLocales } from "@/content/guide-slugs";
+import { guidesMetaText } from "@/content/guides-meta";
+import type { GuideLocale } from "@/i18n/translations";
 import { guideText } from "@/lib/guide-parser";
 import { allGuides } from "@/lib/guides";
 
@@ -12,6 +15,23 @@ import { allGuides } from "@/lib/guides";
  * The legal texts (MDX) are exempt: they are written by their own rules.
  */
 const banned = /hedef|\bgoals?\b|cüzdan|wallet|misafir|guest|magic link|passwordless|şifresiz|—|içki|alkol/i;
+
+/**
+ * The same list for each language of the guides: goals, wallet, guest, passwordless sign-in, alcohol.
+ * Whole words only ("calcolo" is not "alcol", «гостиная» is not «гость»). Russian typography uses the em dash, so it is allowed there.
+ */
+const word = (list: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${list})(?![\\p{L}\\p{N}])`, "iu");
+const bannedIn: Record<Exclude<GuideLocale, "tr" | "en">, RegExp[]> = {
+  de: [/—/, word("sparziele?|wallet|geldbörse|gastmitglied(er)?|gastzugang|magic link|passwortlos\\p{L}*|alkohol\\p{L}*")],
+  es: [/—/, word("metas? de ahorro|wallet|monedero|invitados?|magic link|sin contraseña|alcohol\\p{L}*")],
+  fr: [/—/, word("objectifs? d'épargne|wallet|portefeuille|invités?|magic link|sans mot de passe|alcool\\p{L}*")],
+  it: [/—/, word("obiettiv[oi] di risparmio|wallet|portafoglio|ospit[ei]|magic link|senza password|alcol|alcolic\\p{L}*")],
+  pt: [/—/, word("metas? de economia|wallet|carteira|convidad[oa]s?|magic link|sem senha|álcool|alcoólic\\p{L}*")],
+  ru: [word("цел[ьи] накоплений|wallet|кошел[её]к\\p{L}*|гост[ьяюеи]|гост(ей|ям|ями|ях|ем)|magic link|без пароля|алкогол\\p{L}*")],
+  ar: [/—/, word("wallet|محفظة|المحفظة|ضيف|الضيف|ضيوف|الضيوف|magic link|بدون كلمة مرور|كحول|الكحول")],
+};
+/** A subscription price: the plan's name with an amount beside it. */
+const price = /\b(Pro|Premium|Plus)\b[^.\n]{0,40}\d|\d[^.\n]{0,12}\b(Pro|Premium)\b/;
 
 describe("site copy", () => {
   it("promises nothing the app lacks", () => {
@@ -26,15 +46,31 @@ describe("site copy", () => {
     }
   });
 
+  it("keeps the guides in the other languages to them too", () => {
+    expect(guideLocales).toHaveLength(9);
+    for (const locale of guideLocales) {
+      const rules = locale === "tr" || locale === "en" ? [] : bannedIn[locale];
+      const ui = `${JSON.stringify(chrome[locale])} ${JSON.stringify(guidesUi[locale])} ${guidesMetaText(locale)}`;
+      for (const rule of [...rules, price]) expect(ui, `${locale} ui`).not.toMatch(rule);
+      for (const guide of allGuides(locale)) {
+        const text = `${guideText(guide)} ${guide.meta.title} ${guide.meta.summary}`;
+        for (const rule of [...rules, price]) expect(text, `${locale}/${guide.slug}`).not.toMatch(rule);
+      }
+    }
+  });
+
   it("names no price", () => {
     const pricing = [homeCopy.tr.plans, homeCopy.en.plans, homeCopy.tr.faq, homeCopy.en.faq].map((c) => JSON.stringify(c)).join(" ");
     expect(pricing).not.toMatch(/[₺$€£]|\bTL\b|\bUSD\b|\/\s?(ay|yıl|month|year)/);
   });
 
-  it("says the same things in both languages", () => {
+  it("says the same things in every language", () => {
     const shape = (v: unknown): unknown => (Array.isArray(v) ? v.map(shape) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v);
     for (const copy of [chrome, homeCopy, situationCopy, guidesUi, contactCopy, deleteCopy, legalCopy] as Record<"tr" | "en", unknown>[]) {
       expect(shape(copy.en)).toEqual(shape(copy.tr));
+    }
+    for (const copy of [chrome, guidesUi] as Record<GuideLocale, unknown>[]) {
+      for (const locale of guideLocales) expect(shape(copy[locale]), locale).toEqual(shape(copy.tr));
     }
   });
 });

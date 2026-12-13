@@ -51,7 +51,7 @@ metin: Welcome! Since you moved in on the 12th, your rent this month covers 18 d
 
 ## In Orti
 
-You add the newcomer to the group by name; if they like, they can join later by link, QR or 6-digit code and claim that name. Once you have settled with the person leaving, you record the payment.
+You add the newcomer to the group by name; if they like, they can join later by invite link, QR code or 6-digit code and claim that name. Once you have settled with the person leaving, you record the payment.
 
 ## What if nobody moves in straight away?
 

@@ -1,3 +1,6 @@
+import { languages, type GuideLocale } from "@/i18n/translations";
+import { localSlugs } from "./guide-slugs-local";
+
 /**
  * The guides as routes: which there are, in what order, and their slug in each language.
  * No file access here, so the proxy and client components can import it. The texts are in content/guides.
@@ -33,4 +36,15 @@ export const guideSlugs: Record<Situation, [id: string, en: string][]> = {
 export const situations = Object.keys(guideSlugs) as Situation[];
 export const guideIds: string[] = situations.flatMap((s) => guideSlugs[s].map(([id]) => id));
 export const enSlug: Record<string, string> = Object.fromEntries(situations.flatMap((s) => guideSlugs[s]));
+
+/** Languages the guides are published in: Turkish, English and every language whose slugs are in guide-slugs-local. */
+export const guideLocales = (Object.keys(languages) as GuideLocale[]).filter((lang) => lang === "tr" || lang === "en" || lang in localSlugs);
+
+export function guideSlug(lang: GuideLocale, id: string): string {
+  if (lang === "tr") return id;
+  const slug = lang === "en" ? enSlug[id] : localSlugs[lang]?.[id];
+  if (!slug) throw new Error(`No ${lang} slug for ${id}`);
+  return slug;
+}
+
 export const featuredGuideId = "herkes-ayni-seyi-yapmadiysa";

@@ -47,7 +47,7 @@ metin: You leave a $20 tip on the $200 bill. Add $5 each: Can pays $85 and the o
 
 ## In Orti
 
-Whoever pays the bill scans the receipt, and the amount, category and date fill themselves in. For the split, you choose equal or by amount.
+Whoever pays the bill scans the receipt, and the amount, category and date fill themselves in. For the split, you choose Equal or Amount.
 
 ## What if nobody wants to bring it up?
 

@@ -48,7 +48,7 @@ metin: Large room: 570 ÷ 1,500 × 1,800 = $684. Other rooms: 465 ÷ 1,500 × 1,
 
 ## In Orti
 
-You add the rent as a single expense each month. For the split, you choose amount or percentage and enter each person's share.
+You add the rent as a single expense each month. For the split, you choose Amount or Percent and enter each person's share.
 
 ## What if two people share one room?
 

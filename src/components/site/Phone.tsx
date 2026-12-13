@@ -1,13 +1,13 @@
 import Image from "next/image";
-import type { Locale } from "@/i18n/translations";
+import { siteLocale, type GuideLocale } from "@/i18n/translations";
 
-/** An app screenshot: public/images/app/<locale>/<name>.webp, all 660 x 1429. */
-export function Screen({ name, locale, alt, eager = false, className }: { name: string; locale: Locale; alt: string; eager?: boolean; className?: string }) {
+/** An app screenshot: public/images/app/<tr|en>/<name>.webp, all 660 x 1429. Languages other than Turkish get the English screens. */
+export function Screen({ name, locale, alt, eager = false, className }: { name: string; locale: GuideLocale; alt: string; eager?: boolean; className?: string }) {
   return (
     <Image
       unoptimized
       className={className}
-      src={`/images/app/${locale}/${name}.webp`}
+      src={`/images/app/${siteLocale(locale)}/${name}.webp`}
       width={660}
       height={1429}
       alt={alt}
