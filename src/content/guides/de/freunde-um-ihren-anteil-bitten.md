@@ -55,7 +55,7 @@ metin: Ist angekommen, danke dir!
 
 ## In Orti
 
-Sobald die Ausgabe in der Gruppe steht, seht ihr beide denselben Betrag und wer wem etwas schuldet. Orti bewegt kein Geld: Bezahlt wird per Überweisung oder bar, danach trägt die zahlende Person, die empfangende Person oder ein Gruppen-Admin die Zahlung in der App ein. Zum Erinnern gibt es fertige Nachrichten in mehreren Tonlagen, die ihr vor dem Senden anpassen könnt.
+Sobald die Ausgabe in der Gruppe steht, seht ihr beide denselben Betrag und wer wem etwas schuldet. Orti bewegt kein Geld: Bezahlt wird per Überweisung oder bar, danach erfasst die zahlende Person, die empfangende Person oder ein Gruppen-Admin die Zahlung in der App. Zum Erinnern gibt es fertige Nachrichten in mehreren Tonlagen, die ihr vor dem Senden anpassen könnt.
 
 ## Und was, wenn keine Antwort kommt?
 

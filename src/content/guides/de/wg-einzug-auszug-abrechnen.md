@@ -52,7 +52,7 @@ metin: Willkommen in der WG! Weil du am 13. eingezogen bist, zahlst du diesen Mo
 
 ## In Orti
 
-Ihr fügt die neue Person mit ihrem Namen zur Gruppe hinzu; wenn sie mag, tritt sie später per Link, QR-Code oder 6-stelligem Code bei und übernimmt diesen Namen. Sobald ihr mit der ausziehenden Person abgerechnet habt, tragt ihr die Zahlung ein.
+Ihr fügt die neue Person mit ihrem Namen zur Gruppe hinzu; wenn sie mag, tritt sie später per Einladungslink, QR-Code oder 6-stelligem Code bei und übernimmt diesen Namen. Sobald ihr mit der ausziehenden Person abgerechnet habt, erfasst ihr die Zahlung.
 
 ## Und was, wenn nicht sofort jemand einzieht?
 

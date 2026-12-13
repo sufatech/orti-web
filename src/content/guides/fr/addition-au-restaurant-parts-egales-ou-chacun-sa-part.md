@@ -48,7 +48,7 @@ metin: Vous laissez 20 € de pourboire sur l'addition de 200 €. Ajoutez 5 
 
 ## Dans Orti
 
-La personne qui règle l'addition scanne le ticket, et le montant, la catégorie et la date se remplissent tout seuls. Pour le partage, vous choisissez à parts égales ou par montant.
+La personne qui règle l'addition scanne le ticket, et le montant, la catégorie et la date se remplissent tout seuls. Pour le partage, vous choisissez Égal ou Montant.
 
 ## Et si personne n'ose en parler ?
 

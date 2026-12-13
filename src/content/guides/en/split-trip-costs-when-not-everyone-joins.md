@@ -47,7 +47,7 @@ metin: Dinner is $180, and $40 of that is drinks. The food comes to $140, $35 ea
 
 ## In Orti
 
-When you add an expense, you take anyone who did not join out of the people included. If the shares are not equal, you split by amount or by percentage, and you see straight away who pays how much.
+When you add an expense, you take anyone who did not join out under "Who is included?". If the shares are not equal, you split by amount or by percent, and you see straight away who pays how much.
 
 ## What if someone did not join any of the activities?
 

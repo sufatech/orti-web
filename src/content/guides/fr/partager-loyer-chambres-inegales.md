@@ -49,7 +49,7 @@ metin: Grande chambre : 570 ÷ 1 500 × 1 600 = 608 €. Autres chambres 
 
 ## Dans Orti
 
-Vous ajoutez le loyer comme une seule dépense chaque mois. Pour le partage, vous choisissez par montant ou par pourcentage et vous saisissez la part de chacun.
+Vous ajoutez le loyer comme une seule dépense chaque mois. Pour le partage, vous choisissez Montant ou Pourcentage et vous saisissez la part de chacun.
 
 ## Et si deux personnes partagent une chambre ?
 

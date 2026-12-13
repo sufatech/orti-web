@@ -52,7 +52,7 @@ metin: La première voiture a consommé 150 € d'essence et transportait Maya,
 
 ## Dans Orti
 
-Quand vous ajoutez l'essence, vous retirez le propriétaire de la voiture des personnes concernées, et les parts des autres sont calculées pour vous. Scannez le ticket d'essence : le montant, la catégorie et la date se remplissent tout seuls, et vous pouvez tout modifier avant d'enregistrer.
+Quand vous ajoutez l'essence, vous retirez le propriétaire de la voiture dans « Qui participe ? », et les parts des autres sont calculées pour vous. Scannez le ticket d'essence : le montant, la catégorie et la date se remplissent tout seuls, et vous pouvez tout modifier avant d'enregistrer.
 
 ## Et si quelqu'un n'est dans la voiture qu'au retour ?
 

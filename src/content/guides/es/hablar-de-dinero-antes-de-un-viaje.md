@@ -47,7 +47,7 @@ baslik: La lista de cinco minutos
 
 ## En Orti
 
-Crea el grupo antes de salir y añade los nombres de todo el mundo. Tus amigos no tienen que descargar la app; quien quiera puede unirse más tarde con un enlace, un código QR o un código de 6 dígitos. Quien paga añade el gasto y el grupo ve quién paga a quién y cuánto.
+Crea el grupo antes de salir y añade los nombres de todo el mundo. Tus amigos no tienen que descargar la app; quien quiera puede unirse más tarde con un enlace de invitación, un código QR o un código de 6 dígitos. Quien paga añade el gasto y el grupo ve quién paga a quién y cuánto.
 
 ## ¿Y si a alguien el presupuesto le parece demasiado alto?
 

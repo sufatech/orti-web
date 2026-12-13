@@ -52,7 +52,7 @@ metin: El primer coche gastó 150 € de gasolina y llevaba a Paula, Leo y Marta
 
 ## En Orti
 
-Al añadir la gasolina, quitas al dueño del coche de las personas incluidas y las partes de los demás se calculan solas. Escanea el ticket de la gasolinera y el importe, la categoría y la fecha se rellenan solos; puedes editar cualquiera antes de guardar.
+Al añadir la gasolina, quitas al dueño del coche en "¿Quién entra?" y las partes de los demás se calculan solas. Escanea el ticket de la gasolinera y el importe, la categoría y la fecha se rellenan solos; puedes editar cualquiera antes de guardar.
 
 ## ¿Y si alguien solo va en el coche a la vuelta?
 

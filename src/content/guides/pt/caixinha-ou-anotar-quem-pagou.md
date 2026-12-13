@@ -54,7 +54,7 @@ metin: Na volta, sobraram R$ 120 na caixinha. Cada um recebe R$ 30 de volta, o q
 
 ## No Orti
 
-Cada grupo no Orti tem uma caixinha. Vocês lançam os itens grandes como despesas no nome de quem pagou, e o grupo vê quem paga a quem e quanto.
+Cada grupo no Orti tem um caixa comum. Vocês lançam os itens grandes como despesas no nome de quem pagou, e o grupo vê quem paga a quem e quanto.
 
 ## E se a caixinha acabar no meio da viagem?
 

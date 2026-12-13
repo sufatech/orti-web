@@ -44,7 +44,7 @@ metin: Strom waren diesmal 90 €. Hab bezahlt und es eingetragen. Am Monatsende
 
 ## In Orti
 
-Ihr legt eine Gruppe für die WG an, und wer eine Rechnung bezahlt, trägt sie ein. Sind die Anteile ungleich, teilt ihr nach Betrag oder Prozent. Wer wem wie viel zahlt, sieht die ganze Gruppe.
+Ihr erstellt eine Gruppe für die WG, und wer eine Rechnung bezahlt, trägt sie ein. Sind die Anteile ungleich, teilt ihr nach Betrag oder Prozent. Wer wem wie viel zahlt, sieht die ganze Gruppe.
 
 ## Und was, wenn alle Rechnungen auf eine Person laufen?
 

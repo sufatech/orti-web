@@ -52,7 +52,7 @@ metin: Das erste Auto hat Sprit für 150 € verbraucht, mit Mia, Leo und Nina a
 
 ## In Orti
 
-Wenn ihr den Sprit eintragt, nehmt ihr die Person mit dem Auto aus den Beteiligten heraus, und die Anteile der anderen werden für euch berechnet. Scannt die Tankquittung, dann werden Betrag, Kategorie und Datum automatisch ausgefüllt; vor dem Speichern könnt ihr alles ändern.
+Wenn ihr den Sprit eintragt, nehmt ihr die Person mit dem Auto unter „Wer ist dabei?“ heraus, und die Anteile der anderen werden für euch berechnet. Scannt die Tankquittung, dann werden Betrag, Kategorie und Datum automatisch ausgefüllt; vor dem Speichern könnt ihr alles ändern.
 
 ## Und was, wenn jemand nur auf der Rückfahrt mitfährt?
 

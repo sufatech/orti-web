@@ -54,7 +54,7 @@ metin: Auf dem Heimweg sind noch 60 € in der Kasse. Alle bekommen 15 € zurü
 
 ## In Orti
 
-Jede Gruppe in Orti hat eine Gemeinschaftskasse. Die großen Posten tragt ihr als Ausgaben unter dem Namen der Person ein, die bezahlt hat, und die Gruppe sieht, wer wem wie viel zahlt.
+Jede Gruppe in Orti hat eine gemeinsame Kasse. Die großen Posten tragt ihr als Ausgaben unter dem Namen der Person ein, die bezahlt hat, und die Gruppe sieht, wer wem wie viel zahlt.
 
 ## Und was, wenn die Kasse mittendrin leer ist?
 

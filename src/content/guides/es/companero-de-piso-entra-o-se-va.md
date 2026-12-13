@@ -52,7 +52,7 @@ metin: ¡Bienvenida! Como entraste el día 12, este mes tu alquiler cubre 18 dí
 
 ## En Orti
 
-Añades a la persona nueva al grupo por su nombre; si quiere, puede unirse más tarde con un enlace, un código QR o un código de 6 dígitos y hacer suyo ese nombre. Cuando hayas hecho cuentas con quien se va, registras el pago.
+Añades a la persona nueva al grupo por su nombre; si quiere, puede unirse más tarde con un enlace de invitación, un código QR o un código de 6 dígitos y hacer suyo ese nombre. Cuando hayas hecho cuentas con quien se va, registras el pago.
 
 ## ¿Y si no entra nadie enseguida?
 

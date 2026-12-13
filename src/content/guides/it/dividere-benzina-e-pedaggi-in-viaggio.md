@@ -52,7 +52,7 @@ metin: La prima macchina ha consumato 150 € di benzina e portava Marta, Leo e 
 
 ## Su Orti
 
-Quando aggiungete la benzina, togliete il proprietario dell'auto dalle persone incluse e le quote degli altri vengono calcolate per voi. Scansionate lo scontrino del distributore e importo, categoria e data si compilano da soli; potete modificarli tutti prima di salvare.
+Quando aggiungete la benzina, togliete il proprietario dell'auto in "Chi è incluso?" e le quote degli altri vengono calcolate per voi. Scansionate lo scontrino del distributore e importo, categoria e data si compilano da soli; potete modificarli tutti prima di salvare.
 
 ## E se qualcuno è in macchina solo al ritorno?
 

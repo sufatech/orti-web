@@ -48,7 +48,7 @@ metin: Le dîner coûte 180 €, dont 40 € de boissons. Les plats font 140 
 
 ## Dans Orti
 
-Quand vous ajoutez une dépense, vous retirez des personnes concernées celles qui n'ont pas participé. Si les parts ne sont pas égales, vous partagez par montant ou par pourcentage, et vous voyez tout de suite qui paie combien.
+Quand vous ajoutez une dépense, vous retirez dans « Qui participe ? » celles qui n'ont pas participé. Si les parts ne sont pas égales, vous partagez par montant ou par pourcentage, et vous voyez tout de suite qui paie combien.
 
 ## Et si quelqu'un n'a participé à aucune activité ?
 

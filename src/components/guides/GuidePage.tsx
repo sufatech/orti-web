@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Icon } from "@/components/site/Icon";
 import { Phone, Screen } from "@/components/site/Phone";
 import { Stores } from "@/components/site/Stores";
-import type { Amount, Block, ExampleBlock } from "@/lib/guide-parser";
+import { initials, type Amount, type Block, type ExampleBlock } from "@/lib/guide-parser";
 import { guideBySlug, type Guide } from "@/lib/guides";
 import { pathFor } from "@/lib/routes";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
@@ -17,7 +17,6 @@ type Ui = (typeof guidesUi)["tr"]["guide"];
 /** The first two guides went live with the previous site; the rest with this one. */
 const PUBLISHED: Record<string, string> = { "tatile-cikmadan-once": "2026-11-03", "ev-arkadasi-fatura-duzeni": "2026-11-03" };
 const SEGMENTS = ["var(--seg-1)", "var(--seg-2)", "var(--seg-3)", "var(--seg-4)", "#4FAE7B", "#4A0AA3", "#8DB6EE"];
-const initials = (name: string) => (name === "Sen" ? "Sn" : Array.from(name).slice(0, 2).join(""));
 const css = (vars: Record<string, string | number>) => vars as React.CSSProperties;
 /** An amount keeps its own order ("$70", "-20 €") inside right-to-left text. */
 const money = (text: string) => <bdi>{text}</bdi>;

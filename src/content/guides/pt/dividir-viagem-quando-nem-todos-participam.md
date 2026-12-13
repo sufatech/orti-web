@@ -48,7 +48,7 @@ metin: O jantar deu R$ 360, e R$ 80 disso são bebidas. A comida soma R$ 280, R$
 
 ## No Orti
 
-Ao lançar uma despesa, vocês tiram das pessoas incluídas quem não participou. Se as partes não forem iguais, dividam por valor ou por porcentagem, e já dá para ver quem paga quanto.
+Ao lançar uma despesa, vocês tiram em "Quem participa?" quem não participou. Se as partes não forem iguais, dividam por valor ou por porcentagem, e já dá para ver quem paga quanto.
 
 ## E se alguém não participou de nenhum passeio?
 

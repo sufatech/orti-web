@@ -50,7 +50,7 @@ metin: Hannah hat das Geschenk für 294 € gekauft. Durch sechs geteilt sind da
 
 ## In Orti
 
-Ihr legt eine Gruppe für das Geschenk an und tragt das Geschenk als eine einzige Ausgabe ein. Sobald Zahlungen eingetragen werden, sieht die Gruppe, wer den Anteil schon geschickt hat.
+Ihr erstellt eine Gruppe für das Geschenk und tragt das Geschenk als eine einzige Ausgabe ein. Sobald Zahlungen erfasst werden, sieht die Gruppe, wer den Anteil schon geschickt hat.
 
 ## Und was, wenn später noch jemand dazukommt?
 

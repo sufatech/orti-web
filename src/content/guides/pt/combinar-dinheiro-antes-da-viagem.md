@@ -47,7 +47,7 @@ baslik: A lista de cinco minutos
 
 ## No Orti
 
-Criem o grupo antes de sair e adicionem o nome de todo mundo. Os amigos de vocês não precisam baixar o app; quem quiser pode entrar depois por link, QR code ou código de 6 dígitos. Quem paga lança a despesa, e o grupo vê quem paga a quem e quanto.
+Criem o grupo antes de sair e adicionem o nome de todo mundo. Os amigos de vocês não precisam baixar o app; quem quiser pode entrar depois por link de convite, QR code ou código de 6 dígitos. Quem paga lança a despesa, e o grupo vê quem paga a quem e quanto.
 
 ## E se alguém achar o orçamento alto demais?
 

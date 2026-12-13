@@ -42,7 +42,7 @@ metin: Ali schuldet Mia 30 €, und Mia schuldet Leyla 30 €. Statt zwei Zahlun
 
 ## In Orti
 
-Orti fasst die Schulden in einer Gruppe zu möglichst wenigen Zahlungen zusammen und zeigt euch, wer wem wie viel schickt. Bezahlt wird per Überweisung oder bar, danach wird die Zahlung eingetragen.
+Orti fasst die Schulden in einer Gruppe zu möglichst wenigen Zahlungen zusammen und zeigt euch, wer wem wie viel schickt. Bezahlt wird per Überweisung oder bar, danach wird die Zahlung erfasst.
 
 ## Und was, wenn nur noch Kleingeld übrig bleibt?
 

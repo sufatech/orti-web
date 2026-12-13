@@ -49,7 +49,7 @@ metin: Dana bought the gift for $294. Split between six people, that is $49 each
 
 ## In Orti
 
-You set up a group for the gift and add the gift as a single expense. As payments are recorded, the group can see who has sent their share.
+You create a group for the gift and add the gift as a single expense. As payments are recorded, the group can see who has sent their share.
 
 ## What if one more person joins later?
 

@@ -52,7 +52,7 @@ metin: Bienvenue ! Comme tu es arrivée le 12, ton loyer de ce mois-ci couvre 1
 
 ## Dans Orti
 
-Vous ajoutez la personne qui arrive au groupe avec son nom ; si elle le souhaite, elle peut rejoindre le groupe plus tard par lien, QR code ou code à 6 chiffres et récupérer ce nom. Une fois les comptes faits avec la personne qui part, vous enregistrez le paiement.
+Vous ajoutez la personne qui arrive au groupe avec son nom ; si elle le souhaite, elle peut rejoindre le groupe plus tard par lien d'invitation, QR code ou code à 6 chiffres et récupérer ce nom. Une fois les comptes faits avec la personne qui part, vous enregistrez le paiement.
 
 ## Et si personne n'emménage tout de suite ?
 

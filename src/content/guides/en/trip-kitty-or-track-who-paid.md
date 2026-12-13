@@ -53,7 +53,7 @@ metin: On the way home there is $60 left in the kitty. Everyone gets $15 back, w
 
 ## In Orti
 
-Each group in Orti has a shared kitty. You add the big items as expenses under the name of whoever paid, and the group sees who pays whom and how much.
+Each group in Orti has a shared cashbox. You add the big items as expenses under the name of whoever paid, and the group sees who pays whom and how much.
 
 ## What if the kitty runs out halfway through?
 

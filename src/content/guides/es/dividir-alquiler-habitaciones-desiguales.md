@@ -49,7 +49,7 @@ metin: Habitación grande: 570 ÷ 1.500 × 1.800 = 684 €. Las otras habitacion
 
 ## En Orti
 
-Añades el alquiler como un único gasto cada mes. Para el reparto, eliges importe o porcentaje e introduces la parte de cada persona.
+Añades el alquiler como un único gasto cada mes. Para el reparto, eliges Importe o Porcentaje e introduces la parte de cada persona.
 
 ## ¿Y si dos personas comparten una habitación?
 

@@ -48,7 +48,7 @@ metin: Das Abendessen kostet 180 €, davon sind 40 € Getränke. Das Essen mac
 
 ## In Orti
 
-Wenn ihr eine Ausgabe eintragt, nehmt ihr alle, die nicht dabei waren, aus den Beteiligten heraus. Sind die Anteile ungleich, teilt ihr nach Betrag oder Prozent und seht sofort, wer wie viel zahlt.
+Wenn ihr eine Ausgabe eintragt, nehmt ihr unter „Wer ist dabei?“ alle heraus, die nicht dabei waren. Sind die Anteile ungleich, teilt ihr nach Betrag oder Prozent und seht sofort, wer wie viel zahlt.
 
 ## Und was, wenn jemand bei keiner Aktivität mitgemacht hat?
 

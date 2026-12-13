@@ -52,7 +52,7 @@ metin: Benvenuta! Visto che sei entrata il 12, questo mese l'affitto per te copr
 
 ## Su Orti
 
-Aggiungete al gruppo chi arriva con il suo nome; se vuole, può entrare più tardi con un link, un codice QR o un codice a 6 cifre e rivendicare quel nome. Una volta chiusi i conti con chi va via, registrate il pagamento.
+Aggiungete al gruppo chi arriva con il suo nome; se vuole, può entrare più tardi con un link d'invito, un codice QR o un codice di 6 cifre e rivendicare quel nome. Una volta chiusi i conti con chi va via, registrate il pagamento.
 
 ## E se non subentra subito nessuno?
 

@@ -45,7 +45,7 @@ baslik: Beş dakikalık liste
 
 ## Orti'de böyle
 
-Yola çıkmadan grubu kurun, isimleri yazın. Arkadaşlarınızın uygulamayı indirmesi şart değil; isteyen sonra bağlantıyla, QR'la ya da 6 haneli kodla katılır. Kim ödediyse harcamayı girer; kimin kime ne kadar ödeyeceği grupta görünür.
+Yola çıkmadan grubu kurun, isimleri yazın. Arkadaşlarınızın uygulamayı indirmesi şart değil; isteyen sonra davet bağlantısıyla, QR koduyla ya da 6 haneli kodla katılır. Kim ödediyse harcamayı girer; kimin kime ne kadar ödeyeceği grupta görünür.
 
 ## Peki ya biri bütçeyi yüksek bulursa?
 

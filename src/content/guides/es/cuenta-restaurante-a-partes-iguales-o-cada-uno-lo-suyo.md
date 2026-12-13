@@ -48,7 +48,7 @@ metin: Se dejan 20 € de propina sobre la cuenta de 200 €. Suma 5 € a cada 
 
 ## En Orti
 
-Quien paga la cuenta escanea el ticket y el importe, la categoría y la fecha se rellenan solos. Para el reparto, eliges a partes iguales o por importe.
+Quien paga la cuenta escanea el ticket y el importe, la categoría y la fecha se rellenan solos. Para el reparto, eliges Igual o Importe.
 
 ## ¿Y si nadie quiere sacar el tema?
 

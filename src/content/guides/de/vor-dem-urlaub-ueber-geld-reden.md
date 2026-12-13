@@ -47,7 +47,7 @@ baslik: Die Fünf-Minuten-Liste
 
 ## In Orti
 
-Legt die Gruppe vor der Abreise an und tragt die Namen von allen ein. Eure Freunde müssen die App nicht herunterladen; wer möchte, tritt später per Link, QR-Code oder 6-stelligem Code bei. Wer bezahlt, trägt die Ausgabe ein, und die Gruppe sieht, wer wem wie viel zahlt.
+Erstellt die Gruppe vor der Abreise und tragt die Namen von allen ein. Eure Freunde müssen die App nicht herunterladen; wer möchte, tritt später per Einladungslink, QR-Code oder 6-stelligem Code bei. Wer bezahlt, trägt die Ausgabe ein, und die Gruppe sieht, wer wem wie viel zahlt.
 
 ## Und was, wenn jemandem das Budget zu hoch ist?
 

@@ -49,7 +49,7 @@ metin: Camera grande: 570 ÷ 1.500 × 1.800 = 684 €. Altre stanze: 465 ÷ 1.50
 
 ## Su Orti
 
-Aggiungete l'affitto come un'unica spesa ogni mese. Per la divisione scegliete importo o percentuale e inserite la quota di ciascuno.
+Aggiungete l'affitto come un'unica spesa ogni mese. Per la divisione scegliete Importo o Percentuale e inserite la quota di ciascuno.
 
 ## E se due persone dividono una stanza?
 

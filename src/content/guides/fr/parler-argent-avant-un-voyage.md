@@ -47,7 +47,7 @@ baslik: La liste des cinq minutes
 
 ## Dans Orti
 
-Créez le groupe avant de partir et ajoutez le nom de tout le monde. Vos amis n'ont pas besoin de télécharger l'appli ; ceux qui le souhaitent peuvent rejoindre le groupe plus tard par lien, QR code ou code à 6 chiffres. La personne qui paie ajoute la dépense, et le groupe voit qui paie qui et combien.
+Créez le groupe avant de partir et ajoutez le nom de tout le monde. Vos amis n'ont pas besoin de télécharger l'appli ; ceux qui le souhaitent peuvent rejoindre le groupe plus tard par lien d'invitation, QR code ou code à 6 chiffres. La personne qui paie ajoute la dépense, et le groupe voit qui paie qui et combien.
 
 ## Et si quelqu'un trouve le budget trop élevé ?
 

@@ -49,7 +49,7 @@ metin: Quarto maior: 1.140 ÷ 3.000 × 3.600 = R$ 1.368. Outros quartos: 930 ÷ 
 
 ## No Orti
 
-Vocês lançam o aluguel como uma única despesa todo mês. Na divisão, escolhem por valor ou por porcentagem e informam a parte de cada pessoa.
+Vocês lançam o aluguel como uma única despesa todo mês. Na divisão, escolhem Valor ou Porcentagem e informam a parte de cada pessoa.
 
 ## E se duas pessoas dividirem um quarto?
 

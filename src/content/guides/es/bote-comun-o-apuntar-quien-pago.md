@@ -54,7 +54,7 @@ metin: A la vuelta quedan 60 € en el bote. Cada persona recupera 15 €, lo qu
 
 ## En Orti
 
-Cada grupo de Orti tiene un bote común. Los gastos grandes los añades a nombre de quien los pagó y el grupo ve quién paga a quién y cuánto.
+Cada grupo de Orti tiene una caja común. Los gastos grandes los añades a nombre de quien los pagó y el grupo ve quién paga a quién y cuánto.
 
 ## ¿Y si el bote se acaba a mitad del viaje?
 

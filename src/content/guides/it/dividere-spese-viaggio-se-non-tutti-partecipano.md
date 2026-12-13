@@ -48,7 +48,7 @@ metin: La cena è 180 €, di cui 40 € di bevande. Il cibo fa 140 €, 35 € 
 
 ## Su Orti
 
-Quando aggiungete una spesa, togliete dalle persone incluse chi non ha partecipato. Se le quote non sono uguali, dividete per importo o per percentuale e vedete subito chi paga quanto.
+Quando aggiungete una spesa, togliete in "Chi è incluso?" chi non ha partecipato. Se le quote non sono uguali, dividete per importo o per percentuale e vedete subito chi paga quanto.
 
 ## E se qualcuno non ha partecipato a nessuna attività?
 

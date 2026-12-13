@@ -52,7 +52,7 @@ metin: O primeiro carro gastou R$ 300 de gasolina e levou a Marina, o Léo e a N
 
 ## No Orti
 
-Ao lançar a gasolina, vocês tiram o dono do carro das pessoas incluídas, e a parte dos outros é calculada para vocês. Escaneiem o recibo do posto e o valor, a categoria e a data são preenchidos sozinhos; dá para editar qualquer um deles antes de salvar.
+Ao lançar a gasolina, vocês tiram o dono do carro em "Quem participa?", e a parte dos outros é calculada para vocês. Escaneiem o recibo do posto e o valor, a categoria e a data são preenchidos sozinhos; dá para editar qualquer um deles antes de salvar.
 
 ## E se alguém só estiver no carro na volta?
 

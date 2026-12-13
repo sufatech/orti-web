@@ -43,7 +43,7 @@ metin: Electricity came to $90. I've paid it and added it. We'll settle everythi
 
 ## In Orti
 
-You set up a group for the home and whoever pays a bill adds it. If the shares are not equal, you split by amount or by percentage. Who pays whom, and how much, is there for the whole group to see.
+You create a group for the home and whoever pays a bill adds it. If the shares are not equal, you split by amount or by percent. Who pays whom, and how much, is there for the whole group to see.
 
 ## What if all the bills are in one person's name?
 

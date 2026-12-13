@@ -51,7 +51,7 @@ metin: The first car used $150 of fuel and carried Maya, Leo and Nina: $50 each.
 
 ## In Orti
 
-When you add the fuel, you take the car owner out of the people included, and the others' shares are worked out for you. Scan the fuel receipt and the amount, category and date fill themselves in; you can edit any of them before saving.
+When you add the fuel, you take the car owner out under "Who is included?", and the others' shares are worked out for you. Scan the fuel receipt and the amount, category and date fill themselves in; you can edit any of them before saving.
 
 ## What if someone is only in the car on the way back?
 

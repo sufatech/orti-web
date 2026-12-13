@@ -48,7 +48,7 @@ metin: Ihr gebt auf die Rechnung von 200 € noch 20 € Trinkgeld. Dazu kommen 
 
 ## In Orti
 
-Wer die Rechnung bezahlt, scannt den Beleg, und Betrag, Kategorie und Datum werden automatisch ausgefüllt. Bei der Aufteilung wählt ihr gleich oder nach Betrag.
+Wer die Rechnung bezahlt, scannt den Beleg, und Betrag, Kategorie und Datum werden automatisch ausgefüllt. Bei der Aufteilung wählt ihr Gleich oder Betrag.
 
 ## Und was, wenn niemand das Thema ansprechen will?
 

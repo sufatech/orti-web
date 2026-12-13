@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { exampleError, parseGuide, parseMoney, readingMinutes } from "@/lib/guide-parser";
+import { exampleError, initials, parseGuide, parseMoney, readingMinutes } from "@/lib/guide-parser";
 import { guideIds, guideLocales, guideSlug } from "@/content/guide-slugs";
 import { allGuides, guideById } from "@/lib/guides";
 
@@ -240,5 +240,22 @@ describe("guides in the repo", () => {
 
   it("names the files exactly as the routes do", () => {
     for (const locale of guideLocales) expect(allGuides(locale).map((g) => g.slug).sort()).toEqual(guideIds.map((id) => guideSlug(locale, id)).sort());
+  });
+});
+
+describe("avatar initials", () => {
+  it("takes two letters of a Latin or Cyrillic name", () => {
+    expect(initials("Deniz")).toBe("De");
+    expect(initials("Sen")).toBe("Sn");
+    expect(initials("Öykü")).toBe("Öy");
+    expect(initials("Большая комната")).toBe("Бо");
+  });
+  it("takes one letter of an Arabic name, after the article", () => {
+    expect(initials("عمر")).toBe("ع");
+    expect(initials("الغرفة الكبيرة")).toBe("غ");
+    expect(initials("الشرفة")).toBe("ش");
+    expect(initials("آدم")).toBe("آ");
+    expect(initials("إلياس")).toBe("إ");
+    expect(initials("ال")).toBe("ا");
   });
 });

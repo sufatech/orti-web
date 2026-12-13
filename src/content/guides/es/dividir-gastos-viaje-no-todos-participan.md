@@ -48,7 +48,7 @@ metin: La cena son 180 €, de los cuales 40 € son bebidas. La comida suma 140
 
 ## En Orti
 
-Al añadir un gasto, quitas de las personas incluidas a quien no participó. Si las partes no son iguales, divides por importe o por porcentaje y ves enseguida quién paga cuánto.
+Al añadir un gasto, quitas en "¿Quién entra?" a quien no participó. Si las partes no son iguales, divides por importe o por porcentaje y ves enseguida quién paga cuánto.
 
 ## ¿Y si alguien no participó en ninguna actividad?
 

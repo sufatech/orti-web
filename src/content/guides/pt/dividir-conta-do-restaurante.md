@@ -48,7 +48,7 @@ metin: Vocês deixam os 10% do serviço sobre a conta de R$ 480: R$ 48. Somem R$
 
 ## No Orti
 
-Quem paga a conta escaneia a nota, e o valor, a categoria e a data são preenchidos sozinhos. Na divisão, vocês escolhem por igual ou por valor.
+Quem paga a conta escaneia a nota, e o valor, a categoria e a data são preenchidos sozinhos. Na divisão, vocês escolhem Igual ou Valor.
 
 ## E se ninguém quiser tocar no assunto?
 

@@ -48,7 +48,7 @@ metin: Sul conto da 200 € lasciate 20 € di mancia. Aggiungete 5 € a testa:
 
 ## Su Orti
 
-Chi paga il conto scansiona lo scontrino e importo, categoria e data si compilano da soli. Per la divisione scegliete in parti uguali o per importo.
+Chi paga il conto scansiona lo scontrino e importo, categoria e data si compilano da soli. Per la divisione scegliete Uguale o Importo.
 
 ## E se nessuno vuole tirare fuori l'argomento?
 

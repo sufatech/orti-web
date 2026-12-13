@@ -46,7 +46,7 @@ baslik: The five-minute list
 
 ## In Orti
 
-Set up the group before you leave and add everyone's names. Your friends do not have to download the app; anyone who wants to can join later by link, QR or 6-digit code. Whoever pays adds the expense, and the group sees who pays whom and how much.
+Create the group before you leave and add everyone's names. Your friends do not have to download the app; anyone who wants to can join later by invite link, QR code or 6-digit code. Whoever pays adds the expense, and the group sees who pays whom and how much.
 
 ## What if someone finds the budget too high?
 

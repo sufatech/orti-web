@@ -47,7 +47,7 @@ baslik: L'elenco da cinque minuti
 
 ## Su Orti
 
-Create il gruppo prima di partire e aggiungete i nomi di tutti. I vostri amici non sono obbligati a scaricare l'app; chi vuole può entrare più tardi con un link, un codice QR o un codice a 6 cifre. Chi paga aggiunge la spesa, e il gruppo vede chi paga chi e quanto.
+Create il gruppo prima di partire e aggiungete i nomi di tutti. I vostri amici non sono obbligati a scaricare l'app; chi vuole può entrare più tardi con un link d'invito, un codice QR o un codice di 6 cifre. Chi paga aggiunge la spesa, e il gruppo vede chi paga chi e quanto.
 
 ## E se per qualcuno il budget è troppo alto?
 
