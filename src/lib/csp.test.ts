@@ -11,6 +11,6 @@ describe("content security policy", () => {
       expect(csp).toContain("object-src 'none'");
     }
     expect(scripts(nonceCsp("abc"))).toBe("script-src 'self' 'nonce-abc' 'strict-dynamic'");
-    expect(scripts(hashCsp(["x", "y"]))).toBe("script-src 'self' 'sha256-x' 'sha256-y'");
+    expect(scripts(hashCsp(["x", "y"]))).toBe("script-src 'self' https://static.cloudflareinsights.com 'sha256-x' 'sha256-y'");
   });
 });
