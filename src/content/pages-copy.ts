@@ -1,6 +1,10 @@
+import type { GuideLocale } from "@/i18n/translations";
+import { contactLocal } from "./contact-local";
+import { deleteLocal } from "./delete-local";
+
 /** Copy for the small pages: contact, delete account, and the frame around the legal texts. */
 
-export const contactCopy = {
+const contact = {
   tr: {
     title: "Bir şey mi takıldı? Yaz.",
     lead: "Soru, hata, fikir, şikâyet: hepsini okuyoruz. Form doldurmak yok, doğrudan e-posta at.",
@@ -30,7 +34,10 @@ export const contactCopy = {
   },
 };
 
-export const deleteCopy = {
+export type ContactCopy = (typeof contact)["tr"];
+export const contactCopy: Record<GuideLocale, ContactCopy> = { ...contact, ...contactLocal };
+
+const deletion = {
   tr: {
     title: "Hesabını ve verilerini sil",
     lead: "İki yolu var: uygulamanın içinden ya da e-postayla. Hangisini seçersen seç, silme geri alınamaz.",
@@ -104,6 +111,9 @@ export const deleteCopy = {
     more: ["The details are in ", "section 9 of the Privacy Policy", "."],
   },
 };
+
+export type DeleteCopy = (typeof deletion)["tr"];
+export const deleteCopy: Record<GuideLocale, DeleteCopy> = { ...deletion, ...deleteLocal };
 
 export const legalCopy = {
   tr: {

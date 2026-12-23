@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import type { Locale } from "@/i18n/translations";
+import type { GuideLocale } from "@/i18n/translations";
 import type { HomeCopy } from "@/content/home";
 import { Icon } from "@/components/site/Icon";
 import { Screen } from "@/components/site/Phone";
@@ -11,7 +11,7 @@ const delay = (d: number) => ({ "--d": d }) as React.CSSProperties;
 const OFF_ICONS = ["food", "plane", "basket"];
 
 /** Section 5: four ways to start; each tab swaps the phone screen. */
-export function Start({ locale, t, id }: { locale: Locale; t: HomeCopy["start"]; id: string }) {
+export function Start({ locale, t, id }: { locale: GuideLocale; t: HomeCopy["start"]; id: string }) {
   const [tab, setTab] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const on = (i: number, base: string) => (tab === i ? `${base} is-on` : base); // .is-on also (re)starts a mock's sequence

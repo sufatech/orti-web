@@ -1,4 +1,12 @@
-import type { Locale } from "@/i18n/translations";
+import type { GuideLocale, Locale } from "@/i18n/translations";
+import { isolateAmounts } from "@/lib/money";
+import { homeAr } from "./home/ar";
+import { homeDe } from "./home/de";
+import { homeEs } from "./home/es";
+import { homeFr } from "./home/fr";
+import { homeIt } from "./home/it";
+import { homePt } from "./home/pt";
+import { homeRu } from "./home/ru";
 
 /** A piece of an answer: plain text, or a link to a registered page (see lib/pages). */
 export type AnswerPart = string | { text: string; page: string };
@@ -8,9 +16,10 @@ export const answerText = (a: AnswerPart[]) => a.map((p) => (typeof p === "strin
 
 /**
  * Home page copy. Turkish is the approved prototype text; English is a rewrite, not a translation,
- * with the demo in dollars at a tenth of the lira amounts (2.180 ₺ dinner = $218).
+ * with the demo in dollars at a tenth of the lira amounts (2.180 ₺ dinner = $218). The other languages
+ * are in content/home, each with the currency its guides use.
  */
-export const homeCopy = {
+const texts = {
   tr: {
     hero: {
       title: ["Kim kime borçlu,", "tek cümlede."],
@@ -132,8 +141,9 @@ export const homeCopy = {
         { name: "Sara", amount: 1200, by: "Sen" },
         { name: "Leyla", amount: 800, by: "Leyla" },
       ],
-      owes: "borçlu",
-      paid: "ödedi",
+      /** The bracketed word is set apart: it changes when the payment comes in. */
+      owes: "{name} sana {sum} [borçlu]",
+      paid: "{name} sana {sum} [ödedi]",
       recordedBy: "Kaydeden:",
       done: "Kimsenin kimseye borcu kalmadı. Sıradaki tatile kadar.",
     },
@@ -302,8 +312,8 @@ export const homeCopy = {
         { name: "Sara", amount: 120, by: "You" },
         { name: "Leyla", amount: 80, by: "Leyla" },
       ],
-      owes: "owes",
-      paid: "paid",
+      owes: "{name} [owes] you {sum}",
+      paid: "{name} [paid] you {sum}",
       recordedBy: "Recorded by:",
       done: "Nobody owes anybody anything. Until the next trip.",
     },
@@ -356,4 +366,6 @@ export const homeCopy = {
   },
 } satisfies Record<Locale, unknown>;
 
-export type HomeCopy = (typeof homeCopy)[Locale];
+export type HomeCopy = (typeof texts)[Locale];
+
+export const homeCopy: Record<GuideLocale, HomeCopy> = { ...texts, de: homeDe, es: homeEs, fr: homeFr, it: homeIt, pt: homePt, ru: homeRu, ar: isolateAmounts(homeAr) };

@@ -55,6 +55,7 @@ export function organizationJsonLd() {
     url: siteConfig.url,
     logo: `${siteConfig.url}/app_icon.png`,
     email: siteConfig.supportEmail,
+    sameAs: Object.values(siteConfig.links),
   };
 }
 
@@ -64,18 +65,21 @@ export function websiteJsonLd() {
     "@type": "WebSite",
     name: siteConfig.name,
     url: siteConfig.url,
-    inLanguage: ["tr", "en"],
+    inLanguage: Object.values(languages).map((l) => l.tag),
   };
 }
 
-export function softwareApplicationJsonLd() {
+export function softwareApplicationJsonLd(locale: GuideLocale) {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: siteConfig.name,
     operatingSystem: "iOS, Android",
     applicationCategory: "FinanceApplication",
-    url: siteConfig.url,
+    description: pageById("home").meta[locale]!.description,
+    inLanguage: Object.values(languages).map((l) => l.tag),
+    url: absoluteUrl(pageById("home").meta[locale]!.path),
+    installUrl: Object.values(siteConfig.links),
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   };
 }

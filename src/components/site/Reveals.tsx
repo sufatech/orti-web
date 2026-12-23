@@ -2,13 +2,14 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { pageIdForPath } from "@/lib/routes";
 
 /** Gentle reveal, once: every .rv on the page gets .is-in when it scrolls into view. */
 export function Reveals() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const home = pathname === "/" || pathname === "/en";
+    const home = pageIdForPath(pathname) === "home";
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {

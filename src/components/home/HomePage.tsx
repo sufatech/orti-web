@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Locale } from "@/i18n/translations";
+import type { GuideLocale } from "@/i18n/translations";
 import { anchors } from "@/content/chrome";
 import { homeCopy } from "@/content/home";
 import { Faq } from "@/components/site/Faq";
@@ -37,7 +37,7 @@ const FAN_ICONS = [
 ];
 
 /** The home page, top to bottom: the bill arrives, Orti splits it, the debts untangle, the ring closes. */
-export function HomePage({ locale }: { locale: Locale }) {
+export function HomePage({ locale }: { locale: GuideLocale }) {
   const t = homeCopy[locale];
   const a = anchors[locale];
   const people = splitPeople(locale);

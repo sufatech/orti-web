@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Locale } from "@/i18n/translations";
+import type { GuideLocale } from "@/i18n/translations";
 import { chrome, situationNames, situationTone } from "@/content/chrome";
 import { situations, type Situation } from "@/content/guide-slugs";
 import { situationCopy, situationLabels } from "@/content/situations";
@@ -15,7 +15,7 @@ import { GuideCard, Scene } from "./GuideCard";
 const stagger = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 /** One template, three situations: trips, flatmates, friend groups. */
-export function SituationPage({ situation, locale }: { situation: Situation; locale: Locale }) {
+export function SituationPage({ situation, locale }: { situation: Situation; locale: GuideLocale }) {
   const t = situationCopy[locale][situation];
   const labels = situationLabels[locale];
   const names = situationNames[locale];

@@ -2,7 +2,6 @@ import type { Viewport } from "next";
 import { connection } from "next/server";
 import "@/app/globals.css";
 import { turkish } from "@/components/root/font-turkish";
-import { I18nProvider } from "@/i18n/I18nContext";
 
 export { siteMetadata as metadata } from "@/lib/seo";
 
@@ -17,7 +16,7 @@ export default async function OpenDocument({ children }: { children: React.React
   return (
     <html lang="tr" dir="ltr" className={turkish.variable}>
       <body className="antialiased min-h-screen flex flex-col bg-surface text-text-main">
-        <I18nProvider>{children}</I18nProvider>
+        {children}
       </body>
     </html>
   );

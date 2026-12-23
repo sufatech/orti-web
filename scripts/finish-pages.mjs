@@ -1,7 +1,13 @@
 /**
- * Runs after `next build`. A page built once is the same for every visitor, so its CSP cannot carry a nonce;
- * instead it names the hash of each inline script in the page. This writes that header into the page's .meta file,
- * from which `next start` and the standalone server send it, with the page's cache lifetime. Fails the build rather than ship a page without a CSP.
+ * Runs after `next build`, on the pages built once. Two things Next cannot do for them:
+ *
+ * 1. Headers. A page that is the same for every visitor cannot carry a CSP nonce; instead the CSP names the hash of
+ *    each inline script in the page. It goes into the page's .meta file, from which `next start` and the standalone
+ *    server send it, with the page's cache lifetime.
+ * 2. Cloudflare's Email Address Obfuscation rewrites every address in the HTML, which React then finds different from
+ *    what it rendered, so it throws the page away and draws it again. The email_off comments ask it to leave the page alone.
+ *
+ * Any failure here fails the build.
  */
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -15,19 +21,27 @@ const ROOTS = [".next/server/app", ".next/standalone/.next/server/app"];
  */
 const CACHE = "public, max-age=0, s-maxage=300";
 const INLINE = /<script(?![^>]*\ssrc=)([^>]*)>([\s\S]*?)<\/script>/g;
+const OFF = "<!--email_off-->";
 
 for (const root of ROOTS) {
   const pages = fs.readdirSync(root, { recursive: true }).filter((f) => f.endsWith(".html"));
   if (!pages.length) throw new Error(`No built pages in ${root}`);
   for (const page of pages) {
     const file = path.join(root, page);
-    const scripts = [...fs.readFileSync(file, "utf8").matchAll(INLINE)].filter(([, attributes]) => !/type="application\/ld\+json"/.test(attributes));
+    let html = fs.readFileSync(file, "utf8");
+    if (!html.includes(OFF)) {
+      html = html.replace(/<body[^>]*>/, (body) => body + OFF).replace("</body>", "<!--/email_off--></body>");
+      if (!html.includes(OFF) || !html.includes("<!--/email_off-->")) throw new Error(`No <body> in ${file}`);
+      fs.writeFileSync(file, html);
+    }
+    const scripts = [...html.matchAll(INLINE)].filter(([, attributes]) => !/type="application\/ld\+json"/.test(attributes));
     const hashes = new Set(scripts.map(([, , code]) => createHash("sha256").update(code).digest("base64")));
     const metaFile = file.replace(/\.html$/, ".meta");
     const meta = JSON.parse(fs.readFileSync(metaFile, "utf8"));
     meta.headers = { ...meta.headers, "content-security-policy": hashCsp([...hashes]) };
+    // 404 and error pages keep Next's no-store
     if (!page.startsWith("_")) meta.headers["cache-control"] = CACHE;
     fs.writeFileSync(metaFile, JSON.stringify(meta, null, 2));
   }
-  console.log(`Page headers written for ${pages.length} pages in ${root}`);
+  console.log(`Finished ${pages.length} pages in ${root}`);
 }

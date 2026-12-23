@@ -15,7 +15,7 @@ export function SiteDocument({ lang, fonts, children }: { lang: GuideLocale; fon
   return (
     <html lang={languages[lang].tag} dir={languages[lang].dir} className={fonts}>
       <body className="antialiased min-h-screen flex flex-col bg-surface text-text-main">
-        <I18nProvider forcedLocale={lang}>
+        <I18nProvider lang={lang}>
           <div className="site">
             <Sprite />
             <Navbar />

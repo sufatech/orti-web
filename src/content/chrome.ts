@@ -1,17 +1,21 @@
-import type { GuideLocale, Locale } from "@/i18n/translations";
+import type { GuideLocale } from "@/i18n/translations";
 
-/** Section ids on the home page. They are part of the URL, so each language has its own. */
-export const anchors = {
+const enAnchors = { split: "split", untangle: "fewest", start: "start", close: "settle", plans: "plans", faq: "questions", download: "download" };
+
+/** Section ids on the home page. They are part of the URL: Turkish has its own, the rest share the English ones. */
+export const anchors: Record<GuideLocale, typeof enAnchors> = {
   tr: { split: "bol", untangle: "sade", start: "basla", close: "kapat", plans: "ucretsiz", faq: "sorular", download: "indir" },
-  en: { split: "split", untangle: "fewest", start: "start", close: "settle", plans: "plans", faq: "questions", download: "download" },
-} as const satisfies Record<Locale, Record<string, string>>;
+  en: enAnchors,
+  de: enAnchors,
+  es: enAnchors,
+  fr: enAnchors,
+  it: enAnchors,
+  pt: enAnchors,
+  ru: enAnchors,
+  ar: enAnchors,
+};
 
-export const homePath: Record<Locale, string> = { tr: "/", en: "/en" };
-
-/**
- * Navigation, footer and the pieces every page shares. Every language has them, because the guides do;
- * on a guide in a language other than Turkish and English, links to the rest of the site lead to the English pages.
- */
+/** Navigation, footer and the pieces every page shares. */
 export const chrome = {
   tr: {
     skip: "İçeriğe geç",

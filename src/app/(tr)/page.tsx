@@ -1,17 +1,9 @@
 import type { Metadata } from "next";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { HomePage } from "@/components/home/HomePage";
-import { answerText, homeCopy } from "@/content/home";
-import { faqJsonLd, organizationJsonLd, pageMetadata, softwareApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { HomeRoute } from "@/components/home/HomeRoute";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("home", "tr");
 
-export default function Home() {
-  const faq = homeCopy.tr.faq.items.map((item) => ({ q: item.q, a: answerText(item.a) }));
-  return (
-    <>
-      <JsonLd data={[organizationJsonLd(), websiteJsonLd(), softwareApplicationJsonLd(), faqJsonLd(faq)]} />
-      <HomePage locale="tr" />
-    </>
-  );
+export default function Page() {
+  return <HomeRoute locale="tr" />;
 }

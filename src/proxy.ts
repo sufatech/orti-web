@@ -3,7 +3,7 @@ import { nonceCsp } from "@/lib/csp.mjs";
 
 /**
  * Pages rendered per request (invite links, group links, the app shell): a CSP with a fresh nonce.
- * The public pages are built once, so they cannot carry a nonce; scripts/page-headers.mjs gives each its own CSP at build time.
+ * The public pages are built once, so they cannot carry a nonce; scripts/finish-pages.mjs gives each its own CSP at build time.
  */
 export function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");

@@ -1,4 +1,4 @@
-// Plain JavaScript, because scripts/page-headers.mjs runs it with the Node of the Docker image as well.
+// Plain JavaScript, because scripts/finish-pages.mjs runs it with the Node of the Docker image as well.
 
 /** Everything but scripts. Inline styles stay allowed: the animations set style attributes, which take no nonce or hash. */
 const BASE = [

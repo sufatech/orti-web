@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { guideLocales } from "@/content/guide-slugs";
+import type { GuideLocale } from "@/i18n/translations";
 import { computeSplit, donutArcs, leftText, parseTyped, pendingSentence, plain, prefill, splitSentence, type SplitState } from "@/lib/playground";
 
 const all = [true, true, true, true];
@@ -125,5 +127,58 @@ describe("playground: the sentence", () => {
     expect(say([11800, 5000, 3000, 2000], 0, "en")).toBe("Ali will pay $50, Leyla $30 and Sara $20 to you.");
     expect(say([11800, 5000, 3000, 2000], 2, "en")).toBe("You will pay $118, Ali $50 and Sara $20 to Leyla.");
     expect(say([0, 21800, 0, 0], 1, "en")).toBe("This one is on a single person. Nobody owes anybody.");
+  });
+});
+
+describe("playground: the other languages", () => {
+  const plainText = (s: string) => s.replace(/[\u00a0\u202f]/g, " ").replace(/[\u2066\u2069]/g, "");
+  const say = (shares: number[], payer: number, locale: GuideLocale) => plainText(splitSentence(shares, payer, locale));
+  const eq = [5450, 5450, 5450, 5450];
+  const mixed = [2000, 3000, 4000, 5000];
+
+  it("everyone owes the same, to you and to a friend", () => {
+    expect(guideLocales.map((l) => say(eq, 0, l)).slice(2)).toEqual([
+      "Ali, Leyla und Sara zahlen dir je 54,50 €.",
+      "Ali, Leyla y Sara te pagan 54,50 € por persona.",
+      "Ali, Leyla et Sara te paient 54,50 € par personne.",
+      "Ali, Leyla e Sara ti pagano 54,50 € a testa.",
+      "Ali, Leyla e Sara te pagam R$ 54,50 cada.",
+      "Али, Лейла и Сара платят вам по 54,50 ₽.",
+      "لك $54.50 من كل شخص: علي وليلى وسارة.",
+    ]);
+    expect(guideLocales.map((l) => say(eq, 1, l)).slice(2)).toEqual([
+      "Du, Leyla und Sara zahlt Ali je 54,50 €.",
+      "Tú, Leyla y Sara le pagáis 54,50 € por persona a Ali.",
+      "Toi, Leyla et Sara, vous payez 54,50 € par personne à Ali.",
+      "Tu, Leyla e Sara pagate 54,50 € a testa ad Ali.",
+      "Você, Leyla e Sara pagam R$ 54,50 cada para Ali.",
+      "Вы, Лейла и Сара платите Али по 54,50 ₽.",
+      "لعلي $54.50 من كل شخص: أنت وليلى وسارة.",
+    ]);
+  });
+
+  it("one person owes, you or a friend", () => {
+    expect(guideLocales.map((l) => say([5450, 5450, 0, 0], 1, l)).slice(2)).toEqual(["Du zahlst Ali 54,50 €.", "Tú le pagas 54,50 € a Ali.", "Tu paies 54,50 € à Ali.", "Tu paghi 54,50 € ad Ali.", "Você paga R$ 54,50 para Ali.", "Вы платите Али 54,50 ₽.", "لعلي $54.50 منك."]);
+    expect(guideLocales.map((l) => say([0, 0, 5450, 5450], 3, l)).slice(2)).toEqual(["Leyla zahlt Sara 54,50 €.", "Leyla le paga 54,50 € a Sara.", "Leyla paie 54,50 € à Sara.", "Leyla paga 54,50 € a Sara.", "Leyla paga R$ 54,50 para Sara.", "Лейла платит Саре 54,50 ₽.", "لسارة $54.50 من ليلى."]);
+  });
+
+  it("different amounts", () => {
+    expect(guideLocales.map((l) => say(mixed, 0, l)).slice(2)).toEqual([
+      "An dich: 30 € von Ali, 40 € von Leyla und 50 € von Sara.",
+      "Para ti: 30 € de Ali, 40 € de Leyla y 50 € de Sara.",
+      "Pour toi : 30 € d'Ali, 40 € de Leyla et 50 € de Sara.",
+      "Per te: 30 € da Ali, 40 € da Leyla e 50 € da Sara.",
+      "Para você: R$ 30 do Ali, R$ 40 da Leyla e R$ 50 da Sara.",
+      "Вам: 30 ₽ от Али, 40 ₽ от Лейлы и 50 ₽ от Сары.",
+      "لك: $30 من علي، $40 من ليلى، $50 من سارة.",
+    ]);
+  });
+
+  it("reads back the numbers it writes", () => {
+    for (const l of guideLocales) {
+      expect(parseTyped(plain(123456, l), l), l).toBe(123456);
+      const typed = prefill({ amount: 1000000, mode: 1, included: [true, true, true, false] }, l);
+      expect(typed.map((t) => parseTyped(t, l)).reduce((a, b) => a + b, 0), l).toBe(1000000);
+    }
   });
 });

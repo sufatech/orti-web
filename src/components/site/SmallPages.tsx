@@ -1,7 +1,6 @@
 import Link from "next/link";
-import type { Locale } from "@/i18n/translations";
+import { siteLocale, type GuideLocale } from "@/i18n/translations";
 import { siteConfig } from "@/config/site";
-import { homePath } from "@/content/chrome";
 import { homeCopy } from "@/content/home";
 import { contactCopy, deleteCopy, legalCopy } from "@/content/pages-copy";
 import { pathFor } from "@/lib/routes";
@@ -10,7 +9,7 @@ import { Icon } from "./Icon";
 const stagger = (i: number) => ({ "--i": i }) as React.CSSProperties;
 const mail = `mailto:${siteConfig.supportEmail}`;
 
-export function ContactPage({ locale }: { locale: Locale }) {
+export function ContactPage({ locale }: { locale: GuideLocale }) {
   const t = contactCopy[locale];
   const questions = homeCopy[locale].faq.items;
 
@@ -35,7 +34,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
           <ul className="cards">
             {t.topics.map((topic, i) => (
               <li className="rv" style={stagger(i)} key={topic.title}>
-                <Link href={`${homePath[locale]}#${questions[topic.faq].id}`}>
+                <Link href={`${pathFor("home", locale)}#${questions[topic.faq].id}`}>
                   <b>{topic.title}</b>
                   <span>{topic.text}</span>
                   <Icon id="arrow" />
@@ -49,7 +48,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
   );
 }
 
-export function DeleteAccountPage({ locale }: { locale: Locale }) {
+export function DeleteAccountPage({ locale }: { locale: GuideLocale }) {
   const t = deleteCopy[locale];
   const request = `${mail}?subject=${encodeURIComponent(t.mail.subject)}&body=${encodeURIComponent(t.mail.body)}`;
 
@@ -124,7 +123,7 @@ export function DeleteAccountPage({ locale }: { locale: Locale }) {
         </div>
         <p className="more">
           {t.more[0]}
-          <Link className="text-link" href={`${pathFor("privacy", locale)}#${legalCopy[locale].section}-9`}>
+          <Link className="text-link" href={`${pathFor("privacy", locale)}#${legalCopy[siteLocale(locale)].section}-9`}>
             {t.more[1]}
           </Link>
           {t.more[2]}

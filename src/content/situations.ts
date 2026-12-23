@@ -1,7 +1,15 @@
-import type { Locale } from "@/i18n/translations";
+import type { GuideLocale } from "@/i18n/translations";
+import { isolateAmounts } from "@/lib/money";
 import type { Situation } from "@/content/guide-slugs";
+import { situationsAr } from "./situations/ar";
+import { situationsDe } from "./situations/de";
+import { situationsEs } from "./situations/es";
+import { situationsFr } from "./situations/fr";
+import { situationsIt } from "./situations/it";
+import { situationsPt } from "./situations/pt";
+import { situationsRu } from "./situations/ru";
 
-type SituationCopy = {
+export type SituationCopy = {
   title: string;
   lead: string;
   stepsTitle: string;
@@ -38,15 +46,22 @@ const en = {
 export const situationLabels = {
   tr: { crumb: "Sayfa yolu", others: "Diğer durumlar" },
   en: { crumb: "Breadcrumb", others: "Other situations" },
-} as const;
+  de: { crumb: "Seitenpfad", others: "Andere Situationen" },
+  es: { crumb: "Ruta de navegación", others: "Otras situaciones" },
+  fr: { crumb: "Fil d'Ariane", others: "Autres situations" },
+  it: { crumb: "Percorso della pagina", others: "Altre situazioni" },
+  pt: { crumb: "Caminho da página", others: "Outras situações" },
+  ru: { crumb: "Путь по сайту", others: "Другие ситуации" },
+  ar: { crumb: "مسار الصفحة", others: "مواقف أخرى" },
+} as const satisfies Record<GuideLocale, unknown>;
 
-/** The three situation pages. Turkish is the approved prototype text; English is a rewrite. */
-export const situationCopy: Record<Locale, Record<Situation, SituationCopy>> = {
+/** The three situation pages. Turkish is the approved prototype text; English is a rewrite; the other languages are in content/situations. */
+export const situationCopy: Record<GuideLocale, Record<Situation, SituationCopy>> = {
   tr: {
     tatil: {
       title: "Tatil biter, hesap kalmasın.",
       lead: "Otel, benzin, market, akşam yemekleri: kim ödediyse girer, Orti böler. Dönüşte kimin kime ne kadar ödeyeceği hazırdır.",
-      stepsTitle: "Tatilde Orti, dört adımda",
+      stepsTitle: "Tatil masrafı bölme, dört adımda",
       steps: [
         { image: "06-invite-preview", alt: "Orti davet ekranı: Ege Tatili grubunda isimlerden birini seçip katılma", title: "Grubu kur, isimleri yaz", text: "Arkadaşların uygulamayı indirmek zorunda değil. Sonra bağlantıyla, QR'la ya da 6 haneli kodla katılır, kendi adını sahiplenir." },
         { image: "04-add-expense", alt: "Orti harcama ekleme ekranı: 2.180 liralık akşam yemeği, dört kişi eşit", title: "Ödeyen harcamayı girer", text: tr.scanText },
@@ -73,7 +88,7 @@ export const situationCopy: Record<Locale, Record<Situation, SituationCopy>> = {
     ev: {
       title: "Ay sonu gelsin, kimse hesap sormasın.",
       lead: "Kira, faturalar, ortak market: kim ödediyse girer, Orti böler. Ay sonunda kimin kime ne kadar ödeyeceği hazırdır.",
-      stepsTitle: "Evde Orti, dört adımda",
+      stepsTitle: "Ev masrafı bölüşme, dört adımda",
       steps: [
         { image: "02-groups", alt: "Orti gruplar ekranı: Ege Tatili, Ev Arkadaşları ve Cuma Yemeği grupları", title: "Ev için bir grup kur", text: "Ev arkadaşlarını adlarıyla ekle. İsteyen sonra bağlantıyla, QR'la ya da 6 haneli kodla katılır." },
         { image: "04-add-expense", alt: "Orti harcama ekleme ekranı: tutar, kategori ve bölüşüm", title: "Faturayı ödeyen girer", text: tr.scanText },
@@ -100,7 +115,7 @@ export const situationCopy: Record<Locale, Record<Situation, SituationCopy>> = {
     arkadas: {
       title: "Hesap gelsin, keyif kaçmasın.",
       lead: "Cuma yemeği, ortak hediye, kahveler: kim ödediyse girer, Orti böler. Küçük hesaplar birikmeden kapanır.",
-      stepsTitle: "Arkadaşlarla Orti, dört adımda",
+      stepsTitle: "Hesap bölüşme, dört adımda",
       steps: [
         { image: "11-receipt-scan", alt: "Orti harcama ekleme ekranı: Market kategorisi seçili, dört kişi eşit", title: "Hesap gelince fişi tara", text: "Tutar, kategori ve tarih kendi dolsun. İstersen elle yaz." },
         { image: "04b-split", alt: tr.splitAlt, title: "Eşit mi, yediğine göre mi?", text: "Eşit, Tutar ya da Yüzde: masaya hangisi uyuyorsa onu seç." },
@@ -129,7 +144,7 @@ export const situationCopy: Record<Locale, Record<Situation, SituationCopy>> = {
     tatil: {
       title: "The trip ends. The bill shouldn't hang around.",
       lead: "Hotel, fuel, groceries, dinners: whoever pays adds it, and Orti splits it. By the time you're home, who pays whom, and how much, is ready.",
-      stepsTitle: "Orti on a trip, in four steps",
+      stepsTitle: "Split trip expenses in four steps",
       steps: [
         { image: "06-invite-preview", alt: "Orti's invite screen: joining the Lisbon Trip group by picking one of the names", title: "Set up the group, type the names", text: "Your friends don't have to download the app. They can join later with a link, a QR code or a 6-digit code and claim their own name." },
         { image: "04-add-expense", alt: "Orti's add expense screen: amount, category and how it is split", title: "Whoever pays adds the expense", text: en.scanText },
@@ -156,7 +171,7 @@ export const situationCopy: Record<Locale, Record<Situation, SituationCopy>> = {
     ev: {
       title: "The month ends, and nobody has to chase anybody.",
       lead: "Rent, bills, shared groceries: whoever pays adds it, and Orti splits it. At the end of the month, who pays whom, and how much, is ready.",
-      stepsTitle: "Orti at home, in four steps",
+      stepsTitle: "Split rent and bills in four steps",
       steps: [
         { image: "02-groups", alt: "Orti's groups screen: the Lisbon Trip, Flatmates and Friday Dinner groups", title: "Set up a group for the flat", text: "Add your flatmates by name. Anyone who likes can join later with a link, a QR code or a 6-digit code." },
         { image: "04-add-expense", alt: "Orti's add expense screen: amount, category and how it is split", title: "Whoever pays the bill adds it", text: en.scanText },
@@ -183,7 +198,7 @@ export const situationCopy: Record<Locale, Record<Situation, SituationCopy>> = {
     arkadas: {
       title: "The bill arrives. The mood stays.",
       lead: "Friday dinner, a group gift, coffees: whoever pays adds it, and Orti splits it. Small debts get settled before they pile up.",
-      stepsTitle: "Orti with friends, in four steps",
+      stepsTitle: "Split the bill in four steps",
       steps: [
         { image: "11-receipt-scan", alt: "Orti's add expense screen: the Groceries category picked, split equally between four people", title: "Scan the receipt when the bill comes", text: "The amount, category and date fill themselves in. Or type them yourself if you prefer." },
         { image: "04b-split", alt: en.splitAlt, title: "Equally, or by what you ate?", text: "Equal, Amount or Percent: pick whichever suits the table." },
@@ -208,4 +223,11 @@ export const situationCopy: Record<Locale, Record<Situation, SituationCopy>> = {
       ],
     },
   },
+  de: situationsDe,
+  es: situationsEs,
+  fr: situationsFr,
+  it: situationsIt,
+  pt: situationsPt,
+  ru: situationsRu,
+  ar: isolateAmounts(situationsAr),
 };
