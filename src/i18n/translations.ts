@@ -1,9 +1,9 @@
-/** The site's own two languages: home, situation pages, legal, contact. */
+/** The two languages the legal texts are written in. */
 export type Locale = "tr" | "en";
 
 /**
- * Every language of the site, in menu order: the one list. The guides (hub and guide pages) are
- * written in all of them; a language is published once its guides are in (see content/guide-slugs).
+ * Every language of the site, in menu order: the one list. Every page is written in all of them,
+ * except the legal texts; a language is published once its guides are in (see content/guide-slugs).
  * `tag` is what <html lang> and hreflang say; the key is the URL segment.
  */
 export const languages = {
@@ -20,7 +20,10 @@ export const languages = {
 
 export type GuideLocale = keyof typeof languages;
 
-export const isGuideLocale = (value: string | null | undefined): value is GuideLocale => !!value && Object.hasOwn(languages, value);
+/** The languages under /<language>/...: all but Turkish (at the root) and English (at /en and a few older root paths). */
+export type LocalLanguage = Exclude<GuideLocale, Locale>;
+export const localLanguages = (Object.keys(languages) as GuideLocale[]).filter((l): l is LocalLanguage => l !== "tr" && l !== "en");
+export const localLanguage = (value: string): LocalLanguage | undefined => localLanguages.find((l) => l === value);
 
-/** The language of the pages that exist only in Turkish and English: English for everyone but Turkish readers. */
+/** The language of what exists only in Turkish and English (legal texts, app screenshots): English for everyone but Turkish readers. */
 export const siteLocale = (lang: GuideLocale): Locale => (lang === "tr" ? "tr" : "en");

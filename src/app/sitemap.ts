@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(meta.path),
       changeFrequency: page.changeFrequency,
       priority: page.priority,
-      alternates: languages && { languages },
+      alternates: { languages },
     }));
   });
 }

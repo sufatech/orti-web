@@ -7,19 +7,19 @@ import { siteConfig } from "@/config/site";
 import { Logo } from "@/components/ui/Logo";
 import { LangSwitch } from "@/components/site/LangSwitch";
 import { Stores } from "@/components/site/Stores";
-import { anchors, chrome, homePath, situationNames } from "@/content/chrome";
+import { anchors, chrome, situationNames } from "@/content/chrome";
 import { situations } from "@/content/guide-slugs";
-import { campaignForPath, pathFor, routes } from "@/lib/routes";
+import { campaignForPath, pathFor } from "@/lib/routes";
 
 type FooterLink = { href: string; label: string };
 
 export function Footer() {
-  const { lang, locale } = useI18n();
+  const { lang } = useI18n();
   const t = chrome[lang];
   const campaign = campaignForPath(usePathname());
   const f = t.footer;
-  const home = homePath[locale];
-  const a = anchors[locale];
+  const home = pathFor("home", lang);
+  const a = anchors[lang];
 
   const columns: { id: string; title: string; links: FooterLink[] }[] = [
     {
@@ -46,11 +46,11 @@ export function Footer() {
       id: "foot-support",
       title: f.support,
       links: [
-        { href: routes.contact[locale], label: f.contact },
+        { href: pathFor("contact", lang), label: f.contact },
         { href: `mailto:${siteConfig.supportEmail}`, label: siteConfig.supportEmail },
-        { href: routes.privacy[locale], label: f.privacy },
-        { href: routes.terms[locale], label: f.terms },
-        { href: routes["delete-account"][locale], label: f.deleteAccount },
+        { href: pathFor("privacy", lang), label: f.privacy },
+        { href: pathFor("terms", lang), label: f.terms },
+        { href: pathFor("delete-account", lang), label: f.deleteAccount },
       ],
     },
   ];
@@ -71,7 +71,7 @@ export function Footer() {
               <h2 id={col.id}>{col.title}</h2>
               <ul>
                 {col.links.map((l) => (
-                  <li key={l.href}>{l.href.startsWith("mailto:") ? <a href={l.href}>{l.label}</a> : <Link href={l.href}>{l.label}</Link>}</li>
+                  <li key={l.href}>{l.href.startsWith("mailto:") ? <a href={l.href}>{l.label}</a> : <Link href={l.href} prefetch={false}>{l.label}</Link>}</li>
                 ))}
               </ul>
             </nav>

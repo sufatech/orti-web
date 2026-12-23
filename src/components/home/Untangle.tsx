@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Locale } from "@/i18n/translations";
+import type { GuideLocale } from "@/i18n/translations";
 import type { HomeCopy } from "@/content/home";
 import { Icon } from "@/components/site/Icon";
 import { formatMoney } from "@/lib/money";
+import { initials } from "@/lib/initials";
 import { splitPeople } from "@/lib/playground";
+import { splitWords } from "@/lib/split-words";
 import { debtGrid, expenseDebts, fewestPayments, netBalances, tanglePaths } from "@/lib/tangle";
 import { AV, countTo, reducedMotion } from "./motion";
 
@@ -18,10 +20,9 @@ const NODES: [number, number][] = [
 const FILLS = ["#E6DCFB", "#DCE9FB", "#FDE4BA", "#DDF0E3"];
 const SIMPLE = ["M366 172 L280 102", "M240 286 L240 118", "M114 172 L200 102"];
 const TANGLE = tanglePaths(NODES);
-const initials = (name: string) => (name === "Sen" ? "Sn" : name.slice(0, 2));
 
 /** Section 4: twelve thin arrows collapse to three while the twelve entries glide into the three payments. */
-export function Untangle({ locale, t, id }: { locale: Locale; t: HomeCopy["untangle"]; id: string }) {
+export function Untangle({ locale, t, id }: { locale: GuideLocale; t: HomeCopy["untangle"]; id: string }) {
   const people = splitPeople(locale);
   const payments = fewestPayments(netBalances(expenseDebts(t.expenses, people.length), people.length));
   const debts = debtGrid(t.expenses, payments, people.length);
@@ -121,7 +122,7 @@ export function Untangle({ locale, t, id }: { locale: Locale; t: HomeCopy["untan
                     <Icon id="arrow" />
                     <span className={`av${AV[d.to]}`}>{initials(people[d.to].name)}</span>
                   </span>
-                  <span className="debt__who">{locale === "en" ? `${people[d.from].name} to ${people[d.to].to}` : `${people[d.from].name}, ${people[d.to].to}`}</span>
+                  <span className="debt__who">{splitWords[locale].debt(people[d.from], people[d.to])}</span>
                   <b className="num">{amount(d.amount)}</b>
                 </li>
               ))}

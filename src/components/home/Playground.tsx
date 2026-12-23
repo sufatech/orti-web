@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import type { Locale } from "@/i18n/translations";
+import type { GuideLocale } from "@/i18n/translations";
 import type { HomeCopy } from "@/content/home";
 import { computeSplit, donutArcs, leftText, money, pendingSentence, percent, prefill, splitPeople, splitSentence, type SplitMode, type SplitState } from "@/lib/playground";
 import { AV, arrowNav } from "./motion";
@@ -10,7 +10,7 @@ const C = 2 * Math.PI * 80;
 const SEGMENTS = ["#7C4DFF", "#3B86DB", "#DE9B1F", "#B38F5A"];
 
 /** Section 3: the visitor plays with a real split, as on the app's split screen. */
-export function Playground({ locale, t, id }: { locale: Locale; t: HomeCopy["play"]; id: string }) {
+export function Playground({ locale, t, id }: { locale: GuideLocale; t: HomeCopy["play"]; id: string }) {
   const people = splitPeople(locale);
   const [split, setSplit] = useState<SplitState>({ amount: t.range.value * 100, payer: 0, mode: 0, included: [true, true, true, true], typed: ["", "", "", ""] });
   const [touched, setTouched] = useState(false);

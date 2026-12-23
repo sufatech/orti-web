@@ -88,9 +88,9 @@ export const guidesUi = {
       all: "Alle",
       featured: "Mit Beispiel lesen",
       situations: {
-        tatil: { text: "Hotel, Sprit, Einkäufe, Abendessen. Damit auf der Rückfahrt niemand den Taschenrechner zückt.", go: "Zur Urlaubsseite (auf Englisch)" },
-        ev: { text: "Miete, Nebenkosten, gemeinsame Einkäufe. Damit nicht jeden Monat dasselbe Gespräch von vorn beginnt.", go: "Zur WG-Seite (auf Englisch)" },
-        arkadas: { text: "Abendessen am Freitag, ein gemeinsames Geschenk, Kaffee. Damit kleine Schulden beglichen sind, bevor sie sich häufen.", go: "Zur Seite für Freundeskreise (auf Englisch)" },
+        tatil: { text: "Hotel, Sprit, Einkäufe, Abendessen. Damit auf der Rückfahrt niemand den Taschenrechner zückt.", go: "Zur Urlaubsseite" },
+        ev: { text: "Miete, Nebenkosten, gemeinsame Einkäufe. Damit nicht jeden Monat dasselbe Gespräch von vorn beginnt.", go: "Zur WG-Seite" },
+        arkadas: { text: "Abendessen am Freitag, ein gemeinsames Geschenk, Kaffee. Damit kleine Schulden beglichen sind, bevor sie sich häufen.", go: "Zur Seite für Freundeskreise" },
       },
     },
     guide: {
@@ -126,9 +126,9 @@ export const guidesUi = {
       all: "Todas",
       featured: "Léela con el ejemplo",
       situations: {
-        tatil: { text: "Hotel, gasolina, compras, cenas. Para que nadie saque la calculadora en el camino de vuelta.", go: "Ir a la página de viajes (en inglés)" },
-        ev: { text: "Alquiler, facturas, compra compartida. Para que la misma conversación no empiece de cero cada mes.", go: "Ir a la página de compañeros de piso (en inglés)" },
-        arkadas: { text: "La cena del viernes, un regalo entre todos, los cafés. Para saldar las deudas pequeñas antes de que se acumulen.", go: "Ir a la página de grupos de amigos (en inglés)" },
+        tatil: { text: "Hotel, gasolina, compras, cenas. Para que nadie saque la calculadora en el camino de vuelta.", go: "Ir a la página de viajes" },
+        ev: { text: "Alquiler, facturas, compra compartida. Para que la misma conversación no empiece de cero cada mes.", go: "Ir a la página de compañeros de piso" },
+        arkadas: { text: "La cena del viernes, un regalo entre todos, los cafés. Para saldar las deudas pequeñas antes de que se acumulen.", go: "Ir a la página de grupos de amigos" },
       },
     },
     guide: {
@@ -164,9 +164,9 @@ export const guidesUi = {
       all: "Tout",
       featured: "À lire avec l'exemple",
       situations: {
-        tatil: { text: "Hôtel, essence, courses, dîners. Pour que personne ne sorte la calculatrice sur le chemin du retour.", go: "Voir la page Voyages (en anglais)" },
-        ev: { text: "Loyer, factures, courses communes. Pour que la même discussion ne reparte pas de zéro chaque mois.", go: "Voir la page Colocation (en anglais)" },
-        arkadas: { text: "Le dîner du vendredi, un cadeau commun, les cafés. Pour régler les petites dettes avant qu'elles ne s'accumulent.", go: "Voir la page Groupes d'amis (en anglais)" },
+        tatil: { text: "Hôtel, essence, courses, dîners. Pour que personne ne sorte la calculatrice sur le chemin du retour.", go: "Voir la page Voyages" },
+        ev: { text: "Loyer, factures, courses communes. Pour que la même discussion ne reparte pas de zéro chaque mois.", go: "Voir la page Colocation" },
+        arkadas: { text: "Le dîner du vendredi, un cadeau commun, les cafés. Pour régler les petites dettes avant qu'elles ne s'accumulent.", go: "Voir la page Groupes d'amis" },
       },
     },
     guide: {
@@ -202,9 +202,9 @@ export const guidesUi = {
       all: "Tutte",
       featured: "Leggila con l'esempio",
       situations: {
-        tatil: { text: "Hotel, benzina, spesa, cene. Così nessuno tira fuori la calcolatrice sulla via del ritorno.", go: "Vai alla pagina Viaggi (in inglese)" },
-        ev: { text: "Affitto, bollette, spesa in comune. Così la stessa discussione non ricomincia ogni mese.", go: "Vai alla pagina Coinquilini (in inglese)" },
-        arkadas: { text: "La cena del venerdì, un regalo di gruppo, i caffè. Così i piccoli debiti si saldano prima che si accumulino.", go: "Vai alla pagina Gruppi di amici (in inglese)" },
+        tatil: { text: "Hotel, benzina, spesa, cene. Così nessuno tira fuori la calcolatrice sulla via del ritorno.", go: "Vai alla pagina Viaggi" },
+        ev: { text: "Affitto, bollette, spesa in comune. Così la stessa discussione non ricomincia ogni mese.", go: "Vai alla pagina Coinquilini" },
+        arkadas: { text: "La cena del venerdì, un regalo di gruppo, i caffè. Così i piccoli debiti si saldano prima che si accumulino.", go: "Vai alla pagina Gruppi di amici" },
       },
     },
     guide: {
@@ -240,9 +240,9 @@ export const guidesUi = {
       all: "Todos",
       featured: "Leia com o exemplo",
       situations: {
-        tatil: { text: "Hotel, gasolina, mercado, jantares. Para ninguém abrir a calculadora na volta.", go: "Ir para a página de viagens (em inglês)" },
-        ev: { text: "Aluguel, contas, mercado compartilhado. Para a mesma conversa não recomeçar todo mês.", go: "Ir para a página de quem divide a casa (em inglês)" },
-        arkadas: { text: "O jantar de sexta, um presente em grupo, os cafés. Para acertar as pequenas dívidas antes que se acumulem.", go: "Ir para a página de grupos de amigos (em inglês)" },
+        tatil: { text: "Hotel, gasolina, mercado, jantares. Para ninguém abrir a calculadora na volta.", go: "Ir para a página de viagens" },
+        ev: { text: "Aluguel, contas, mercado compartilhado. Para a mesma conversa não recomeçar todo mês.", go: "Ir para a página de quem divide a casa" },
+        arkadas: { text: "O jantar de sexta, um presente em grupo, os cafés. Para acertar as pequenas dívidas antes que se acumulem.", go: "Ir para a página de grupos de amigos" },
       },
     },
     guide: {
@@ -278,9 +278,9 @@ export const guidesUi = {
       all: "Все",
       featured: "Читать с примером",
       situations: {
-        tatil: { text: "Отель, бензин, продукты, ужины. Чтобы на обратном пути никто не доставал калькулятор.", go: "К странице о поездках (на английском)" },
-        ev: { text: "Аренда, счета, общие продукты. Чтобы один и тот же разговор не начинался заново каждый месяц.", go: "К странице для соседей (на английском)" },
-        arkadas: { text: "Ужин в пятницу, общий подарок, кофе. Чтобы мелкие долги закрывались, пока не накопились.", go: "К странице для компаний друзей (на английском)" },
+        tatil: { text: "Отель, бензин, продукты, ужины. Чтобы на обратном пути никто не доставал калькулятор.", go: "К странице о поездках" },
+        ev: { text: "Аренда, счета, общие продукты. Чтобы один и тот же разговор не начинался заново каждый месяц.", go: "К странице для соседей" },
+        arkadas: { text: "Ужин в пятницу, общий подарок, кофе. Чтобы мелкие долги закрывались, пока не накопились.", go: "К странице для компаний друзей" },
       },
     },
     guide: {
@@ -316,9 +316,9 @@ export const guidesUi = {
       all: "الكل",
       featured: "اقرأه مع المثال",
       situations: {
-        tatil: { text: "فندق، وقود، بقالة، عشاء. حتى لا يفتح أحد الآلة الحاسبة في طريق العودة.", go: "إلى صفحة الرحلات (بالإنجليزية)" },
-        ev: { text: "إيجار، فواتير، بقالة مشتركة. حتى لا يتكرر النقاش نفسه كل شهر.", go: "إلى صفحة شركاء السكن (بالإنجليزية)" },
-        arkadas: { text: "عشاء الجمعة، هدية مشتركة، القهوة. حتى تُسدَّد الديون الصغيرة قبل أن تتراكم.", go: "إلى صفحة مجموعات الأصدقاء (بالإنجليزية)" },
+        tatil: { text: "فندق، وقود، بقالة، عشاء. حتى لا يفتح أحد الآلة الحاسبة في طريق العودة.", go: "إلى صفحة الرحلات" },
+        ev: { text: "إيجار، فواتير، بقالة مشتركة. حتى لا يتكرر النقاش نفسه كل شهر.", go: "إلى صفحة شركاء السكن" },
+        arkadas: { text: "عشاء الجمعة، هدية مشتركة، القهوة. حتى تُسدَّد الديون الصغيرة قبل أن تتراكم.", go: "إلى صفحة مجموعات الأصدقاء" },
       },
     },
     guide: {

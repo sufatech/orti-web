@@ -4,6 +4,7 @@ import { enSlug, guideIds, guideLocales, guideSlug } from "@/content/guide-slugs
 import { languages } from "@/i18n/translations";
 import { alternatePath, localeForPath, publicPages } from "@/lib/pages";
 import { languagesOf, pathFor, routes } from "@/lib/routes";
+import { absoluteUrl } from "@/lib/seo";
 import { appleAppSiteAssociation, assetLinks } from "@/lib/wellknown";
 
 describe("sitemap", () => {
@@ -36,6 +37,13 @@ describe("sitemap", () => {
       "/hesap-silme",
       "/delete-account",
       ...guideIds.flatMap((id) => [`/rehber/${id}`, `/en/guides/${enSlug[id]}`]),
+      "/de",
+      "/ar",
+      "/de/urlaubskosten-teilen",
+      "/pt/dividir-contas-da-casa",
+      "/ru/split-with-friends",
+      "/fr/contact",
+      "/es/eliminar-cuenta",
       "/de/guides",
       "/ar/guides",
       "/pt/guides",
@@ -45,7 +53,7 @@ describe("sitemap", () => {
       expect(urls).toContain(path === "/" ? "https://orti.app" : `https://orti.app${path}`);
     }
     expect(new Set(urls).size).toBe(urls.length);
-    expect(urls).toHaveLength(2 * 8 + 9 * (1 + 15));
+    expect(urls).toHaveLength(2 * 2 + 9 * (6 + 1 + 15));
   });
 
   it("registers every route, and nothing else", () => {
@@ -57,33 +65,32 @@ describe("sitemap", () => {
     expect(urls.some((u) => u.includes("/invite") || u.includes("/go"))).toBe(false);
   });
 
-  it("carries hreflang alternates for paired pages", () => {
-    const trip = entries.find((e) => e.url.endsWith("/tatil-masrafi-bolme"));
-    expect(trip?.alternates?.languages).toEqual({
-      tr: "https://orti.app/tatil-masrafi-bolme",
-      en: "https://orti.app/en/split-trip-expenses",
-      "x-default": "https://orti.app/tatil-masrafi-bolme",
+  it("carries hreflang alternates for the legal texts, which exist in two languages", () => {
+    const privacy = entries.find((e) => e.url.endsWith("/gizlilik-politikasi"));
+    expect(privacy?.alternates?.languages).toEqual({
+      tr: "https://orti.app/gizlilik-politikasi",
+      en: "https://orti.app/privacy-policy",
+      "x-default": "https://orti.app/privacy-policy",
     });
     for (const entry of entries) {
       const alternates = entry.alternates?.languages as Record<string, string>;
       expect(Object.values(alternates), entry.url).toContain(entry.url);
-      const guides = Object.keys(alternates).length > 3;
-      expect(alternates["x-default"]).toBe(guides ? alternates.en : alternates.tr);
+      expect(alternates["x-default"]).toBe(alternates.en);
     }
   });
 
-  it("links the hub and every guide to all nine languages, English as the default", () => {
+  it("links every page but the legal texts to all nine languages, English as the default", () => {
     const tags = Object.values(languages).map((l) => l.tag);
     expect(tags).toContain("pt-BR");
-    for (const id of ["guides", ...guideIds.map((g) => `guide-${g}`)]) {
+    for (const id of Object.keys(routes).filter((r) => r !== "privacy" && r !== "terms")) {
       const paths = guideLocales.map((l) => pathFor(id, l));
       expect(new Set(paths).size, id).toBe(9);
       for (const path of paths) {
-        const entry = entries.find((e) => e.url === `https://orti.app${path}`);
+        const entry = entries.find((e) => e.url === absoluteUrl(path));
         const alternates = entry?.alternates?.languages as Record<string, string>;
         expect(Object.keys(alternates).sort(), path).toEqual([...tags, "x-default"].sort());
         expect(alternates["x-default"]).toBe(alternates.en);
-        expect(guideLocales.map((l) => alternates[languages[l].tag])).toEqual(paths.map((p) => `https://orti.app${p}`));
+        expect(guideLocales.map((l) => alternates[languages[l].tag])).toEqual(paths.map(absoluteUrl));
         // the language menu on the page leads to the same eight siblings
         expect(languagesOf(path)).toEqual(guideLocales);
         expect(guideLocales.map((l) => alternatePath(path, l))).toEqual(paths);
@@ -138,9 +145,10 @@ describe("language switch paths", () => {
   it("has no pair for pages outside the registry", () => {
     expect(alternatePath("/invite/abc", "en")).toBeUndefined();
     expect(alternatePath("/go", "en")).toBeUndefined();
-    expect(alternatePath("/", "de")).toBeUndefined();
-    expect(languagesOf("/")).toEqual(["tr", "en"]);
-    expect(pathFor("contact", "de")).toBe(routes.contact.en);
+    expect(alternatePath("/", "de")).toBe("/de");
+    expect(alternatePath("/privacy-policy", "de")).toBeUndefined();
+    expect(languagesOf("/privacy-policy")).toEqual(["tr", "en"]);
+    expect(pathFor("privacy", "de")).toBe(routes.privacy.en);
   });
   it("knows the language of every public path", () => {
     expect(localeForPath("/")).toBe("tr");

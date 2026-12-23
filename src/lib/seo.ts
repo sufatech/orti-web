@@ -1,24 +1,31 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { languages, type GuideLocale } from "@/i18n/translations";
 import { siteConfig } from "@/config/site";
 import { pageById, type PublicPage } from "@/lib/pages";
+
+export const siteViewport: Viewport = { themeColor: "#FFFAF2" };
+
+/** What every page starts from; the registered pages replace the texts with their own (pageMetadata). */
+export const siteMetadata: Metadata = {
+  title: "Orti",
+  description: "Orti ile ev arkadaşlarınızla, tatil grubunuzla veya ailenizle ortak harcamalarınızı kolayca takip edin ve adil bir şekilde bölüşün.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || siteConfig.url),
+  // Smart banner only when the numeric App Store id is configured.
+  ...(siteConfig.appleAppId ? { other: { "apple-itunes-app": `app-id=${siteConfig.appleAppId}` } } : {}),
+};
 
 export function absoluteUrl(path: string): string {
   return path === "/" ? siteConfig.url : `${siteConfig.url}${path}`;
 }
 
-/** Title, description, canonical, hreflang and social tags for a registered page. */
-/**
- * hreflang links of a page: one per language it exists in, plus x-default. A page in Turkish and English
- * defaults to Turkish; the guides, which exist in every language, default to English. None for a page that exists once.
- */
-export function alternateLanguages(page: PublicPage): Record<string, string> | undefined {
+/** hreflang links of a page: one per language it exists in, plus x-default, which is English: the version for everyone else. */
+export function alternateLanguages(page: PublicPage): Record<string, string> {
   const entries = Object.entries(page.meta).map(([lang, meta]) => [languages[lang as GuideLocale].tag, absoluteUrl(meta.path)]);
-  if (entries.length < 2) return undefined;
   const all = Object.fromEntries(entries) as Record<string, string>;
-  return { ...all, "x-default": entries.length > 2 ? all.en : all.tr };
+  return { ...all, "x-default": all.en };
 }
 
+/** Title, description, canonical, hreflang and social tags for a registered page. */
 export function pageMetadata(id: string, locale: GuideLocale): Metadata {
   const page = pageById(id);
   const own = page.meta[locale] ?? page.meta.tr;
@@ -26,7 +33,7 @@ export function pageMetadata(id: string, locale: GuideLocale): Metadata {
   return {
     title: { absolute: own.title },
     description: own.description,
-    alternates: { canonical: absoluteUrl(own.path), ...(alternates ? { languages: alternates } : {}) },
+    alternates: { canonical: absoluteUrl(own.path), languages: alternates },
     openGraph: {
       title: own.title,
       description: own.description,
@@ -48,6 +55,7 @@ export function organizationJsonLd() {
     url: siteConfig.url,
     logo: `${siteConfig.url}/app_icon.png`,
     email: siteConfig.supportEmail,
+    sameAs: Object.values(siteConfig.links),
   };
 }
 
@@ -57,18 +65,21 @@ export function websiteJsonLd() {
     "@type": "WebSite",
     name: siteConfig.name,
     url: siteConfig.url,
-    inLanguage: ["tr", "en"],
+    inLanguage: Object.values(languages).map((l) => l.tag),
   };
 }
 
-export function softwareApplicationJsonLd() {
+export function softwareApplicationJsonLd(locale: GuideLocale) {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: siteConfig.name,
     operatingSystem: "iOS, Android",
     applicationCategory: "FinanceApplication",
-    url: siteConfig.url,
+    description: pageById("home").meta[locale]!.description,
+    inLanguage: Object.values(languages).map((l) => l.tag),
+    url: absoluteUrl(pageById("home").meta[locale]!.path),
+    installUrl: Object.values(siteConfig.links),
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   };
 }

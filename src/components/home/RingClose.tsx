@@ -1,22 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Locale } from "@/i18n/translations";
+import type { GuideLocale } from "@/i18n/translations";
 import type { HomeCopy } from "@/content/home";
 import { Icon } from "@/components/site/Icon";
 import { formatMoney } from "@/lib/money";
-import { splitPeople } from "@/lib/playground";
 import { countTo, reducedMotion } from "./motion";
 
 // Tune the ring's scroll timing here. Both are fractions of the viewport height, measured from the top.
 const RING_START = 1.1; // p = 0 when the purple panel's top edge is here (1 = bottom edge of the screen, so 1.1 is just before it enters)
 const RING_END = 0.52; // p = 1 when the centre of what you are looking at is here: the ring (desktop) or ring + checklist (phone)
 const C = 2 * Math.PI * 250;
-const money = (n: number, locale: Locale) => formatMoney(n * 100, locale).replace(" ", "\u00a0");
+const money = (n: number, locale: GuideLocale) => formatMoney(n * 100, locale).replaceAll(" ", "\u00a0");
 
 /** Section 6: payments are recorded and the ring closes as you scroll through the section. */
-export function RingClose({ locale, t, id }: { locale: Locale; t: HomeCopy["close"]; id: string }) {
-  const you = splitPeople(locale)[0];
+export function RingClose({ locale, t, id }: { locale: GuideLocale; t: HomeCopy["close"]; id: string }) {
   const total = t.payments.reduce((a, p) => a + p.amount, 0);
 
   const [count, setCount] = useState(0);
@@ -109,23 +107,17 @@ export function RingClose({ locale, t, id }: { locale: Locale; t: HomeCopy["clos
             <p className="paid__how">{t.how}</p>
             <ul className="paid" id="paid">
               {t.payments.map((p, i) => {
-                const state = <b>{i < count ? t.paid : t.owes}</b>;
-                const sum = <span className="num">{formatMoney(p.amount * 100, locale)}</span>;
                 return (
                   <li key={p.name} className={i < count ? "is-paid" : undefined} ref={i === t.payments.length - 1 ? lastPaid : undefined}>
                     <span className="tick">
                       <Icon id="check" />
                     </span>
                     <span>
-                      {locale === "en" ? (
-                        <>
-                          {p.name} {state} {you.to} {sum}
-                        </>
-                      ) : (
-                        <>
-                          {p.name} {you.to} {sum} {state}
-                        </>
-                      )}
+                      {(i < count ? t.paid : t.owes).split(/(\{name\}|\{sum\}|\[.+?\])/).map((part) => {
+                        if (part === "{name}") return p.name;
+                        if (part === "{sum}") return <span className="num" key={part}>{formatMoney(p.amount * 100, locale)}</span>;
+                        return part[0] === "[" ? <b key={part}>{part.slice(1, -1)}</b> : part;
+                      })}
                       <small>
                         {t.recordedBy} {p.by}
                       </small>

@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { chrome } from "@/content/chrome";
+import { pageMeta } from "@/content/page-meta";
 import { guidesUi } from "@/content/guides-ui";
 import { homeCopy } from "@/content/home";
 import { contactCopy, deleteCopy, legalCopy } from "@/content/pages-copy";
 import { situationCopy } from "@/content/situations";
 import { guideLocales } from "@/content/guide-slugs";
 import { guidesMetaText } from "@/content/guides-meta";
-import type { GuideLocale } from "@/i18n/translations";
+import { localLanguages, type GuideLocale } from "@/i18n/translations";
 import { guideText } from "@/lib/guide-parser";
 import { allGuides } from "@/lib/guides";
 
@@ -33,10 +34,18 @@ const bannedIn: Record<Exclude<GuideLocale, "tr" | "en">, RegExp[]> = {
 /** A subscription price: the plan's name with an amount beside it. */
 const price = /\b(Pro|Premium|Plus)\b[^.\n]{0,40}\d|\d[^.\n]{0,12}\b(Pro|Premium)\b/;
 
+const metaIn = Object.fromEntries(guideLocales.map((l) => [l, Object.values(pageMeta).map((m) => m[l])])) as Record<GuideLocale, unknown>;
+/** Every text that exists in every language. */
+const siteCopy: Record<GuideLocale, unknown>[] = [chrome, homeCopy, situationCopy, guidesUi, contactCopy, deleteCopy, metaIn];
+
 describe("site copy", () => {
   it("promises nothing the app lacks", () => {
-    for (const copy of [chrome, homeCopy, situationCopy, guidesUi, contactCopy, deleteCopy, legalCopy]) {
-      expect(JSON.stringify(copy)).not.toMatch(banned);
+    for (const locale of ["tr", "en"] as const) {
+      for (const copy of siteCopy) expect(JSON.stringify(copy[locale])).not.toMatch(banned);
+      expect(JSON.stringify(legalCopy[locale])).not.toMatch(banned);
+    }
+    for (const locale of localLanguages) {
+      for (const copy of siteCopy) for (const rule of bannedIn[locale]) expect(JSON.stringify(copy[locale]), locale).not.toMatch(rule);
     }
   });
 
@@ -60,16 +69,14 @@ describe("site copy", () => {
   });
 
   it("names no price", () => {
-    const pricing = [homeCopy.tr.plans, homeCopy.en.plans, homeCopy.tr.faq, homeCopy.en.faq].map((c) => JSON.stringify(c)).join(" ");
+    const pricing = guideLocales.map((l) => JSON.stringify([homeCopy[l].plans, homeCopy[l].faq])).join(" ");
     expect(pricing).not.toMatch(/[₺$€£]|\bTL\b|\bUSD\b|\/\s?(ay|yıl|month|year)/);
   });
 
   it("says the same things in every language", () => {
     const shape = (v: unknown): unknown => (Array.isArray(v) ? v.map(shape) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v);
-    for (const copy of [chrome, homeCopy, situationCopy, guidesUi, contactCopy, deleteCopy, legalCopy] as Record<"tr" | "en", unknown>[]) {
-      expect(shape(copy.en)).toEqual(shape(copy.tr));
-    }
-    for (const copy of [chrome, guidesUi] as Record<GuideLocale, unknown>[]) {
+    expect(shape(legalCopy.en)).toEqual(shape(legalCopy.tr));
+    for (const copy of siteCopy) {
       for (const locale of guideLocales) expect(shape(copy[locale]), locale).toEqual(shape(copy.tr));
     }
   });

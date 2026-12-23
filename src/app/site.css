@@ -209,7 +209,7 @@ html:has(.site) body { background: #FFFAF2; }
   font-size: 1.125rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3;
 }
 .say__avs { display: flex; flex: none; }
-.say__avs .av + .av { margin-left: -10px; }
+.say__avs .av + .av { margin-inline-start: -10px; }
 .say small { display: block; font-size: .8125rem; font-weight: 600; color: var(--green); letter-spacing: 0; }
 @media (max-width: 860px) { .awk__grid { grid-template-columns: 1fr; } }
 /* Reveal on scroll (only when JS is running and motion is allowed) */
@@ -290,7 +290,7 @@ html:has(.site) body { background: #FFFAF2; }
 .graph:not(.is-tangled) .tangle path { stroke-dashoffset: 1; opacity: 0; }
 .graph.is-tangled .simple path { stroke-dashoffset: 1; opacity: 0; transition-delay: 0s; transition-duration: 250ms; }
 .graph__count { display: flex; align-items: baseline; justify-content: center; gap: 10px; font-weight: 700; color: var(--muted); }
-.graph__count b { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.04em; color: var(--ink); min-width: 1.3em; text-align: right; }
+.graph__count b { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.04em; color: var(--ink); min-width: 1.3em; text-align: end; }
 /* The 12 debts and the 3 payments share one cell; JS glides each debt onto the payment it nets into */
 .debts { position: relative; display: grid; margin-top: 8px; }
 .debts > * { grid-area: 1 / 1; }
@@ -303,10 +303,10 @@ html:has(.site) body { background: #FFFAF2; }
 .debt__who { grid-column: 1 / -1; font-size: .8125rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .graph:not(.is-tangled) .debt { opacity: 0; transition: transform 620ms var(--ease-in-out) calc(var(--i) * 18ms), opacity 240ms ease calc(320ms + var(--i) * 18ms); }
 .pays { display: grid; gap: 6px; grid-auto-rows: 1fr; } /* fills the same area as the 12 entries, so the card never changes height */
-.pays li { display: flex; align-items: center; gap: 10px; padding: 8px 20px 8px 12px; border-radius: 20px; font-size: 1.0625rem; background: #fff; font-weight: 700; transition: opacity 300ms ease, transform 500ms var(--ease-out); transition-delay: calc(420ms + var(--i) * 110ms); }
+.pays li { display: flex; align-items: center; gap: 10px; padding-block: 8px; padding-inline: 12px 20px; border-radius: 20px; font-size: 1.0625rem; background: #fff; font-weight: 700; transition: opacity 300ms ease, transform 500ms var(--ease-out); transition-delay: calc(420ms + var(--i) * 110ms); }
 .pays .av { width: 30px; height: 30px; box-shadow: none; font-size: .8125rem; }
 .pays svg { width: 18px; height: 18px; color: var(--purple); }
-.pays b { margin-left: auto; font-weight: 800; color: var(--purple-deep); }
+.pays b { margin-inline-start: auto; font-weight: 800; color: var(--purple-deep); }
 .graph.is-tangled .pays li { opacity: 0; transform: scale(.96); transition-delay: 0s; transition-duration: 160ms; }
 .ledger { margin-top: 32px; border-top: 1px solid var(--line); }
 .ledger li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-weight: 700; }
@@ -322,7 +322,7 @@ html:has(.site) body { background: #FFFAF2; }
 .start__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 6vw, 96px); align-items: center; }
 .start .lead { margin-top: 24px; }
 .tabs { display: grid; gap: 6px; margin-top: 36px; max-width: 560px; }
-.tab { display: block; width: 100%; text-align: left; padding: 16px 20px; border-radius: 20px; transition: background-color 240ms ease, transform 160ms var(--ease-out); }
+.tab { display: block; width: 100%; text-align: start; padding: 16px 20px; border-radius: 20px; transition: background-color 240ms ease, transform 160ms var(--ease-out); }
 .tab b { display: block; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.015em; }
 .tab span { display: block; margin-top: 4px; font-size: .9375rem; color: var(--muted); line-height: 1.5; }
 .tab[aria-selected="true"] { background: var(--lilac); }
@@ -341,11 +341,11 @@ html:has(.site) body { background: #FFFAF2; }
 .scr { opacity: 0; transform: scale(1.03); filter: blur(4px); transition: opacity 380ms ease, transform 520ms var(--ease-out), filter 380ms ease; }
 .scr.is-on { opacity: 1; transform: none; filter: none; }
 /* HTML screens drawn in em so they scale with the phone */
-.mock { position: absolute; inset: 0; display: flex; flex-direction: column; font-size: calc(var(--w) * .045); font-weight: 600; line-height: 1.25; text-align: left; background: #F3F2F8; }
+.mock { position: absolute; inset: 0; display: flex; flex-direction: column; font-size: calc(var(--w) * .045); font-weight: 600; line-height: 1.25; text-align: start; background: #F3F2F8; }
 .mock svg { width: 1.25em; height: 1.25em; flex: none; }
 .mock b { font-weight: 700; }
 .mock__bar { display: flex; align-items: center; gap: .3em; padding: 1.5em 1.8em .5em 2.2em; font-weight: 700; }
-.mock__bar > :first-child { margin-right: auto; }
+.mock__bar > :first-child { margin-inline-end: auto; }
 .fill { display: inline-grid; }
 .fill > * { grid-area: 1 / 1; }
 .ok { padding: .22em; border-radius: 50%; background: var(--green); color: #fff; }
@@ -359,15 +359,15 @@ html:has(.site) body { background: #FFFAF2; }
 .mock__amount { display: flex; align-items: center; gap: .6em; }
 .mock__amount .fill { font-size: 3.6em; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
 .mock__amount em { padding: .5em .9em; border-radius: 99px; background: #ECEAF3; font-style: normal; }
-.mock__amount .ok, .mock__row .ok { margin-left: auto; }
+.mock__amount .ok, .mock__row .ok { margin-inline-start: auto; }
 .mock__input, .mock__row { display: flex; align-items: center; gap: .6em; padding: .85em 1.1em; border-radius: 1.1em; background: #ECEAF3; }
 .mock__cats { display: flex; gap: .5em; }
 .mock__cats span { display: flex; align-items: center; gap: .4em; padding: .6em .9em; border-radius: 99px; background: #ECEAF3; white-space: nowrap; }
 .mock__cats .pick { background: #F0E8FF; color: var(--purple-deep); box-shadow: inset 0 0 0 .13em var(--purple); }
 .mock__cats .ok { width: 1.05em; height: 1.05em; padding: .18em; }
 .mock__row--plain { background: none; padding-inline: .2em; }
-.mock__row--plain .fill { margin-left: auto; color: var(--muted); justify-items: end; }
-.mock__row--plain .ok { margin-left: 0; }
+.mock__row--plain .fill { margin-inline-start: auto; color: var(--muted); justify-items: end; }
+.mock__row--plain .ok { margin-inline-start: 0; }
 .ph { opacity: 0; color: #A9A3B7; }
 .receipt { position: absolute; left: 11%; right: 11%; top: 15%; display: grid; gap: .6em; padding: 1.4em 1.2em 1.6em; border-radius: .5em; background: #fff; box-shadow: 0 1.4em 2.8em rgba(30, 12, 70, .4); overflow: hidden; opacity: 0; pointer-events: none; font-size: .9em; }
 .receipt b { text-align: center; letter-spacing: .08em; }
@@ -402,7 +402,7 @@ html:has(.site) body { background: #FFFAF2; }
 .mock__exp { display: flex; align-items: center; gap: .8em; }
 .mock__exp > i { display: grid; place-items: center; width: 3em; height: 3em; border-radius: .9em; background: #E9E7F1; flex: none; }
 .mock__exp > div { display: grid; gap: .15em; }
-.mock__exp > div:last-child { margin-left: auto; text-align: right; justify-items: end; }
+.mock__exp > div:last-child { margin-inline-start: auto; text-align: end; justify-items: end; }
 .mock__exp .b-local { color: #8A5700; font-weight: 700; font-size: .95em; }
 .mock__exp .b-sync { color: var(--green); font-weight: 700; font-size: .95em; }
 .mock--off .mock__save { position: absolute; left: 50%; bottom: 2.2em; padding-inline: 1.6em; transform: translateX(-50%); white-space: nowrap; }
@@ -537,7 +537,7 @@ html:has(.site) body { background: #FFFAF2; }
 .qa { border-bottom: 1px solid var(--line); }
 .qa:first-child { border-top: 1px solid var(--line); }
 .qa h3 { font: inherit; }
-.qa button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 64px; padding: 12px 0; text-align: left; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.015em; }
+.qa button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 64px; padding: 12px 0; text-align: start; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.015em; }
 .qa svg { width: 20px; height: 20px; flex: none; color: var(--purple); }
 .qa svg line { transform-origin: 12px 12px; transition: transform 240ms var(--ease-out); }
 .qa.is-open svg line:first-child { transform: rotate(90deg); } /* the upright bar lies down: plus becomes minus */
@@ -906,6 +906,7 @@ html:has(.site) body { background: #FFFAF2; }
   .legal { grid-template-columns: minmax(0, calc(68ch + 112px)); gap: 24px; }
   .toc { position: static; max-height: none; padding: 4px 20px; border-radius: 20px; background: var(--lilac); }
   .toc summary { color: var(--ink); min-height: 52px; }
+  @media (scripting: enabled) { .toc:not([data-ready]) nav { display: none; } }
   .toc ol { margin-bottom: 16px; border-left-color: var(--lilac-2); }
   .toc a { padding-block: 12px; color: var(--ink); }
 }
@@ -944,16 +945,16 @@ html:has(.site) body { background: #FFFAF2; }
 .warn { margin-top: 16px; padding: 18px 24px; border-radius: 20px; background: var(--lilac); line-height: 1.5; }
 .box--plain { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
 .box--plain p { margin-top: 12px; color: var(--muted); }
-.dots { margin-top: 16px; padding-left: 1.3em; list-style: disc; display: grid; gap: 10px; line-height: 1.5; }
+.dots { margin-top: 16px; padding-inline-start: 1.3em; list-style: disc; display: grid; gap: 10px; line-height: 1.5; }
 .dots li::marker { color: var(--purple); }
 .more { margin-top: 28px; color: var(--muted); }
 @media (max-width: 860px) { .ways, .after { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- English: "$" goes before the amount and "%" after the number, the other way round from Turkish ---------- */
-:lang(en) .sheet[data-mode="1"] .who__field { flex-direction: row-reverse; }
-:lang(en) .sheet[data-mode="1"] .who__field input { text-align: left; }
-:lang(en) .sheet[data-mode="2"] .who__field { flex-direction: row; }
-:lang(en) .sheet[data-mode="2"] .who__field input { text-align: right; }
+/* ---------- The typed shares: "₺" and "€" follow the amount, "$" and "R$" precede it; only Turkish puts "%" first ---------- */
+:lang(en, pt, ar) .sheet[data-mode="1"] .who__field { flex-direction: row-reverse; }
+:lang(en, pt, ar) .sheet[data-mode="1"] .who__field input { text-align: left; }
+:not(:lang(tr)) > .sheet[data-mode="2"] .who__field { flex-direction: row; }
+:not(:lang(tr)) > .sheet[data-mode="2"] .who__field input { text-align: right; }
 
 /* ---------- The guides in other scripts ----------
    Plus Jakarta Sans has no Russian or Arabic letters. Manrope and Noto Sans Arabic supply them: each is
@@ -968,10 +969,14 @@ html:has(.site) body { background: #FFFAF2; }
 
 /* ---------- Right to left (Arabic) ----------
    Layout follows the text direction through flex, grid and logical properties; these are the pieces that name a side. */
-[dir="rtl"] .site :is(.gc__meta, .sit__go, .feat__go, .dec dd, .guides) svg { transform: scaleX(-1); } /* arrows point the way the text runs */
+[dir="rtl"] .site :is(.gc__meta, .sit__go, .feat__go, .dec dd, .guides, .pays, .debt, .cards a) svg { transform: scaleX(-1); } /* arrows point the way the text runs */
 @media (hover: hover) and (pointer: fine) {
   [dir="rtl"] .site :is(.gc a:hover .gc__meta, .feat:hover .feat__go, .sit__txt .sit__go:hover, .guides a:hover) svg { transform: scaleX(-1) translateX(4px); }
 }
+[dir="rtl"] .site .seg::before { left: auto; right: 4px; }
+[dir="rtl"] .site .seg[data-on="1"]::before { transform: translateX(-100%); }
+[dir="rtl"] .site .seg[data-on="2"]::before { transform: translateX(-200%); }
+[dir="rtl"] .site .who__field { direction: ltr; } /* a number and its sign read left to right */
 [dir="rtl"] .site .exc__bar i { transform-origin: right; }
 [dir="rtl"] .site .msg blockquote { border-radius: 22px 22px 22px 6px; transform-origin: 0 100%; }
 @media (max-width: 860px) { [dir="rtl"] .site .nav__links { transform-origin: top left; } }

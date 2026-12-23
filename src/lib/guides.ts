@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { GuideLocale } from "@/i18n/translations";
 import { guideIds } from "@/content/guide-slugs";
+import { isolateAmounts } from "@/lib/money";
 import { pathFor } from "@/lib/routes";
 import { parseGuide, readingMinutes, type GuideDoc, type Situation } from "@/lib/guide-parser";
 
@@ -23,7 +24,8 @@ function load(locale: GuideLocale): Guide[] {
     .filter((f) => f.endsWith(".md") && !f.startsWith("_"))
     .map((file): Guide => {
       const slug = file.slice(0, -3);
-      const doc = parseGuide(fs.readFileSync(path.join(dir, file), "utf8"), locale);
+      const parsed = parseGuide(fs.readFileSync(path.join(dir, file), "utf8"), locale);
+      const doc = locale === "ar" ? isolateAmounts(parsed) : parsed;
       return { ...doc, id: doc.meta.trSlug ?? slug, slug, path: `${pathFor("guides", locale)}/${slug}`, locale, minutes: readingMinutes(doc) };
     });
   return guideIds.flatMap((id) => all.filter((g) => g.id === id));

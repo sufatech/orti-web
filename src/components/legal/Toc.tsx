@@ -11,6 +11,7 @@ export function Toc({ label, items }: { label: string; items: { id: string; titl
 
   useLayoutEffect(() => {
     if (phone()) details.current!.open = false;
+    details.current!.dataset.ready = ""; // until here the style sheet hides the list on phones, so the text below does not jump
   }, []);
 
   useEffect(() => {

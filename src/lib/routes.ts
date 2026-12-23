@@ -1,27 +1,62 @@
-import type { GuideLocale, Locale } from "@/i18n/translations";
+import type { GuideLocale, LocalLanguage, Locale } from "@/i18n/translations";
 import { guideIds, guideLocales, guideSlug } from "@/content/guide-slugs";
 
 /**
- * Every public page's path in each language it exists in: Turkish and English everywhere, the guides
- * in every published language. Paths only, no texts and no file access, so the proxy and client
- * components (language switch, nav, footer) can import it.
+ * Every public page's path in each language it exists in: every page in every language, the legal texts in
+ * Turkish and English. Paths only, no texts and no file access, so client components (language switch, nav,
+ * footer) can import it.
  */
 export type Route = Record<Locale, string> & Partial<Record<GuideLocale, string>>;
 
 const hubPath = (lang: GuideLocale) => (lang === "tr" ? "/rehber" : `/${lang}/guides`);
 const inEvery = (path: (lang: GuideLocale) => string) => Object.fromEntries(guideLocales.map((lang) => [lang, path(lang)])) as Route;
+/** Turkish and English paths as given; the others are /<language>/<slug>. */
+const localized = (tr: string, en: string, slugs: Record<LocalLanguage, string>): Route =>
+  inEvery((lang) => (lang === "tr" ? tr : lang === "en" ? en : `/${lang}/${slugs[lang]}`));
 
 export const routes: Record<string, Route> = {
-  home: { tr: "/", en: "/en" },
-  "situation-tatil": { tr: "/tatil-masrafi-bolme", en: "/en/split-trip-expenses" },
-  "situation-ev": { tr: "/ev-arkadasi-fatura", en: "/en/flatmates-bills" },
-  "situation-arkadas": { tr: "/arkadas-grubu-hesap", en: "/en/split-with-friends" },
+  home: inEvery((lang) => (lang === "tr" ? "/" : `/${lang}`)),
+  "situation-tatil": localized("/tatil-masrafi-bolme", "/en/split-trip-expenses", {
+    de: "urlaubskosten-teilen",
+    es: "dividir-gastos-de-viaje",
+    fr: "partager-frais-de-voyage",
+    it: "dividere-spese-di-viaggio",
+    pt: "dividir-despesas-de-viagem",
+    ru: "split-trip-expenses",
+    ar: "split-trip-expenses",
+  }),
+  "situation-ev": localized("/ev-arkadasi-fatura", "/en/flatmates-bills", {
+    de: "wg-kosten-teilen",
+    es: "gastos-piso-compartido",
+    fr: "depenses-colocation",
+    it: "spese-coinquilini",
+    pt: "dividir-contas-da-casa",
+    ru: "flatmates-bills",
+    ar: "flatmates-bills",
+  }),
+  "situation-arkadas": localized("/arkadas-grubu-hesap", "/en/split-with-friends", {
+    de: "rechnung-mit-freunden-teilen",
+    es: "dividir-la-cuenta-entre-amigos",
+    fr: "partager-addition-entre-amis",
+    it: "dividere-conto-tra-amici",
+    pt: "dividir-conta-entre-amigos",
+    ru: "split-with-friends",
+    ar: "split-with-friends",
+  }),
   guides: inEvery(hubPath),
   ...Object.fromEntries(guideIds.map((id) => [`guide-${id}`, inEvery((lang) => `${hubPath(lang)}/${guideSlug(lang, id)}`)])),
-  contact: { tr: "/iletisim", en: "/contact" },
+  contact: localized("/iletisim", "/contact", { de: "kontakt", es: "contacto", fr: "contact", it: "contatti", pt: "contato", ru: "contact", ar: "contact" }),
   privacy: { tr: "/gizlilik-politikasi", en: "/privacy-policy" },
   terms: { tr: "/kullanim-kosullari", en: "/terms-of-service" },
-  "delete-account": { tr: "/hesap-silme", en: "/delete-account" },
+  "delete-account": localized("/hesap-silme", "/delete-account", {
+    de: "konto-loeschen",
+    es: "eliminar-cuenta",
+    fr: "supprimer-compte",
+    it: "elimina-account",
+    pt: "excluir-conta",
+    ru: "delete-account",
+    ar: "delete-account",
+  }),
 };
 
 /** A page's path in a language; a page that has no version in it answers with its English one. */
@@ -57,8 +92,13 @@ export function alternatePath(pathname: string, target: GuideLocale): string | u
   return found && routes[found[0]][target];
 }
 
+/** The registry id of the page at a path, or undefined. */
+export function pageIdForPath(pathname: string): string | undefined {
+  return find(pathname)?.[0];
+}
+
 /** Campaign id for the store buttons: "rehber" on the hub, the guide's Turkish slug on a guide in any language. */
 export function campaignForPath(pathname: string): string | undefined {
-  const id = find(pathname)?.[0];
+  const id = pageIdForPath(pathname);
   return id === "guides" ? "rehber" : id?.startsWith("guide-") ? id.slice("guide-".length) : undefined;
 }

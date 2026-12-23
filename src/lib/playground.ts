@@ -1,5 +1,6 @@
-import type { Locale } from "@/i18n/translations";
-import { formatMoney } from "@/lib/money";
+import type { GuideLocale } from "@/i18n/translations";
+import { decimalMark, formatMoney } from "@/lib/money";
+import { splitWords } from "@/lib/split-words";
 
 /** The home page playground: one expense, four people, split like the app's split screen. */
 
@@ -30,46 +31,34 @@ export type SplitResult = {
   shares: number[];
 };
 
-export type Person = { name: string; to: string; of: string };
-
-const PEOPLE: Record<Locale, Person[]> = {
-  tr: [
-    { name: "Sen", to: "sana", of: "Senin" },
-    { name: "Ali", to: "Ali'ye", of: "Ali'nin" },
-    { name: "Leyla", to: "Leyla'ya", of: "Leyla'nın" },
-    { name: "Sara", to: "Sara'ya", of: "Sara'nın" },
-  ],
-  en: [
-    { name: "You", to: "you", of: "Your" },
-    { name: "Ali", to: "Ali", of: "Ali's" },
-    { name: "Leyla", to: "Leyla", of: "Leyla's" },
-    { name: "Sara", to: "Sara", of: "Sara's" },
-  ],
-};
-
-export const splitPeople = (locale: Locale) => PEOPLE[locale];
+export const splitPeople = (locale: GuideLocale) => splitWords[locale].people;
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
 /** "1.250,5" (tr) or "1,250.5" (en) in hundredths; anything else counts as 0. */
-export function parseTyped(text: string, locale: Locale): number {
-  const normal = locale === "tr" ? text.replace(/\./g, "").replace(",", ".") : text.replace(/,/g, "");
+export function parseTyped(text: string, locale: GuideLocale): number {
+  const mark = decimalMark(locale);
+  const normal = text.replace(/\s/g, "").replaceAll(mark === "," ? "." : ",", "").replace(mark, ".");
   return Math.max(0, Math.round((Number(normal) || 0) * 100));
 }
 
 /** Hundredths as typed text: "545", "33,34" (tr) / "54.50" (en). */
-export function plain(hundredths: number, locale: Locale): string {
+export function plain(hundredths: number, locale: GuideLocale): string {
   const text = hundredths % 100 === 0 ? String(hundredths / 100) : (hundredths / 100).toFixed(2);
-  return locale === "tr" ? text.replace(".", ",") : text;
+  return text.replace(".", decimalMark(locale));
 }
 
 /** Money with a no-break space, so a sentence never wraps inside an amount. */
-export const money = (cents: number, locale: Locale) => formatMoney(cents, locale).replace(" ", "\u00a0");
+export const money = (cents: number, locale: GuideLocale) => formatMoney(cents, locale).replaceAll(" ", "\u00a0");
 
-/** "%12,5" in Turkish, "12.5%" in English. */
-export function percent(hundredths: number, locale: Locale): string {
-  const n = String(hundredths / 100);
-  return locale === "tr" ? `%${n.replace(".", ",")}` : `${n}%`;
+const SPACED_PERCENT: GuideLocale[] = ["de", "es", "fr", "ru"];
+
+/** "%12,5" in Turkish, "12.5%" in English, "12,5 %" in German. */
+export function percent(hundredths: number, locale: GuideLocale): string {
+  const n = String(hundredths / 100).replace(".", decimalMark(locale));
+  if (locale === "tr") return `%${n}`;
+  if (locale === "ar") return `\u2066${n}%\u2069`; // see lib/money
+  return SPACED_PERCENT.includes(locale) ? `${n}\u00a0%` : `${n}%`;
 }
 
 /** Splits `total` evenly over the people who are in; the odd hundredths go one each to the first people. */
@@ -83,12 +72,12 @@ function even(total: number, included: boolean[]): number[] {
 }
 
 /** Amount / percent fields start from an even split that adds up exactly. */
-export function prefill(state: Pick<SplitState, "amount" | "mode" | "included">, locale: Locale): string[] {
+export function prefill(state: Pick<SplitState, "amount" | "mode" | "included">, locale: GuideLocale): string[] {
   const parts = even(state.mode === 1 ? state.amount : 10000, state.included);
   return state.included.map((on, i) => (on ? plain(parts[i], locale) : ""));
 }
 
-export function computeSplit(state: SplitState, locale: Locale): SplitResult {
+export function computeSplit(state: SplitState, locale: GuideLocale): SplitResult {
   const { amount, mode } = state;
   if (mode === 0) {
     const shares = even(amount, state.included);
@@ -123,45 +112,21 @@ export function donutArcs(r: SplitResult): { length: number; offset: number; on:
   });
 }
 
-const listNames = (names: string[], and: string) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} ${and} ${names.at(-1)}` : names[0]);
-
 /** The one sentence Orti would say for these shares. */
-export function splitSentence(shares: number[], payerIndex: number, locale: Locale): string {
-  const people = PEOPLE[locale];
-  const payer = people[payerIndex];
-  const debtors = people.map((p, i) => ({ ...p, share: shares[i], i })).filter((p) => p.share > 0 && p.i !== payerIndex);
-  const same = debtors.every((d) => d.share === debtors[0]?.share);
-  const withYou = debtors[0]?.i === 0;
-
-  if (locale === "en") {
-    if (!debtors.length) return "This one is on a single person. Nobody owes anybody.";
-    if (same) {
-      const each = debtors.length > 1 ? "each " : "";
-      return `${listNames(debtors.map((d) => d.name), "and")} will ${each}pay ${payer.to} ${money(debtors[0].share, locale)}.`;
-    }
-    const [first, ...rest] = debtors;
-    const parts = [`${first.name} will pay ${money(first.share, locale)}`, ...rest.map((d) => `${d.name} ${money(d.share, locale)}`)];
-    return `${listNames(parts, "and")} to ${payer.to}.`;
-  }
-
-  if (!debtors.length) return "Bu harcama tek kişinin. Kimse kimseye borçlu değil.";
-  const verb = !withYou ? "ödeyecek" : debtors.length > 1 ? "ödeyeceksiniz" : "ödeyeceksin";
-  if (same) {
-    const each = debtors.length > 1 ? "kişi başı " : "";
-    return `${listNames(debtors.map((d) => d.name), "ve")} ${payer.to} ${each}${money(debtors[0].share, locale)} ${verb}.`;
-  }
-  const parts = debtors.map((d) => `${d.i ? d.name : "sen"} ${money(d.share, locale)}`);
-  return `${payer.to[0].toUpperCase() + payer.to.slice(1)} ${listNames(parts, "ve")} ${verb}.`;
+export function splitSentence(shares: number[], payerIndex: number, locale: GuideLocale): string {
+  const words = splitWords[locale];
+  const payer = words.people[payerIndex];
+  const owing = words.people.map((p, i) => ({ ...p, you: i === 0, amount: money(shares[i], locale), share: shares[i] })).filter((p, i) => p.share > 0 && i !== payerIndex);
+  if (!owing.length) return words.nobody;
+  return owing.every((d) => d.share === owing[0].share) ? words.same(owing, payer, payerIndex === 0) : words.mixed(owing, payer);
 }
 
 /** What is still missing (or too much) while the typed slices do not add up, in the mode's unit. */
-export function leftText(r: SplitResult, mode: SplitMode, locale: Locale): string {
+export function leftText(r: SplitResult, mode: SplitMode, locale: GuideLocale): string {
   const n = Math.abs(r.left);
   return mode === 2 ? percent(n, locale) : money(n, locale);
 }
 
-export function pendingSentence(r: SplitResult, mode: SplitMode, locale: Locale): string {
-  const n = leftText(r, mode, locale);
-  if (locale === "en") return `Not there yet: ${n} ${r.left > 0 ? "left" : "over"}.`;
-  return `Henüz tamam değil: ${n} ${r.left > 0 ? "kaldı" : "fazla"}.`;
+export function pendingSentence(r: SplitResult, mode: SplitMode, locale: GuideLocale): string {
+  return splitWords[locale].pending(leftText(r, mode, locale), r.left > 0);
 }

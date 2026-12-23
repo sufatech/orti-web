@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { exampleError, initials, parseGuide, parseMoney, readingMinutes } from "@/lib/guide-parser";
+import { exampleError, parseGuide, parseMoney, readingMinutes } from "@/lib/guide-parser";
+import { initials } from "@/lib/initials";
 import { guideIds, guideLocales, guideSlug } from "@/content/guide-slugs";
 import { allGuides, guideById } from "@/lib/guides";
 

@@ -8,11 +8,11 @@ import { useI18n } from "@/i18n/I18nContext";
 import { alternatePath, languagesOf } from "@/lib/routes";
 
 /**
- * Language switch: goes to the same page in another language. Most pages exist in Turkish and English
- * and get the two-button switch; the guides exist in every language and get a menu.
+ * Language switch: goes to the same page in another language. The pages exist in every
+ * language and get a menu; the legal texts exist in Turkish and English and get two buttons.
  */
 export function LangSwitch({ label }: { label: string }) {
-  const { lang, setLocale } = useI18n();
+  const { lang } = useI18n();
   const pathname = usePathname();
   const available = languagesOf(pathname);
   const [open, setOpen] = useState(false);
@@ -45,14 +45,13 @@ export function LangSwitch({ label }: { label: string }) {
       hrefLang={languages[loc].tag}
       aria-label={text === languages[loc].name ? undefined : languages[loc].name}
       aria-current={loc === lang ? "true" : undefined}
-      onClick={() => {
-        if (loc === "tr" || loc === "en") setLocale(loc);
-        setOpen(false);
-      }}
+      onClick={() => setOpen(false)}
     >
       {text}
     </Link>
   );
+
+  if (!available.length) return null; // the 404 page
 
   if (available.length <= 2) {
     return (

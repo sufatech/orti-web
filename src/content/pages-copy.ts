@@ -1,6 +1,10 @@
+import type { GuideLocale } from "@/i18n/translations";
+import { contactLocal } from "./contact-local";
+import { deleteLocal } from "./delete-local";
+
 /** Copy for the small pages: contact, delete account, and the frame around the legal texts. */
 
-export const contactCopy = {
+const contact = {
   tr: {
     title: "Bir şey mi takıldı? Yaz.",
     lead: "Soru, hata, fikir, şikâyet: hepsini okuyoruz. Form doldurmak yok, doğrudan e-posta at.",
@@ -30,7 +34,10 @@ export const contactCopy = {
   },
 };
 
-export const deleteCopy = {
+export type ContactCopy = (typeof contact)["tr"];
+export const contactCopy: Record<GuideLocale, ContactCopy> = { ...contact, ...contactLocal };
+
+const deletion = {
   tr: {
     title: "Hesabını ve verilerini sil",
     lead: "İki yolu var: uygulamanın içinden ya da e-postayla. Hangisini seçersen seç, silme geri alınamaz.",
@@ -105,6 +112,9 @@ export const deleteCopy = {
   },
 };
 
+export type DeleteCopy = (typeof deletion)["tr"];
+export const deleteCopy: Record<GuideLocale, DeleteCopy> = { ...deletion, ...deleteLocal };
+
 export const legalCopy = {
   tr: {
     contents: "İçindekiler",
@@ -143,4 +153,9 @@ export const legalCopy = {
       last: ["You can delete your account in the app or via ", ". Requests are completed within 30 days at the latest."],
     },
   },
+};
+
+export const notFoundCopy = {
+  tr: { title: "Bu sayfa yok.", home: "Ana sayfaya git", href: "/" },
+  en: { title: "This page doesn't exist.", home: "Go to the home page", href: "/en" },
 };
