@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { arabic, cyrillic, latin } from "@/components/root/fonts";
 import { SiteDocument } from "@/components/root/SiteDocument";
 import { localLanguage, localLanguages } from "@/i18n/translations";
 
@@ -16,7 +15,7 @@ export default async function LanguageLayout({ children, params }: { children: R
   const lang = localLanguage((await params).lang);
   if (!lang) notFound();
   return (
-    <SiteDocument lang={lang} fonts={`${latin.variable} ${cyrillic.variable} ${arabic.variable}`}>
+    <SiteDocument lang={lang}>
       {children}
     </SiteDocument>
   );

@@ -1,7 +1,7 @@
 import type { Viewport } from "next";
 import { connection } from "next/server";
 import "@/app/globals.css";
-import { turkish } from "@/components/root/font-turkish";
+import { jakarta } from "@/components/root/fonts";
 
 export { siteMetadata as metadata } from "@/lib/seo";
 
@@ -14,7 +14,7 @@ export const viewport: Viewport = { themeColor: "#630ED4" };
 export default async function OpenDocument({ children }: { children: React.ReactNode }) {
   await connection();
   return (
-    <html lang="tr" dir="ltr" className={turkish.variable}>
+    <html lang="tr" dir="ltr" className={jakarta.variable}>
       <body className="antialiased min-h-screen flex flex-col bg-surface text-text-main">
         {children}
       </body>

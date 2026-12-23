@@ -17,7 +17,8 @@ const FORMATS: Record<GuideLocale, { numbers: string; before?: string; after?: s
 /** The same isolates around the amounts written by hand in Arabic copy. */
 export const isolateAmounts = <T>(copy: T): T => JSON.parse(JSON.stringify(copy).replace(/\$\d[\d.,]*(?<=\d)/g, "\u2066$&\u2069"));
 
-export const numberFormat = (locale: GuideLocale, options?: Intl.NumberFormatOptions) => new Intl.NumberFormat(FORMATS[locale].numbers, options);
+/** Russian groups digits from five on: 4360, but 12 800. */
+export const numberFormat = (locale: GuideLocale, options?: Intl.NumberFormatOptions) => new Intl.NumberFormat(FORMATS[locale].numbers, { ...(locale === "ru" && { useGrouping: "min2" }), ...options });
 
 /** The decimal mark of a language: "," or ".". */
 export const decimalMark = (locale: GuideLocale) => numberFormat(locale).formatToParts(1.5).find((p) => p.type === "decimal")!.value;

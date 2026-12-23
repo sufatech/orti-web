@@ -71,7 +71,7 @@ export function Footer() {
               <h2 id={col.id}>{col.title}</h2>
               <ul>
                 {col.links.map((l) => (
-                  <li key={l.href}>{l.href.startsWith("mailto:") ? <a href={l.href}>{l.label}</a> : <Link href={l.href}>{l.label}</Link>}</li>
+                  <li key={l.href}>{l.href.startsWith("mailto:") ? <a href={l.href}>{l.label}</a> : <Link href={l.href} prefetch={false}>{l.label}</Link>}</li>
                 ))}
               </ul>
             </nav>

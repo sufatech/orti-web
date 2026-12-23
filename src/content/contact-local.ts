@@ -6,7 +6,7 @@ export const contactLocal: Record<LocalLanguage, ContactCopy> = {
   de: {
     title: "Hängst du irgendwo fest? Schreib uns.",
     lead: "Fragen, Fehler, Ideen, Beschwerden: Wir lesen alles. Kein Formular, einfach eine E-Mail.",
-    reply: "Wir antworten spätestens innerhalb von 24 Stunden.",
+    reply: "Wir antworten innerhalb von höchstens 24 Stunden.",
     write: "E-Mail schreiben",
     topicsTitle: "Worum es oft geht",
     topics: [
@@ -23,7 +23,7 @@ export const contactLocal: Record<LocalLanguage, ContactCopy> = {
     write: "Escribir un correo",
     topicsTitle: "Temas frecuentes",
     topics: [
-      { faq: 0, title: "¿Orti envía dinero?", text: "En corto: no. La respuesta larga está en Preguntas." },
+      { faq: 0, title: "¿Orti envía dinero?", text: "Respuesta corta: no. La respuesta larga está en Preguntas." },
       { faq: 7, title: "Quiero eliminar mi cuenta", text: "Desde la app o por correo, paso a paso." },
       { faq: 6, title: "¿Qué pasa con mis datos?", text: "Qué recogemos y qué no." },
       { faq: 5, title: "¿Gratis o Pro?", text: "Tus 3 primeros grupos son gratis. Mira la diferencia." },

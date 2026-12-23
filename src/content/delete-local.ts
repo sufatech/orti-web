@@ -25,7 +25,7 @@ export const deleteLocal: Record<LocalLanguage, DeleteCopy> = {
     warn: ["Das Löschen des Kontos lässt sich nicht rückgängig machen.", " Es gibt keine Wartezeit und keine Wiederherstellungsfrist."],
     deleted: {
       title: "Was gelöscht wird",
-      items: ["Deine E-Mail-Adresse, Telefonnummer, dein Profilfoto, Benutzername und deine Anmeldedaten", "Einträge, die nur dir gehören, und die dazugehörigen Dateien", "Deine Sitzungen und Benachrichtigungs-Token"],
+      items: ["Deine E-Mail-Adresse, Telefonnummer, dein Profilfoto, Benutzername und deine Anmeldeprotokolle", "Einträge, die nur dir gehören, und die dazugehörigen Dateien", "Deine Sitzungen und Benachrichtigungs-Token"],
     },
     kept: {
       title: "Was in Gruppen bleibt",
@@ -55,7 +55,7 @@ export const deleteLocal: Record<LocalLanguage, DeleteCopy> = {
       subject: "Solicitud de eliminación de cuenta",
       body: "Hola:\n\nSolicito la eliminación de mi cuenta de Orti y de los datos personales vinculados a ella.\n\nNota: Este correo se envía desde la dirección registrada en Orti.",
     },
-    warn: ["Eliminar la cuenta no se puede deshacer.", " No hay periodo de espera ni de recuperación."],
+    warn: ["La eliminación de la cuenta no se puede deshacer.", " No hay periodo de espera ni de recuperación."],
     deleted: {
       title: "Qué se elimina",
       items: ["Tu correo electrónico, número de teléfono, foto de perfil, nombre de usuario y registros de inicio de sesión", "Los registros que son solo tuyos y sus archivos adjuntos", "Tus sesiones y los tokens de notificación"],
@@ -64,11 +64,11 @@ export const deleteLocal: Record<LocalLanguage, DeleteCopy> = {
       title: "Qué se queda en los grupos",
       text: "Un grupo es un registro compartido; algunas entradas se quedan donde están para que los saldos de los demás sigan siendo correctos.",
       items: [
-        "Los gastos, importes, descripciones, notas e imágenes de tiques que añadiste a un grupo se quedan como registro del grupo.",
+        "Los gastos, importes, descripciones, notas e imágenes de recibos que añadiste a un grupo se quedan como registro del grupo.",
         "En los grupos solo queda tu nombre visible; ni correo, ni teléfono, ni otros datos de contacto.",
         "Estos registros se conservan hasta que se elimina el grupo.",
       ],
-      ask: ["Puedes pedir que se elimine por completo un tique concreto o tu nombre escribiendo a ", "."],
+      ask: ["Puedes pedir que se elimine por completo un recibo concreto o tu nombre escribiendo a ", "."],
     },
     more: ["Los detalles están en la ", "sección 9 de la Política de privacidad (en inglés)", "."],
   },
@@ -82,7 +82,7 @@ export const deleteLocal: Record<LocalLanguage, DeleteCopy> = {
     },
     mail: {
       title: "Par e-mail",
-      note: "Si tu n'arrives pas à ouvrir l'appli.",
+      note: "Si tu n'arrives pas à accéder à l'appli.",
       text: ["Depuis l'adresse e-mail enregistrée dans Orti, écris à ", ". Nous pouvons te demander des informations supplémentaires pour vérifier ton identité. Nous répondons aux demandes sous 30 jours au plus tard."],
       button: "Préparer l'e-mail de suppression",
       subject: "Demande de suppression de compte",
@@ -103,7 +103,7 @@ export const deleteLocal: Record<LocalLanguage, DeleteCopy> = {
       ],
       ask: ["Tu peux demander la suppression complète d'un ticket précis ou de ton nom en écrivant à ", "."],
     },
-    more: ["Les détails se trouvent dans la ", "section 9 de la Politique de confidentialité (en anglais)", "."],
+    more: ["Les détails se trouvent dans la ", "section 9 de la Polirecibo de confidentialité (en anglais)", "."],
   },
   it: {
     title: "Elimina il tuo account e i tuoi dati",
@@ -124,14 +124,14 @@ export const deleteLocal: Record<LocalLanguage, DeleteCopy> = {
     warn: ["L'eliminazione dell'account non si può annullare.", " Non c'è un periodo di attesa né di ripristino."],
     deleted: {
       title: "Cosa viene eliminato",
-      items: ["Il tuo indirizzo e-mail, il numero di telefono, la foto del profilo, il nome utente e i dati di accesso", "I dati che appartengono solo a te e i file allegati", "Le tue sessioni e i token di notifica"],
+      items: ["Il tuo indirizzo e-mail, il numero di telefono, la foto del profilo, il nome utente e i registri degli accessi", "I dati che appartengono solo a te e i file allegati", "Le tue sessioni e i token di notifica"],
     },
     kept: {
       title: "Cosa resta nei gruppi",
       text: "Un gruppo è un registro condiviso; alcune voci restano al loro posto perché i saldi degli altri membri rimangano corretti.",
       items: [
         "Le spese, gli importi, le descrizioni, le note e le immagini degli scontrini che hai aggiunto a un gruppo restano nel registro del gruppo.",
-        "Nei gruppi resta solo il tuo nome visualizzato; nessuna e-mail, telefono o altro contatto.",
+        "Nei gruppi resta solo il tuo nome visualizzato; né e-mail, né telefono, né altri contatti.",
         "Questi dati vengono conservati finché il gruppo non viene eliminato.",
       ],
       ask: ["Puoi chiedere la rimozione completa di uno scontrino o del tuo nome scrivendo a ", "."],
@@ -194,13 +194,13 @@ export const deleteLocal: Record<LocalLanguage, DeleteCopy> = {
     },
     kept: {
       title: "Что остаётся в группах",
-      text: "Группа — это общая книга записей. Некоторые записи остаются на месте, чтобы балансы других участников были верными.",
+      text: "Группа — это общий журнал расходов. Некоторые записи остаются на месте, чтобы балансы других участников оставались верными.",
       items: [
         "Расходы, суммы, описания, заметки и изображения чеков, которые вы добавили в группу, остаются в её записях.",
         "В группах остаётся только ваше отображаемое имя, без почты, телефона и других контактов.",
         "Эти записи хранятся, пока не удалена сама группа.",
       ],
-      ask: ["Вы можете попросить полностью удалить конкретный чек или ваше имя, написав на ", "."],
+      ask: ["Вы можете попросить полностью удалить конкретный чек или своё имя, написав на ", "."],
     },
     more: ["Подробности в ", "разделе 9 Политики конфиденциальности (на английском)", "."],
   },

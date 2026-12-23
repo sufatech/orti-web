@@ -6,9 +6,9 @@ const t = {
   splitAlt: "Tela de divisão do Orti (em inglês): Igual, Valor e Porcentagem, quem participa e a parte de cada pessoa",
   payAlt: "Registrar um pagamento no Orti (em inglês): quem, para quem, quanto",
   payStep: "Pague por Pix, transferência ou em dinheiro. Depois registre no Orti e a dívida some.",
-  scanText: "Digite o valor ou escaneie a notinha: valor, categoria e data são preenchidos sozinhos.",
+  scanText: "Digite o valor ou escaneie o recibo: valor, categoria e data são preenchidos sozinhos.",
   noApp: "Sem problema, adicione a pessoa ao grupo pelo nome. Depois ela pode entrar com um link, um QR Code ou um código de 6 dígitos e assumir o próprio nome.",
-  offline: "Nada se perde. O Orti funciona offline também, e você continua adicionando despesas.",
+  offline: "Sem problema. O Orti funciona offline também, e você continua adicionando despesas.",
   noMoney: "Não. O Orti não movimenta dinheiro. Você paga por Pix, transferência ou em dinheiro e depois registra no app.",
 };
 const noMoneyQ = "O Orti envia o dinheiro?";
@@ -54,7 +54,7 @@ export const situationsPt: Record<Situation, SituationCopy> = {
     factsTitle: "O que acontece em casa",
     facts: [
       { title: "Se os quartos não são iguais", text: "Dividam o aluguel por valor ou porcentagem, e cada um sabe sua parte desde o começo." },
-      { title: "Se a notinha do mercado é comprida", text: "Escaneie; valor, categoria e data são preenchidos sozinhos." },
+      { title: "Se o recibo do mercado é comprido", text: "Escaneie; valor, categoria e data são preenchidos sozinhos." },
       { title: "Se chega alguém novo", text: "Adicione a pessoa pelo nome. Não precisa esperar que ela tenha o app; ela pode entrar depois e assumir o próprio nome." },
       { title: "Se a casa não é seu único grupo", text: "Casa, viagens, amigos: os 3 primeiros grupos que você criar são grátis." },
     ],
@@ -73,7 +73,7 @@ export const situationsPt: Record<Situation, SituationCopy> = {
     lead: "Dividir a conta entre amigos: o jantar de sexta, o presente em grupo, os cafés. Quem paga adiciona, o Orti divide, e as dívidas pequenas não se acumulam.",
     stepsTitle: "Rachar a conta em quatro passos",
     steps: [
-      { image: "11-receipt-scan", alt: "Adicionar despesa no Orti (em inglês): categoria Supermercado, dividida igualmente entre quatro pessoas", title: "Escaneie a notinha quando a conta chegar", text: "Valor, categoria e data são preenchidos sozinhos. Ou digite, se preferir." },
+      { image: "11-receipt-scan", alt: "Adicionar despesa no Orti (em inglês): categoria Supermercado, dividida igualmente entre quatro pessoas", title: "Escaneie o recibo quando a conta chegar", text: "Valor, categoria e data são preenchidos sozinhos. Ou digite, se preferir." },
       { image: "04b-split", alt: t.splitAlt, title: "Igual para todos ou cada um o seu?", text: "Igual, Valor ou Porcentagem: escolham o que combina com a mesa." },
       { image: "14-friend-detail", alt: "Tela de um amigo no Orti (em inglês): três grupos em comum com Ali, que deve US$ 190,65 a você", title: "Veja como você está com cada amigo", text: "Seu saldo com uma pessoa, somando os grupos em comum, em uma só tela." },
       { image: "07-record-payment", alt: t.payAlt, title: "Registre assim que for pago", text: t.payStep },

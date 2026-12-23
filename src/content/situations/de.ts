@@ -7,14 +7,14 @@ const t = {
   payStep: "Überweise oder zahl bar. Dann trägst du es in Orti ein, und die Schuld ist weg.",
   scanText: "Tipp den Betrag ein oder scanne den Beleg: Betrag, Kategorie und Datum füllen sich von selbst aus.",
   noApp: "Kein Problem, trag die Person mit ihrem Namen in die Gruppe ein. Später kann sie per Link, QR-Code oder 6-stelligem Code beitreten und ihren Namen übernehmen.",
-  offline: "Nichts geht verloren. Orti funktioniert auch offline, du gibst deine Ausgaben einfach weiter ein.",
+  offline: "Kein Problem. Orti funktioniert auch offline, du gibst deine Ausgaben einfach weiter ein.",
   noMoney: "Nein. Orti bewegt kein Geld. Du überweist oder zahlst bar und trägst es danach in der App ein.",
 };
 const noMoneyQ = "Überweist Orti das Geld selbst?";
 
 export const situationsDe: Record<Situation, SituationCopy> = {
   tatil: {
-    title: "Der Urlaub ist vorbei. Die Rechnung auch.",
+    title: "Der Urlaub ist vorbei. Das Abrechnen auch.",
     lead: "Urlaubskosten teilen, ohne Zettel und Tabelle: Wer Hotel, Sprit oder Abendessen bezahlt, trägt es ein, und Orti teilt auf. Zu Hause steht fest, wer wem wie viel zahlt.",
     stepsTitle: "Reisekosten aufteilen in vier Schritten",
     steps: [
@@ -26,13 +26,13 @@ export const situationsDe: Record<Situation, SituationCopy> = {
     factsTitle: "Was im Urlaub dazwischenkommt",
     facts: [
       { title: "Wenn ihr im Ausland seid", text: "Gib jede Ausgabe in der Währung ein, in der du bezahlt hast. Orti kennt mehr als 30 Währungen." },
-      { title: "Wenn es kein Netz gibt", text: "Auf der Hütte, auf dem Boot, im Flugzeug: Ausgaben gehen auch ohne Internet." },
+      { title: "Wenn es kein Netz gibt", text: "Auf der Hütte, auf dem Boot, im Flugzeug: Ausgaben kannst du auch ohne Internet eintragen." },
       { title: "Wenn ihr eine Urlaubskasse habt", text: "Alle zahlen vorab etwas ein, und kleine Ausgaben gehen davon ab. In Orti gibt es dafür die gemeinsame Kasse." },
       { title: "Wenn nicht alle überall dabei sind", text: "Nur zwei waren auf der Bootstour? Teilt diese Ausgabe unter denen, die dabei waren: gleich, nach Betrag oder nach Prozent." },
     ],
     readTitle: "Vor der Abfahrt lesen",
     readText: "Fünf kurze Ratgeber: eine Checkliste, Entscheidungstabellen und Beispiele mit echten Zahlen.",
-    faqTitle: "Fragen zur Reisekasse",
+    faqTitle: "Fragen zum Urlaub",
     faq: [
       { q: "Was ist, wenn wir im Ausland in einer anderen Währung zahlen?", a: "Du gibst jede Ausgabe in der Währung ein, in der du bezahlt hast. Orti kennt mehr als 30 Währungen." },
       { q: "Was passiert ohne Netz?", a: t.offline },
@@ -63,7 +63,7 @@ export const situationsDe: Record<Situation, SituationCopy> = {
     faq: [
       { q: "Was ist, wenn meine Mitbewohner die App nicht laden?", a: t.noApp },
       { q: "Müssen wir die Miete gleichmäßig teilen?", a: "Nein. Jede Ausgabe lässt sich gleichmäßig, nach Betrag oder nach Prozent teilen." },
-      { q: "Wie viele Ausgaben und Personen sind möglich?", a: "So viele ihr wollt. Ausgaben und Personen sind auch kostenlos unbegrenzt." },
+      { q: "Wie viele Ausgaben und Personen sind möglich?", a: "So viele ihr wollt. Auch in der kostenlosen Version sind Ausgaben und Personen unbegrenzt." },
       { q: noMoneyQ, a: t.noMoney },
     ],
   },
@@ -79,7 +79,7 @@ export const situationsDe: Record<Situation, SituationCopy> = {
     ],
     factsTitle: "Was unter Freunden dazwischenkommt",
     facts: [
-      { title: "Wenn nicht alle dasselbe gegessen haben", text: "Teilt die Rechnung nach Betrag, dann geht das teure Gericht an die Person, die es bestellt hat." },
+      { title: "Wenn nicht alle dasselbe gegessen haben", text: "Teilt die Rechnung nach Betrag, dann zahlt das teure Gericht, wer es bestellt hat." },
       { title: "Wenn immer dieselbe Person zahlt", text: "Tragt jede Zahlung ein und lasst die Zahlen sagen, wer in Vorleistung ist." },
       { title: "Wenn Nachfragen unangenehm ist", text: "Es gibt fertige Erinnerungen in sechs Tonlagen, von höflich bis förmlich. Vor dem Senden kannst du sie anpassen." },
       { title: "Wenn die Schulden ein Knoten sind", text: "Orti bringt die Schulden der Gruppe auf möglichst wenige Zahlungen und sagt, wer wem was schickt." },

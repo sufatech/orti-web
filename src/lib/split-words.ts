@@ -120,7 +120,7 @@ export const splitWords: Record<GuideLocale, SplitWords> = {
       return `${names(d, "e")} ${payerIsYou ? "ti " : ""}${verb} ${d[0].amount}${d.length > 1 ? " a testa" : ""}${payerIsYou ? "" : ` ${itTo(payer)}`}.`;
     },
     mixed: (d, payer) => `Per ${payer.to}: ${join(d.map((x) => `${x.amount} da ${x.from}`), "e")}.`,
-    pending: (n, missing) => `I conti non tornano ancora: ${missing ? "mancano" : "ci sono in più"} ${n}.`,
+    pending: (n, missing) => `I conti non tornano ancora: ${missing ? `mancano ${n}` : `ci sono ${n} in più`}.`,
     debt: (from, to) => `${from.name} ${itTo(to)}`,
   },
   pt: {
@@ -146,7 +146,7 @@ export const splitWords: Record<GuideLocale, SplitWords> = {
     nobody: "Это расход одного человека. Никто никому ничего не должен.",
     same: (d, payer) => `${names(d, "и")} ${d[0].you ? "платите" : d.length > 1 ? "платят" : "платит"} ${payer.to} ${d.length > 1 ? "по " : ""}${d[0].amount}.`,
     mixed: (d, payer) => `${upper(payer.to)}: ${join(d.map((x) => `${x.amount} от ${x.from}`), "и")}.`,
-    pending: (n, missing) => `Пока не сходится: ${missing ? "осталось" : "лишние"} ${n}.`,
+    pending: (n, missing) => `Пока не сходится: ${missing ? "осталось" : "перебор"} ${n}.`,
     debt: (from, to) => `${from.name} → ${to.name === "Вы" ? "вам" : to.to}`,
   },
   ar: {

@@ -8,7 +8,7 @@ const t = {
   payStep: "Paga con un bonifico o in contanti. Poi lo registri su Orti e il debito sparisce.",
   scanText: "Scrivi l'importo o scansiona lo scontrino: importo, categoria e data si compilano da soli.",
   noApp: "Nessun problema, aggiungi quella persona al gruppo con il suo nome. Potrà unirsi più avanti con un link, un codice QR o un codice a 6 cifre e prendere il suo nome.",
-  offline: "Non si perde niente. Orti funziona anche offline e continui ad aggiungere spese.",
+  offline: "Nessun problema. Orti funziona anche offline e continui ad aggiungere spese.",
   noMoney: "No. Orti non sposta denaro. Paghi tu, con un bonifico o in contanti, e poi lo registri nell'app.",
 };
 const noMoneyQ = "È Orti a inviare i soldi?";
@@ -16,7 +16,7 @@ const noMoneyQ = "È Orti a inviare i soldi?";
 export const situationsIt: Record<Situation, SituationCopy> = {
   tatil: {
     title: "Il viaggio finisce. E i conti pure.",
-    lead: "Dividere le spese di viaggio senza fogli di calcolo: chi paga l'hotel, la benzina o la cena la aggiunge, e Orti la divide. Al rientro è già chiaro chi paga chi, e quanto.",
+    lead: "Dividere le spese di viaggio senza fogli di calcolo: chi paga l'hotel, la benzina o la cena aggiunge la spesa, e Orti la divide. Al rientro è già chiaro chi paga chi, e quanto.",
     stepsTitle: "Dividere le spese di viaggio in quattro passi",
     steps: [
       { image: "06-invite-preview", alt: "Schermata di invito di Orti (in inglese): unirsi al gruppo «Lisbon Trip» scegliendo uno dei nomi", title: "Crea il gruppo, scrivi i nomi", text: "I tuoi amici non devono scaricare l'app. Possono unirsi più avanti con un link, un codice QR o un codice a 6 cifre e prendere il loro nome." },
@@ -43,7 +43,7 @@ export const situationsIt: Record<Situation, SituationCopy> = {
   },
   ev: {
     title: "Arriva fine mese e nessuno rincorre nessuno.",
-    lead: "Dividere le spese tra coinquilini: affitto, bollette, internet, spesa. Chi paga la aggiunge, Orti divide, e a fine mese è già chiaro chi paga chi, e quanto.",
+    lead: "Dividere le spese tra coinquilini: affitto, bollette, internet, spesa. Chi paga aggiunge la spesa, Orti divide, e a fine mese è già chiaro chi paga chi, e quanto.",
     stepsTitle: "Le spese di casa in quattro passi",
     steps: [
       { image: "02-groups", alt: "Schermata dei gruppi su Orti (in inglese): Lisbon Trip, Flatmates e Friday Dinner", title: "Crea un gruppo per la casa", text: "Aggiungi i coinquilini per nome. Chi vuole può unirsi più avanti con un link, un codice QR o un codice a 6 cifre." },
@@ -75,12 +75,12 @@ export const situationsIt: Record<Situation, SituationCopy> = {
     steps: [
       { image: "11-receipt-scan", alt: "Aggiunta di una spesa su Orti (in inglese): categoria Spesa, in parti uguali tra quattro persone", title: "Scansiona lo scontrino quando arriva il conto", text: "Importo, categoria e data si compilano da soli. Oppure scrivili tu, se preferisci." },
       { image: "04b-split", alt: t.splitAlt, title: "Alla romana o ognuno il suo?", text: "Uguale, Importo o Percentuale: scegliete quello che va bene per il tavolo." },
-      { image: "14-friend-detail", alt: "Schermata di un amico su Orti (in inglese): tre gruppi in comune con Ali, che ti deve 190,65 $", title: "Vedi come stai con ogni amico", text: "Il tuo saldo con una persona, sommando i gruppi in comune, in una sola schermata." },
+      { image: "14-friend-detail", alt: "Schermata di un amico su Orti (in inglese): tre gruppi in comune con Ali, che ti deve 190,65 $", title: "Vedi a che punto sei con ogni amico", text: "Il tuo saldo con una persona, sommando i gruppi in comune, in una sola schermata." },
       { image: "07-record-payment", alt: t.payAlt, title: "Registralo quando è pagato", text: t.payStep },
     ],
     factsTitle: "Quello che capita tra amici",
     facts: [
-      { title: "Se non avete mangiato tutti le stesse cose", text: "Dividete il conto per importo, così il piatto caro va a chi l'ha ordinato." },
+      { title: "Se non avete mangiato tutti le stesse cose", text: "Dividete il conto per importo, così il piatto caro lo paga chi l'ha ordinato." },
       { title: "Se paga sempre la stessa persona", text: "Aggiungete ogni pagamento e lasciate che siano i numeri a dire chi ha anticipato di più." },
       { title: "Se chiedere ti imbarazza", text: "Ci sono promemoria già pronti in sei toni, dal gentile al formale. Puoi modificarli prima di inviarli." },
       { title: "Se i debiti sono un groviglio", text: "Orti riduce i debiti del gruppo al minor numero di pagamenti e ti dice chi manda cosa a chi." },
