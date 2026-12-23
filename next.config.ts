@@ -3,6 +3,9 @@ import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  poweredByHeader: false,
+  // The root layouts are per language, so the 404 page is a document of its own (app/global-not-found.tsx).
+  experimental: { globalNotFound: true },
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   // The guides (Markdown) and the legal texts' headings are read from disk when a page renders.
   outputFileTracingIncludes: { "/*": ["./src/content/**/*.md", "./src/content/**/*.mdx"], "/invite/[token]/opengraph-image": ["./src/assets/fonts/*.ttf"] },
@@ -31,18 +34,23 @@ const nextConfig: NextConfig = {
             value: "DENY",
           },
           {
-            key: "X-XSS-Protection",
-            value: "1; mode=block",
-          },
-          {
             key: "Referrer-Policy",
             value: "strict-origin-when-cross-origin",
           },
           {
             key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
+            value: "camera=(), microphone=(), geolocation=(), payment=()",
+          },
+          {
+            key: "Cross-Origin-Opener-Policy",
+            value: "same-origin",
           },
         ],
+      },
+      {
+        // Screenshots: their names carry no hash, so a week, not a year
+        source: "/images/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
       },
     ];
   },

@@ -62,13 +62,12 @@ describe("sitemap", () => {
     expect(trip?.alternates?.languages).toEqual({
       tr: "https://orti.app/tatil-masrafi-bolme",
       en: "https://orti.app/en/split-trip-expenses",
-      "x-default": "https://orti.app/tatil-masrafi-bolme",
+      "x-default": "https://orti.app/en/split-trip-expenses",
     });
     for (const entry of entries) {
       const alternates = entry.alternates?.languages as Record<string, string>;
       expect(Object.values(alternates), entry.url).toContain(entry.url);
-      const guides = Object.keys(alternates).length > 3;
-      expect(alternates["x-default"]).toBe(guides ? alternates.en : alternates.tr);
+      expect(alternates["x-default"]).toBe(alternates.en);
     }
   });
 

@@ -144,3 +144,8 @@ export const legalCopy = {
     },
   },
 };
+
+export const notFoundCopy = {
+  tr: { title: "Bu sayfa yok.", home: "Ana sayfaya git", href: "/" },
+  en: { title: "This page doesn't exist.", home: "Go to the home page", href: "/en" },
+};
