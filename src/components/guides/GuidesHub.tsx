@@ -3,7 +3,9 @@ import type { GuideLocale } from "@/i18n/translations";
 import { chrome, situationNames, situationTone } from "@/content/chrome";
 import { featuredGuideId, situations } from "@/content/guide-slugs";
 import { guidesUi } from "@/content/guides-ui";
+import { tools } from "@/content/tools";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ToolCards } from "@/components/tools/ToolCards";
 import { Icon } from "@/components/site/Icon";
 import { Cta } from "@/components/site/Stores";
 import { guideById, guidesFor } from "@/lib/guides";
@@ -70,6 +72,11 @@ export function GuidesHub({ locale }: { locale: GuideLocale }) {
           </div>
         </section>
       ))}
+      <section className="open">
+        <div className="wrap">
+          <ToolCards locale={locale} tools={tools} />
+        </div>
+      </section>
       <Cta locale={locale} campaign="rehber" />
       <div className="page__end" />
     </main>

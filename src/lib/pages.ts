@@ -3,6 +3,7 @@ import type { GuideLocale } from "@/i18n/translations";
 import { guideIds, guideLocales } from "@/content/guide-slugs";
 import { guideMetaTitles, hubMeta } from "@/content/guides-meta";
 import { legalMeta, pageMeta } from "@/content/page-meta";
+import { toolCopy, tools, type Tool } from "@/content/tools";
 import { guideById } from "@/lib/guides";
 import { routes } from "@/lib/routes";
 
@@ -16,6 +17,8 @@ export type PublicPage = {
   meta: { tr: LocalizedMeta } & Partial<Record<GuideLocale, LocalizedMeta>>;
   priority: number;
   changeFrequency: NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
+  /** Day the content last changed, where it is known. */
+  lastModified?: string;
 };
 
 const inEvery = (meta: (locale: GuideLocale) => LocalizedMeta) => Object.fromEntries(guideLocales.map((locale) => [locale, meta(locale)])) as PublicPage["meta"];
@@ -41,6 +44,14 @@ const hubPage: PublicPage = {
   changeFrequency: "monthly",
 };
 
+const toolPage = (tool: Tool): PublicPage => ({
+  id: `tool-${tool}`,
+  meta: inEvery((locale) => ({ path: routes[`tool-${tool}`][locale]!, ...toolCopy[locale][tool].meta })),
+  priority: 0.8,
+  changeFrequency: "monthly",
+  lastModified: "2026-12-25",
+});
+
 /** A guide's page title is its question; the ones that run past 60 characters have a shorter one in content/guides-meta. */
 const guideMeta = (id: string, locale: GuideLocale): LocalizedMeta => {
   const guide = guideById(locale, id);
@@ -59,6 +70,7 @@ export const publicPages: PublicPage[] = [
   page("situation-tatil", 0.8, "monthly"),
   page("situation-ev", 0.8, "monthly"),
   page("situation-arkadas", 0.8, "monthly"),
+  ...tools.map(toolPage),
   hubPage,
   ...guidePages,
   page("contact", 0.3, "yearly"),
