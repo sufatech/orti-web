@@ -5,6 +5,7 @@ import { guidesUi } from "@/content/guides-ui";
 import { homeCopy } from "@/content/home";
 import { contactCopy, deleteCopy, legalCopy } from "@/content/pages-copy";
 import { situationCopy } from "@/content/situations";
+import { toolCopy } from "@/content/tools";
 import { guideLocales } from "@/content/guide-slugs";
 import { guidesMetaText } from "@/content/guides-meta";
 import { localLanguages, type GuideLocale } from "@/i18n/translations";
@@ -38,6 +39,7 @@ const metaIn = Object.fromEntries(guideLocales.map((l) => [l, Object.values(page
 /** Every text that exists in every language. */
 const siteCopy: Record<GuideLocale, unknown>[] = [chrome, homeCopy, situationCopy, guidesUi, contactCopy, deleteCopy, metaIn];
 
+siteCopy.push(toolCopy);
 describe("site copy", () => {
   it("promises nothing the app lacks", () => {
     for (const locale of ["tr", "en"] as const) {
@@ -74,10 +76,15 @@ describe("site copy", () => {
   });
 
   it("says the same things in every language", () => {
+    // Languages differ in how many ways of counting fuel they offer (mpg, km per litre)
+    const oneUnit = (tools: typeof toolCopy.tr) => ({ ...tools, fuel: { ...tools.fuel, f: { ...tools.fuel.f, units: tools.fuel.f.units.slice(0, 1) } } });
     const shape = (v: unknown): unknown => (Array.isArray(v) ? v.map(shape) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v);
     expect(shape(legalCopy.en)).toEqual(shape(legalCopy.tr));
     for (const copy of siteCopy) {
-      for (const locale of guideLocales) expect(shape(copy[locale]), locale).toEqual(shape(copy.tr));
+      for (const locale of guideLocales) {
+        const same = copy === toolCopy ? shape(oneUnit(toolCopy[locale])) : shape(copy[locale]);
+        expect(same, locale).toEqual(shape(copy.tr));
+      }
     }
   });
 });

@@ -2,15 +2,15 @@ import type { GuideLocale } from "@/i18n/translations";
 
 /** Search title and description of the guides hub in each language. */
 export const hubMeta: Record<GuideLocale, { title: string; description: string }> = {
-  tr: { title: "Rehber · Orti", description: "Tatilde, evde, arkadaş grubunda ortak harcama: 15 soru ve kısa cevapları." },
-  en: { title: "Guides · Orti", description: "Shared costs on a trip, at home and among friends: 15 questions and their short answers." },
-  de: { title: "Ratgeber · Orti", description: "Gemeinsame Kosten im Urlaub, in der WG und im Freundeskreis: 15 Fragen und ihre kurzen Antworten." },
-  es: { title: "Guías · Orti", description: "Gastos compartidos de viaje, en casa y entre amigos: 15 preguntas y sus respuestas cortas." },
-  fr: { title: "Guides pratiques · Orti", description: "Dépenses partagées en voyage, en colocation et entre amis : 15 questions et leurs réponses courtes." },
-  it: { title: "Guide · Orti", description: "Spese condivise in viaggio, in casa e tra amici: 15 domande e le loro risposte brevi." },
-  pt: { title: "Guias · Orti", description: "Despesas compartilhadas na viagem, em casa e entre amigos: 15 perguntas e suas respostas curtas." },
-  ru: { title: "Гайды · Orti", description: "Общие расходы в поездке, дома и в компании друзей: 15 вопросов и короткие ответы на них." },
-  ar: { title: "الأدلة · Orti", description: "المصاريف المشتركة في السفر والبيت وبين الأصدقاء: 15 سؤالًا وإجاباتها القصيرة." },
+  tr: { title: "Ortak harcama rehberi: ev, tatil, arkadaşlar · Orti", description: "Tatilde, evde, arkadaş grubunda ortak harcama: 15 soru ve kısa cevapları." },
+  en: { title: "How to split costs with friends and flatmates: guides · Orti", description: "Shared costs on a trip, at home and among friends: 15 questions and their short answers." },
+  de: { title: "Kosten teilen mit Freunden und in der WG: Ratgeber · Orti", description: "Gemeinsame Kosten im Urlaub, in der WG und im Freundeskreis: 15 Fragen und ihre kurzen Antworten." },
+  es: { title: "Cómo dividir gastos con amigos y en el piso: guías · Orti", description: "Gastos compartidos de viaje, en casa y entre amigos: 15 preguntas y sus respuestas cortas." },
+  fr: { title: "Partager les frais entre amis et en coloc : guides · Orti", description: "Dépenses partagées en voyage, en colocation et entre amis : 15 questions et leurs réponses courtes." },
+  it: { title: "Come dividere le spese con amici e coinquilini: guide · Orti", description: "Spese condivise in viaggio, in casa e tra amici: 15 domande e le loro risposte brevi." },
+  pt: { title: "Como dividir despesas com amigos e em casa: guias · Orti", description: "Despesas compartilhadas na viagem, em casa e entre amigos: 15 perguntas e suas respostas curtas." },
+  ru: { title: "Как делить расходы с друзьями и соседями: гайды · Orti", description: "Общие расходы в поездке, дома и в компании друзей: 15 вопросов и короткие ответы на них." },
+  ar: { title: "كيف تقسّم المصاريف مع الأصدقاء وشركاء السكن: أدلة · Orti", description: "المصاريف المشتركة في السفر والبيت وبين الأصدقاء: 15 سؤالًا وإجاباتها القصيرة." },
 };
 
 /** Everything this file says in one language, for the copy guard. */

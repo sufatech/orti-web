@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SituationPage } from "@/components/guides/SituationPage";
+import { ToolPage } from "@/components/tools/ToolPage";
 import { ContactPage, DeleteAccountPage } from "@/components/site/SmallPages";
 import { localLanguage, localLanguages, type LocalLanguage } from "@/i18n/translations";
 import { pageIdForPath, routes } from "@/lib/routes";
@@ -13,6 +14,9 @@ const PAGES: Record<string, (lang: LocalLanguage) => React.ReactNode> = {
   "situation-tatil": (lang) => <SituationPage situation="tatil" locale={lang} />,
   "situation-ev": (lang) => <SituationPage situation="ev" locale={lang} />,
   "situation-arkadas": (lang) => <SituationPage situation="arkadas" locale={lang} />,
+  "tool-split": (lang) => <ToolPage tool="split" locale={lang} />,
+  "tool-rent": (lang) => <ToolPage tool="rent" locale={lang} />,
+  "tool-fuel": (lang) => <ToolPage tool="fuel" locale={lang} />,
   contact: (lang) => <ContactPage locale={lang} />,
   "delete-account": (lang) => <DeleteAccountPage locale={lang} />,
 };

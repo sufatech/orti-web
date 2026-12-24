@@ -2,14 +2,14 @@
 title: "Restoranda hesap eşit mi bölünür, herkes yediğini mi öder?"
 situation: arkadas
 type: karar
-summary: "Restoran hesabı: ne zaman eşit bölünür, ne zaman herkes yediğini öder, bahşiş nasıl eklenir."
+summary: "Restoran hesabı ne zaman eşit bölünür, ne zaman Alman usulü ödenir (herkes yediğini öder), bahşiş nasıl eklenir?"
 shortAnswer: "Siparişler birbirine yakınsa hesabı eşit bölün. Fark belirginse ortaya gelenleri eşit paylaşın, pahalı kalemleri sipariş edene yazın."
 related: herkes-ayni-seyi-yapmadiysa, hep-ayni-kisi-oduyorsa
 ---
 
 ## Hangi masada hangisi?
 
-Eşit bölmek hızlıdır, yediğine göre bölmek hassastır. Hangisinin uygun olduğunu masadaki fark belirler.
+Eşit bölmek hızlıdır, yediğine göre bölmek hassastır. Herkesin kendi hesabını ödemesine Alman usulü denir. Hangisinin uygun olduğunu masadaki fark belirler.
 
 ```karar
 baslik: Masaya göre

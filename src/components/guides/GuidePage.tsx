@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { chrome, situationNames, situationTone } from "@/content/chrome";
 import { guidesUi } from "@/content/guides-ui";
+import { guideTool, toolCopy } from "@/content/tools";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Icon } from "@/components/site/Icon";
 import { Phone, Screen } from "@/components/site/Phone";
@@ -175,6 +176,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
   const guidesPath = pathFor("guides", locale);
   const situationPath = pathFor(`situation-${meta.situation}`, locale);
   const related = meta.related.flatMap((slug) => guideBySlug(locale, slug) ?? []);
+  const tool = guideTool[guide.id];
   const prep = meta.type === "hazirlik";
 
   return (
@@ -211,6 +213,12 @@ export function GuidePage({ guide }: { guide: Guide }) {
             <div className="pull__txt">
               <h2>{ui.short}</h2>
               <p>{meta.shortAnswer}</p>
+              {tool && (
+                <Link className="sit__go" href={pathFor(`tool-${tool}`, locale)}>
+                  {toolCopy[locale][tool].name}
+                  <Icon id="arrow" />
+                </Link>
+              )}
             </div>
             <div className={`pull__art tone--${situationTone[meta.situation]}`}>
               <Spot id={guide.id} />

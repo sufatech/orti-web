@@ -84,6 +84,23 @@ export function softwareApplicationJsonLd(locale: GuideLocale) {
   };
 }
 
+/** A calculator page: a free web application that runs in the browser. */
+export function webApplicationJsonLd(a: { name: string; description: string; path: string; locale: GuideLocale }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: a.name,
+    description: a.description,
+    url: absoluteUrl(a.path),
+    inLanguage: languages[a.locale].tag,
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+  };
+}
+
 export function faqJsonLd(items: { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",
