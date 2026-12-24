@@ -11,7 +11,7 @@ export const metadata: Metadata = { ...siteMetadata, title: "404 · Orti" };
 /** Unknown addresses. One page for the whole site, so it speaks the two languages of its root addresses. */
 export default function NotFound() {
   return (
-    <SiteDocument lang="en">
+    <SiteDocument lang="en" measure={false}>
       <main id="main">
         <div className="wrap page">
           {(["en", "tr"] as const).map((locale, i) => {

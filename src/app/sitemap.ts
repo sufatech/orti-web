@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const languages = alternateLanguages(page);
     return Object.values(page.meta).map((meta) => ({
       url: absoluteUrl(meta.path),
+      ...(page.lastModified && { lastModified: page.lastModified }),
       changeFrequency: page.changeFrequency,
       priority: page.priority,
       alternates: { languages },

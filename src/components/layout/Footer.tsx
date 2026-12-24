@@ -8,6 +8,7 @@ import { Logo } from "@/components/ui/Logo";
 import { LangSwitch } from "@/components/site/LangSwitch";
 import { Stores } from "@/components/site/Stores";
 import { anchors, chrome, situationNames } from "@/content/chrome";
+import { toolCopy, tools } from "@/content/tools";
 import { situations } from "@/content/guide-slugs";
 import { campaignForPath, pathFor } from "@/lib/routes";
 
@@ -31,6 +32,7 @@ export function Footer() {
         { href: `${home}#${a.start}`, label: t.nav.start },
         { href: `${home}#${a.plans}`, label: t.nav.plans },
         { href: `${home}#${a.faq}`, label: f.questions },
+        ...tools.map((tool) => ({ href: pathFor(`tool-${tool}`, lang), label: toolCopy[lang][tool].name })),
       ],
     },
     {

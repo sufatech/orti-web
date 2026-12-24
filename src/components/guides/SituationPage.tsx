@@ -3,7 +3,9 @@ import type { GuideLocale } from "@/i18n/translations";
 import { chrome, situationNames, situationTone } from "@/content/chrome";
 import { situations, type Situation } from "@/content/guide-slugs";
 import { situationCopy, situationLabels } from "@/content/situations";
+import { situationTools } from "@/content/tools";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ToolCards } from "@/components/tools/ToolCards";
 import { Faq } from "@/components/site/Faq";
 import { Phone, Screen } from "@/components/site/Phone";
 import { Cta } from "@/components/site/Stores";
@@ -85,6 +87,7 @@ export function SituationPage({ situation, locale }: { situation: Situation; loc
               </li>
             ))}
           </ul>
+          <ToolCards locale={locale} tools={situationTools[situation]} />
           <div className="readhead rv">
             <div className={`readhead__art tone--${situationTone[situation]}`}>
               <Scene situation={situation} />

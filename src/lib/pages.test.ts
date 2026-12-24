@@ -22,6 +22,9 @@ describe("sitemap", () => {
       "/en/flatmates-bills",
       "/arkadas-grubu-hesap",
       "/en/split-with-friends",
+      "/ortak-harcama-hesaplama",
+      "/en/rent-split-calculator",
+      "/de/spritkosten-teilen-rechner",
       "/rehber",
       "/en/guides",
       "/rehber/tatile-cikmadan-once",
@@ -53,7 +56,7 @@ describe("sitemap", () => {
       expect(urls).toContain(path === "/" ? "https://orti.app" : `https://orti.app${path}`);
     }
     expect(new Set(urls).size).toBe(urls.length);
-    expect(urls).toHaveLength(2 * 2 + 9 * (6 + 1 + 15));
+    expect(urls).toHaveLength(2 * 2 + 9 * (6 + 3 + 1 + 15));
   });
 
   it("registers every route, and nothing else", () => {
